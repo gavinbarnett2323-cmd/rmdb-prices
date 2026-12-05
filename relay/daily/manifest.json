@@ -1,13 +1,14 @@
 {
- "generated_at": "2026-11-28 08:45 UTC",
+ "generated_at": "2026-12-05 08:53 UTC",
  "period": "12y",
- "n_tickers": 1210,
+ "n_tickers": 1208,
  "gaps": [
-  "ADT",
+  "AES",
   "AVB",
   "BLD",
   "CBZ",
   "CRNX",
+  "DV",
   "EA",
   "EDAP",
   "EQR",
@@ -18,6 +19,7 @@
   "PRGO2",
   "QRVO",
   "ROKU",
+  "TECH",
   "UHALB",
   "WBD",
   "WBS"
@@ -53,12 +55,12 @@
     "ADM",
     "ADP",
     "ADSK",
+    "ADT",
     "AEBI",
     "AEE",
     "AEIS",
     "AEM",
     "AEP",
-    "AES",
     "AFG",
     "AFL",
     "AFRM",
@@ -177,10 +179,10 @@
     "BLSM",
     "BLX"
    ],
-   "rows": 384143,
-   "bytes": 7114616,
-   "first_date": "2014-11-28",
-   "last_date": "2026-11-27"
+   "rows": 383553,
+   "bytes": 7107158,
+   "first_date": "2014-12-05",
+   "last_date": "2026-12-04"
   },
   {
    "file": "bars_01.parquet",
@@ -336,10 +338,10 @@
     "DDS",
     "DE"
    ],
-   "rows": 392349,
-   "bytes": 7752691,
-   "first_date": "2014-11-28",
-   "last_date": "2026-11-28"
+   "rows": 392538,
+   "bytes": 7727403,
+   "first_date": "2014-12-05",
+   "last_date": "2026-12-05"
   },
   {
    "file": "bars_02.parquet",
@@ -378,7 +380,6 @@
     "DTM",
     "DUK",
     "DUOL",
-    "DV",
     "DVA",
     "DVN",
     "DXC",
@@ -493,17 +494,17 @@
     "FWRD",
     "G",
     "GAP",
-    "GBFH"
+    "GBFH",
+    "GD"
    ],
-   "rows": 402444,
-   "bytes": 7755434,
-   "first_date": "2014-11-28",
-   "last_date": "2026-11-28"
+   "rows": 404239,
+   "bytes": 7799994,
+   "first_date": "2014-12-05",
+   "last_date": "2026-12-05"
   },
   {
    "file": "bars_03.parquet",
    "tickers": [
-    "GD",
     "GDDY",
     "GE",
     "GEHC",
@@ -652,17 +653,17 @@
     "KNX",
     "KO",
     "KR",
-    "KRC"
+    "KRC",
+    "KRE"
    ],
-   "rows": 410713,
-   "bytes": 7856299,
-   "first_date": "2014-11-28",
-   "last_date": "2026-11-27"
+   "rows": 410883,
+   "bytes": 7851557,
+   "first_date": "2014-12-05",
+   "last_date": "2026-12-04"
   },
   {
    "file": "bars_04.parquet",
    "tickers": [
-    "KRE",
     "KRMN",
     "KTOS",
     "L",
@@ -811,17 +812,17 @@
     "NTAP",
     "NTNX",
     "NTR",
-    "NTRA"
+    "NTRA",
+    "NTRS"
    ],
-   "rows": 403321,
-   "bytes": 7848078,
-   "first_date": "2014-11-28",
-   "last_date": "2026-11-27"
+   "rows": 403481,
+   "bytes": 7840328,
+   "first_date": "2014-12-05",
+   "last_date": "2026-12-04"
   },
   {
    "file": "bars_05.parquet",
    "tickers": [
-    "NTRS",
     "NU",
     "NUE",
     "NVCR",
@@ -970,17 +971,17 @@
     "RITM",
     "RIVN",
     "RJF",
-    "RKLB"
+    "RKLB",
+    "RKT"
    ],
-   "rows": 388537,
-   "bytes": 7030854,
-   "first_date": "2014-11-28",
-   "last_date": "2026-11-27"
+   "rows": 387351,
+   "bytes": 7019917,
+   "first_date": "2014-12-05",
+   "last_date": "2026-12-04"
   },
   {
    "file": "bars_06.parquet",
    "tickers": [
-    "RKT",
     "RL",
     "RLI",
     "RMD",
@@ -1095,7 +1096,6 @@
     "TDG",
     "TDY",
     "TEAM",
-    "TECH",
     "TEM",
     "TER",
     "TFC",
@@ -1129,18 +1129,18 @@
     "TRU",
     "TRV",
     "TSCO",
-    "TSEM"
+    "TSEM",
+    "TSLA",
+    "TSM"
    ],
-   "rows": 385856,
-   "bytes": 7302784,
-   "first_date": "2014-11-28",
-   "last_date": "2026-11-28"
+   "rows": 387484,
+   "bytes": 7350811,
+   "first_date": "2014-12-05",
+   "last_date": "2026-12-05"
   },
   {
    "file": "bars_07.parquet",
    "tickers": [
-    "TSLA",
-    "TSM",
     "TSN",
     "TT",
     "TTC",
@@ -1288,18 +1288,18 @@
     "ZM",
     "ZS",
     "ZTS",
-    "^DJI"
+    "^DJI",
+    "^FVX",
+    "^GSPC"
    ],
-   "rows": 418478,
-   "bytes": 7811911,
-   "first_date": "2014-11-28",
-   "last_date": "2026-11-27"
+   "rows": 418653,
+   "bytes": 7802008,
+   "first_date": "2014-12-04",
+   "last_date": "2026-12-04"
   },
   {
    "file": "bars_08.parquet",
    "tickers": [
-    "^FVX",
-    "^GSPC",
     "^IRX",
     "^NDX",
     "^RUT",
@@ -1309,10 +1309,10 @@
     "^VIX3M",
     "^VVIX"
    ],
-   "rows": 30161,
-   "bytes": 667764,
-   "first_date": "2014-11-28",
-   "last_date": "2026-11-27"
+   "rows": 24132,
+   "bytes": 537380,
+   "first_date": "2014-12-04",
+   "last_date": "2026-12-04"
   }
  ],
  "fields": [
@@ -1326,6 +1326,6 @@
   "volume"
  ],
  "adjustment": "adj_close = dividends+splits adjusted (yfinance auto_adjust=False); open/high/low/close are split-adjusted raw prints",
- "rows": 3216002,
+ "rows": 3212314,
  "macro": "see fetch_fred.py / macro_manifest.json (decoupled 2026-09-16)"
 }
