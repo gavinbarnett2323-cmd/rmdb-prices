@@ -1,0 +1,40 @@
+# BTC stress relay (2026-12-10) for the Charts page's BTC stress section (Investing/Charts/btc_stress.py in the vault).
+# Gavin, 2026-12-10: "a few of these have N/A can we add this to github in a way where we can source any data missing".
+# Three runs a day because the sources publish the day before at different times (Coin Metrics MVRV and Binance open
+# interest land several hours after the UTC close). A push to the script or this file is a verification run.
+# Writes relay/btc_stress_recent.json. Display only.
+name: btc-stress-relay
+on:
+  schedule:
+    - cron: "41 5 * * *"
+    - cron: "41 11 * * *"
+    - cron: "41 17 * * *"
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - "relay/fetch_btc_stress.py"
+      - ".github/workflows/btc_stress.yml"
+permissions:
+  contents: write
+concurrency:
+  group: btc-stress-relay
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Fetch the BTC stress inputs (public endpoints, no key)
+        run: python3 relay/fetch_btc_stress.py
+      - name: Commit
+        run: |
+          git config user.name  "btc-stress-relay-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add relay/btc_stress_recent.json
+          git diff --staged --quiet && echo "nothing to commit" && exit 0
+          git commit -m "btc stress $(date -u +%F\ %H:%M)"
+          for i in 1 2 3 4 5; do git pull --rebase --autostash origin main && git push && break || sleep 5; done
