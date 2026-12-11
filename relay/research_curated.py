@@ -185,7 +185,7 @@ def fred_one(sid, timeout=8):
     return None, "; ".join(errs)
 
 
-def block_fred(OUT, budget=150):
+def block_fred(OUT, budget=20):
     out, errs, t0 = {}, {}, time.time()
     for sid in FRED:
         if time.time() - t0 > budget:
@@ -235,7 +235,8 @@ def block_yf(OUT):
 # ---------------------------------------------------------------------------------------------------- World Bank pink sheet
 def block_worldbank(OUT):
     import pandas as pd
-    links = ["https://thedocs.worldbank.org/en/doc/5d903e848db1d1b83e0ec8f744e55570-0350012021/related/CMO-Historical-Data-Monthly.xlsx"]
+    links = ["https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+             "https://thedocs.worldbank.org/en/doc/5d903e848db1d1b83e0ec8f744e55570-0350012021/related/CMO-Historical-Data-Monthly.xlsx"]
     for page in ("https://www.worldbank.org/en/research/commodity-markets",):
         try:
             r = web(page)
@@ -271,6 +272,9 @@ def block_worldbank(OUT):
                 if not m:
                     continue
                 rows.append(["%s-%s" % (m.group(1), m.group(2))] + [num(v) for v in x.iloc[i, 1:].tolist()])
+            if rows and rows[-1][0] < "%d-06" % (datetime.datetime.now(datetime.timezone.utc).year - 1) and u != links[-1]:
+                REP.setdefault("worldbank_tries", []).append([u, "stale, last %s" % rows[-1][0]])
+                continue
             dump(OUT, "worldbank.json.gz", {"url": u, "columns": cols, "units": units, "rows": rows})
             REP["worldbank"] = {"url": u, "columns": len(cols), "rows": len(rows), "first": rows[0][0] if rows else None,
                                 "last": rows[-1][0] if rows else None}
@@ -420,6 +424,45 @@ def save_raw(OUT, name, content):
         f.write(content)
 
 
+def fed_sdmx(OUT, rel, keep, got):
+    """a whole Fed data download release (SDMX XML in a zip) -> {series: {"text": attributes and notes, "d": dates, "v": values}};
+    keep = words that must all appear in a series' text for it to be kept (none = keep every series)"""
+    import xml.etree.ElementTree as ET
+    r = web("https://www.federalreserve.gov/datadownload/Output.aspx?rel=%s&filetype=zip" % rel, timeout=300)
+    if not (r.ok and r.content[:2] == b"PK"):
+        got["fed_%s" % rel] = [r.status_code, len(r.content), r.headers.get("content-type", ""), r.text[:200]]
+        return
+    zf = zipfile.ZipFile(io.BytesIO(r.content))
+    out = {}
+    for nm in zf.namelist():
+        if not nm.lower().endswith(".xml") or "struct" in nm.lower():
+            continue
+        with zf.open(nm) as f:
+            cur, txt, d, v = None, [], [], []
+            for ev, el in ET.iterparse(f, events=("start", "end")):
+                tag = el.tag.rsplit("}", 1)[-1]
+                if ev == "start" and tag == "Series":
+                    cur, txt, d, v = dict(el.attrib), [], [], []
+                elif ev == "end" and cur is not None and tag == "Obs":
+                    a = el.attrib
+                    if "TIME_PERIOD" in a and a.get("OBS_VALUE") not in (None, "", "NA", "ND"):
+                        try:
+                            d.append(a["TIME_PERIOD"]); v.append(float(a["OBS_VALUE"]))
+                        except ValueError:
+                            pass
+                    el.clear()
+                elif ev == "end" and cur is not None and tag in ("AnnotationText", "AnnotationTitle", "AnnotationType") and el.text:
+                    txt.append(el.text.strip())
+                elif ev == "end" and tag == "Series" and cur is not None:
+                    text = " | ".join(["%s=%s" % kv for kv in cur.items()] + txt)
+                    if all(k in text.lower() for k in keep) and d:
+                        out[cur.get("SERIES_NAME", str(len(out)))] = {"text": text[:600], "d": d, "v": v}
+                    cur = None
+                    el.clear()
+    dump(OUT, "fed_%s.json.gz" % rel.lower(), out)
+    got["fed_%s" % rel] = [r.status_code, len(r.content), len(out)]
+
+
 def block_macro(OUT):
     got = {}
 
@@ -430,7 +473,7 @@ def block_macro(OUT):
             ok = r.ok and len(r.content) > 200
             if ok:
                 save_raw(OUT, name, r.content)
-            got[name] = [url, r.status_code, len(r.content), ok, round(time.time() - t0, 1), r.text[:160] if not ok else ""]
+            got[name] = [url, r.status_code, len(r.content), ok, round(time.time() - t0, 1), r.text[:300]]
         except Exception as e:
             got[name] = [url, "%s: %s" % (type(e).__name__, str(e)[:160])]
         print("  macro", name, got[name][1:4] if len(got[name]) > 3 else got[name][1], flush=True)
@@ -439,13 +482,17 @@ def block_macro(OUT):
     grab("fed_g17_ip_sa.txt.gz", "https://www.federalreserve.gov/releases/g17/ipdisk/ip_sa.txt")
     grab("fed_g17_utl_sa.txt.gz", "https://www.federalreserve.gov/releases/g17/ipdisk/utl_sa.txt")
     # Federal Reserve data download program, whole releases: H.8 bank balance sheets, charge-off and delinquency rates, SLOOS
-    for rel in ("H8", "CHGDEL", "SLOOS"):
-        grab("fed_ddp_%s.zip.gz" % rel, "https://www.federalreserve.gov/datadownload/Output.aspx?rel=%s&filetype=zip&label=include&layout=seriescolumn" % rel)
+    for rel, keep in (("H8", ("deposit", "small")), ("CHGDEL", ()), ("SLOOS", ())):
+        try:
+            fed_sdmx(OUT, rel, keep, got)
+        except Exception as e:
+            got["fed_%s" % rel] = "%s: %s" % (type(e).__name__, str(e)[:200])
+        print("  macro fed", rel, got.get("fed_%s" % rel), flush=True)
     # Census economic indicators (no key needed for a few calls)
     base = "https://api.census.gov/data/timeseries/eits/"
-    grab("census_m3_no.json.gz", base + "m3?get=cell_value,data_type_code,category_code,seasonally_adj,time_slot_id&time=from+1992&data_type_code=NO&seasonally_adj=yes")
-    grab("census_resconst.json.gz", base + "resconst?get=cell_value,data_type_code,category_code,seasonally_adj,time_slot_id&time=from+1959&category_code=STARTS&seasonally_adj=yes")
-    grab("census_marts.json.gz", base + "marts?get=cell_value,data_type_code,category_code,seasonally_adj,time_slot_id&time=from+1992&data_type_code=SM&seasonally_adj=yes")
+    grab("census_m3_no.json.gz", base + "m3?get=cell_value,data_type_code,category_code,seasonally_adj,time_slot_id&for=us:*&time=from+1992&data_type_code=NO")
+    grab("census_resconst.json.gz", base + "resconst?get=cell_value,data_type_code,category_code,seasonally_adj,time_slot_id&for=us:*&time=from+1959&category_code=STARTS")
+    grab("census_marts.json.gz", base + "marts?get=cell_value,data_type_code,category_code,seasonally_adj,time_slot_id&for=us:*&time=from+1992&data_type_code=SM")
     # BTS monthly transportation statistics (rail carloads and intermodal, truck tonnage, airline passenger miles, load factor)
     grab("bts_mts.csv.gz", "https://data.bts.gov/resource/crem-w557.csv?$limit=50000")
     # BEA NIPA flat file, quarterly; kept to the software investment line and GDP
