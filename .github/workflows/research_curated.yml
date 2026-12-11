@@ -1,0 +1,46 @@
+# Research data job for the curated ticker stress study, round two (2026-12-10). Never scheduled.
+# Runs relay/research_curated.py when it or this file changes, or by hand. Output goes to the ORPHAN branch research-curated
+# (folder round2/), never to main, so the daily relays' checkouts stay small. Nothing on the decision path reads it.
+name: research-curated
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - "relay/research_curated.py"
+      - ".github/workflows/research_curated.yml"
+permissions:
+  contents: write
+concurrency:
+  group: research-curated
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install
+        run: pip install --quiet yfinance pandas numpy requests openpyxl lxml pdfplumber
+      - name: Pull the data
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/out"
+          python3 -u relay/research_curated.py "$RUNNER_TEMP/out" 2>&1 | tee "$RUNNER_TEMP/out/log.txt"
+          echo "exit=$?" >> "$RUNNER_TEMP/out/log.txt"
+      - name: Publish to the research-curated branch
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP"
+          git config --global user.name "research-curated-bot"
+          git config --global user.email "actions@users.noreply.github.com"
+          REPO="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          if git clone -q --depth 1 --branch research-curated "$REPO" rc 2>/dev/null; then echo "branch exists"; else
+            mkdir rc && cd rc && git init -q && git checkout -q -b research-curated && git remote add origin "$REPO" && cd ..; fi
+          rm -rf rc/round2 && mkdir -p rc/round2 && cp -r out/. rc/round2/
+          date -u +%FT%TZ > rc/round2/DONE
+          cd rc && git add -A && (git diff --staged --quiet || git commit -q -m "research-curated round2 $(date -u +%F' '%H:%M)")
+          for i in 1 2 3 4 5; do git push -q origin research-curated && break || (git pull -q --rebase origin research-curated; sleep 5); done
