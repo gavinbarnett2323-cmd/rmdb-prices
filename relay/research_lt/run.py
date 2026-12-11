@@ -557,10 +557,36 @@ def stage_comfort(OUT):
     return 0
 
 
+def stage_positioning(OUT):
+    """2026-12-10 emotion inputs, round 2: the CFTC's weekly Traders in Financial Futures report for the E-mini S&P 500 (public reporting
+    API, no key): open interest and the asset manager and leveraged fund positions. Nothing on the decision path reads it."""
+    rep = {"at": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ")}
+    try:
+        url = ("https://publicreporting.cftc.gov/resource/gpe5-46if.json?$select=report_date_as_yyyy_mm_dd,open_interest_all,"
+               "asset_mgr_positions_long,asset_mgr_positions_short,lev_money_positions_long,lev_money_positions_short"
+               "&$where=cftc_contract_market_code='13874A'&$order=report_date_as_yyyy_mm_dd&$limit=5000")
+        r = S.get(url, timeout=60)
+        rep["status"] = r.status_code
+        rows = r.json() if r.ok else []
+        rep["n"] = len(rows)
+        with open(os.path.join(OUT, "cftc_es_tff.csv"), "w") as f:
+            f.write("report_date,open_interest,asset_mgr_long,asset_mgr_short,lev_money_long,lev_money_short\n")
+            for x in rows:
+                f.write("%s,%s,%s,%s,%s,%s\n" % (x["report_date_as_yyyy_mm_dd"][:10], x.get("open_interest_all", ""), x.get("asset_mgr_positions_long", ""),
+                                               x.get("asset_mgr_positions_short", ""), x.get("lev_money_positions_long", ""), x.get("lev_money_positions_short", "")))
+        if rows:
+            rep["first"] = rows[0]["report_date_as_yyyy_mm_dd"][:10]; rep["last"] = rows[-1]["report_date_as_yyyy_mm_dd"][:10]
+    except Exception as e:
+        rep["error"] = "%s: %s" % (type(e).__name__, str(e)[:160])
+    json.dump(rep, open(os.path.join(OUT, "positioning_report.json"), "w"), indent=1)
+    print(json.dumps(rep), flush=True)
+    return 0
+
+
 def main():
     stage, OUT = sys.argv[1], sys.argv[2]
     os.makedirs(OUT, exist_ok=True)
-    fn = {"probe": stage_probe, "probe2": stage_probe2, "master": stage_master, "prices": stage_prices, "prices2": stage_prices, "comfort": stage_comfort}.get(stage)
+    fn = {"probe": stage_probe, "probe2": stage_probe2, "master": stage_master, "prices": stage_prices, "prices2": stage_prices, "comfort": stage_comfort, "positioning": stage_positioning}.get(stage)
     if fn is None:
         print("unknown stage", stage)
         return 2
