@@ -15,6 +15,8 @@ Writes into OUT (published by the workflow to the orphan branch research-curated
   nics_pages.json.gz {"pdf_url": ..., "pages": [text, ...]}   FBI NICS month/year by state/type, raw page text
   nics_totals.json.gz{"pdf_url": ..., "pages": [text, ...]}   FBI NICS month/year totals, raw page text
   insider.json.gz    {ticker: [[trans_date, filing_date, code, shares, price, relationship, title], ...]}  SEC Form 4 data sets, codes P and S
+  fed_g17_*.txt.gz, fed_ddp_*.zip.gz, census_*.json.gz, bts_mts.csv.gz, bea_nipa_q.txt.gz, bls.json.gz
+                     the industry series at their own sources (FRED does not answer GitHub's runners), saved raw
   report.json        what came back, what failed and why (a failure is named, never filled in)
 Nothing on the decision path reads any of it."""
 import csv
@@ -32,7 +34,23 @@ import zipfile
 
 import requests
 
-UA_SEC = "rmdb-prices research bot (github.com/gavinbarnett2323-cmd/rmdb-prices) gavinbarnett2323-cmd@users.noreply.github.com"
+def _sec_ua():
+    """the SEC wants a contact in the User-Agent: the SEC_UA secret, else the UA constant in fetch_flow.py (read as text, never
+    imported), the same rule research_fundamentals.py follows"""
+    ua = os.environ.get("SEC_UA", "").strip()
+    if ua:
+        return ua
+    try:
+        src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fetch_flow.py"), encoding="utf-8").read()
+        m = re.search(r'^UA\s*=\s*(["\'])(.*?)\1', src, re.M)
+        if m:
+            return m.group(2)
+    except Exception:
+        pass
+    return "rmdb-prices research relay"
+
+
+UA_SEC = _sec_ua()
 UA_WEB = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 S = requests.Session()
 REP = {"at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")}
@@ -127,12 +145,12 @@ def _parse_csv_text(text):
     return d, v
 
 
-def fred_one(sid, timeout=25):
+def fred_one(sid, timeout=8):
     """FRED's public csv endpoint, then the legacy text endpoint, then ALFRED's csv; short timeouts so a slow or blocked
     host cannot hold the whole job (run 1 spent half an hour inside this block without finishing)"""
     hdr = {"Accept": "text/csv,text/plain,*/*;q=0.8", "Referer": "https://fred.stlouisfed.org/"}
     errs = []
-    for attempt in range(2):
+    for attempt in range(1):
         try:
             r = web("https://fred.stlouisfed.org/graph/fredgraph.csv?id=%s" % sid, headers=hdr, timeout=timeout)
             if r.ok and "," in r.text[:200]:
@@ -167,7 +185,7 @@ def fred_one(sid, timeout=25):
     return None, "; ".join(errs)
 
 
-def block_fred(OUT, budget=1800):
+def block_fred(OUT, budget=150):
     out, errs, t0 = {}, {}, time.time()
     for sid in FRED:
         if time.time() - t0 > budget:
@@ -217,8 +235,8 @@ def block_yf(OUT):
 # ---------------------------------------------------------------------------------------------------- World Bank pink sheet
 def block_worldbank(OUT):
     import pandas as pd
-    links = []
-    for page in ("https://www.worldbank.org/en/research/commodity-markets", "https://www.worldbank.org/en/research/commodity-markets#1"):
+    links = ["https://thedocs.worldbank.org/en/doc/5d903e848db1d1b83e0ec8f744e55570-0350012021/related/CMO-Historical-Data-Monthly.xlsx"]
+    for page in ("https://www.worldbank.org/en/research/commodity-markets",):
         try:
             r = web(page)
             links += re.findall(r'href="([^"]*CMO-Historical-Data-Monthly\.xlsx)"', r.text)
@@ -256,6 +274,7 @@ def block_worldbank(OUT):
             dump(OUT, "worldbank.json.gz", {"url": u, "columns": cols, "units": units, "rows": rows})
             REP["worldbank"] = {"url": u, "columns": len(cols), "rows": len(rows), "first": rows[0][0] if rows else None,
                                 "last": rows[-1][0] if rows else None}
+            print("  worldbank", REP["worldbank"], flush=True)
             return
         except Exception as e:
             REP.setdefault("worldbank_tries", []).append([u, "%s: %s" % (type(e).__name__, str(e)[:160])])
@@ -276,20 +295,19 @@ def pdf_pages(content):
 
 
 def block_nics(OUT):
-    jobs = {
-        "nics_totals.json.gz": ["https://www.fbi.gov/file-repository/cjis/nics_firearm_checks_-_month_year.pdf/view",
-                                "https://www.fbi.gov/file-repository/nics_firearm_checks_-_month_year.pdf/view",
-                                "https://www.fbi.gov/file-repository/cjis/nics_firearm_checks_-_month_year.pdf/@@download/file"],
-        "nics_pages.json.gz": ["https://www.fbi.gov/file-repository/cjis/nics_firearm_checks_-_month_year_by_state_type.pdf/view",
-                               "https://www.fbi.gov/file-repository/nics_firearm_checks_-_month_year_by_state_type.pdf/view",
-                               "https://www.fbi.gov/file-repository/cjis/nics_firearm_checks_-_month_year_by_state_type.pdf/@@download/file"],
-    }
+    jobs = {}
+    for name, stem in (("nics_pages.json.gz", "nics_firearm_checks_-_month_year_by_state_type.pdf"), ("nics_totals.json.gz", "nics_firearm_checks_-_month_year.pdf")):
+        jobs[name] = ["https://www.fbi.gov/file-repository/cjis/%s/@@download/file" % stem, "https://www.fbi.gov/file-repository/cjis/%s" % stem,
+                      "https://www.fbi.gov/file-repository/cjis/%s/view" % stem, "https://www.fbi.gov/file-repository/%s/@@download/file" % stem,
+                      "https://www.fbi.gov/file-repository/%s/view" % stem, "https://www.fbi.gov/file-repository/%s" % stem]
     for name, urls in jobs.items():
         for u in urls:
             try:
                 r = web(u, headers={"Accept": "application/pdf,*/*"})
                 ok = r.ok and r.content[:4] == b"%PDF"
-                REP.setdefault("nics_tries", []).append([u, r.status_code, len(r.content), ok])
+                REP.setdefault("nics_tries", []).append([u, r.status_code, len(r.content), ok, r.headers.get("content-type", ""),
+                                                         "" if ok else r.text[:120]])
+                print("  nics", u, r.status_code, len(r.content), ok, flush=True)
                 if not ok:
                     continue
                 pages = pdf_pages(r.content)
@@ -333,17 +351,25 @@ def block_insider(OUT):
             r = sec(page)
             found = re.findall(r'href="([^"]*_form345\.zip)"', r.text)
             REP.setdefault("insider_pages", []).append([page, r.status_code, len(found)])
+            print("  insider page", page, r.status_code, len(found), flush=True)
             links += found
         except Exception as e:
             REP.setdefault("insider_pages", []).append([page, "%s: %s" % (type(e).__name__, str(e)[:100])])
     links = sorted(set(("https://www.sec.gov" + u) if u.startswith("/") else u for u in links))
+    if not links:
+        yr = datetime.datetime.now(datetime.timezone.utc).year
+        links = ["https://www.sec.gov/files/structureddata/data/insider-transactions-data-sets/%dq%d_form345.zip" % (y, q)
+                 for y in range(2006, yr + 1) for q in (1, 2, 3, 4)]
+        REP["insider_links_built"] = True
     REP["insider_files"] = len(links)
+    print("  insider files to try", len(links), "ua", UA_SEC[:20], flush=True)
     out, errs = {}, {}
     for u in links:
         try:
             r = sec(u, timeout=300)
             if not r.ok:
                 errs[u] = r.status_code
+                print("  insider", u.rsplit("/", 1)[-1], r.status_code, flush=True)
                 continue
             zf = zipfile.ZipFile(io.BytesIO(r.content))
             sub = {}
@@ -382,10 +408,77 @@ def block_insider(OUT):
     REP["insider"] = {"tickers": len(out), "rows": sum(len(v) for v in out.values()), "errors": errs}
 
 
+
+# ------------------------------------------------------------------------------------------- the same numbers at their sources
+# FRED does not answer GitHub's runners (every fred-relay run since September timed out), so round two reads the
+# industry series where FRED itself gets them: the Fed (industrial production, bank deposits, bad loans, lending
+# standards), the Census Bureau (factory orders, housing starts, retail sales), the BLS (jobs, producer prices),
+# the BEA (software investment) and the BTS (freight and air traffic). Raw answers are saved as they came; the
+# vault's prep step parses them. A source that fails is named in report.json.
+def save_raw(OUT, name, content):
+    with gzip.open(os.path.join(OUT, name), "wb") as f:
+        f.write(content)
+
+
+def block_macro(OUT):
+    got = {}
+
+    def grab(name, url, kind="web", **kw):
+        t0 = time.time()
+        try:
+            r = web(url, timeout=kw.pop("timeout", 120), **kw)
+            ok = r.ok and len(r.content) > 200
+            if ok:
+                save_raw(OUT, name, r.content)
+            got[name] = [url, r.status_code, len(r.content), ok, round(time.time() - t0, 1), r.text[:160] if not ok else ""]
+        except Exception as e:
+            got[name] = [url, "%s: %s" % (type(e).__name__, str(e)[:160])]
+        print("  macro", name, got[name][1:4] if len(got[name]) > 3 else got[name][1], flush=True)
+
+    # Federal Reserve G.17: industrial production and capacity use, every series, seasonally adjusted
+    grab("fed_g17_ip_sa.txt.gz", "https://www.federalreserve.gov/releases/g17/ipdisk/ip_sa.txt")
+    grab("fed_g17_utl_sa.txt.gz", "https://www.federalreserve.gov/releases/g17/ipdisk/utl_sa.txt")
+    # Federal Reserve data download program, whole releases: H.8 bank balance sheets, charge-off and delinquency rates, SLOOS
+    for rel in ("H8", "CHGDEL", "SLOOS"):
+        grab("fed_ddp_%s.zip.gz" % rel, "https://www.federalreserve.gov/datadownload/Output.aspx?rel=%s&filetype=zip&label=include&layout=seriescolumn" % rel)
+    # Census economic indicators (no key needed for a few calls)
+    base = "https://api.census.gov/data/timeseries/eits/"
+    grab("census_m3_no.json.gz", base + "m3?get=cell_value,data_type_code,category_code,seasonally_adj,time_slot_id&time=from+1992&data_type_code=NO&seasonally_adj=yes")
+    grab("census_resconst.json.gz", base + "resconst?get=cell_value,data_type_code,category_code,seasonally_adj,time_slot_id&time=from+1959&category_code=STARTS&seasonally_adj=yes")
+    grab("census_marts.json.gz", base + "marts?get=cell_value,data_type_code,category_code,seasonally_adj,time_slot_id&time=from+1992&data_type_code=SM&seasonally_adj=yes")
+    # BTS monthly transportation statistics (rail carloads and intermodal, truck tonnage, airline passenger miles, load factor)
+    grab("bts_mts.csv.gz", "https://data.bts.gov/resource/crem-w557.csv?$limit=50000")
+    # BEA NIPA flat file, quarterly; kept to the software investment line and GDP
+    try:
+        r = web("https://apps.bea.gov/national/Release/TXT/NipaDataQ.txt", timeout=300)
+        keep = [ln for ln in r.text.splitlines() if ln.split(",")[0].strip('"').lstrip("%") in ("SeriesCode", "B985RC", "A191RC", "Y033RC")]
+        save_raw(OUT, "bea_nipa_q.txt.gz", "\n".join(keep).encode())
+        got["bea_nipa_q.txt.gz"] = [r.url, r.status_code, len(r.content), len(keep) > 10]
+    except Exception as e:
+        got["bea_nipa_q.txt.gz"] = ["NipaDataQ", "%s: %s" % (type(e).__name__, str(e)[:160])]
+    print("  macro bea", got["bea_nipa_q.txt.gz"][1:], flush=True)
+    # BLS public API v1 (no key: 10 years a call): information jobs, computer systems design jobs, nitrogen fertilizer PPI
+    bls = {}
+    ids = ["CES5000000001", "CES6054150001", "PCU325311325311", "PCU311351311351"]
+    for y0 in (1990, 2000, 2010, 2020):
+        try:
+            r = S.post("https://api.bls.gov/publicAPI/v1/timeseries/data/", json={"seriesid": ids, "startyear": str(y0), "endyear": str(y0 + 9)},
+                       headers={"User-Agent": UA_WEB, "Content-type": "application/json"}, timeout=120)
+            j = r.json()
+            bls[str(y0)] = j
+            print("  macro bls", y0, r.status_code, j.get("status"), flush=True)
+        except Exception as e:
+            bls[str(y0)] = {"error": "%s: %s" % (type(e).__name__, str(e)[:160])}
+        time.sleep(2)
+    save_raw(OUT, "bls.json.gz", json.dumps(bls).encode())
+    got["bls.json.gz"] = {k: (v.get("status") if isinstance(v, dict) else None) for k, v in bls.items()}
+    REP["macro"] = got
+
+
 def main():
     OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "research", "curated")
     os.makedirs(OUT, exist_ok=True)
-    for name, fn in (("yf", block_yf), ("worldbank", block_worldbank), ("nics", block_nics), ("insider", block_insider), ("fred", block_fred)):
+    for name, fn in (("yf", block_yf), ("worldbank", block_worldbank), ("nics", block_nics), ("macro", block_macro), ("insider", block_insider), ("fred", block_fred)):
         t0 = time.time()
         try:
             fn(OUT)
@@ -394,7 +487,7 @@ def main():
         REP.setdefault("seconds", {})[name] = round(time.time() - t0)
         json.dump(REP, open(os.path.join(OUT, "report.json"), "w"), indent=1)
         print(name, "done in", REP["seconds"][name], "s", flush=True)
-    print(json.dumps({k: (v if k in ("seconds", "worldbank", "insider") else "...") for k, v in REP.items()}, indent=1)[:3000], flush=True)
+    print(json.dumps({k: (v if k in ("seconds", "worldbank", "insider", "macro") else "...") for k, v in REP.items()}, indent=1, default=str)[:4000], flush=True)
     return 0
 
 
