@@ -1,1 +1,42 @@
-unknown stage comfort
+/home/runner/work/rmdb-prices/rmdb-prices/relay/research_lt/run.py:464: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  rep = {"at": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ")}
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+/home/runner/work/rmdb-prices/rmdb-prices/relay/research_lt/run.py:472: Pandas4Warning: The xlrd engine is deprecated and will be removed in a future version. Use the calamine engine instead, by setting engine='calamine'.
+  x = pd.read_excel(path, sheet_name=None, header=None)
+{
+ "at": "2026-12-11T06:07Z",
+ "finra_page": 403,
+ "finra_links": [
+  "https://www.finra.org/sites/default/files/2021-03/margin-statistics.xlsx"
+ ],
+ "finra_tries": [
+  [
+   "https://www.finra.org/sites/default/files/2021-03/margin-statistics.xlsx",
+   403,
+   5339
+  ]
+ ],
+ "naaim_page": 200,
+ "naaim_links": [],
+ "aaii": [
+  200,
+  1321472
+ ],
+ "aaii_sheets": {
+  "SENTIMENT": [
+   2270,
+   14
+  ],
+  "CHART": [
+   47,
+   11
+  ],
+  "Terms of Service": [
+   0,
+   0
+  ]
+ }
+}
+exit=0
