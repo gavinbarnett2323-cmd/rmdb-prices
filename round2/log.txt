@@ -1,0 +1,2 @@
+/home/runner/work/rmdb-prices/rmdb-prices/relay/research_curated.py:38: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  REP = {"at": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ")}
