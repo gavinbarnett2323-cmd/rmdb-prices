@@ -54,17 +54,17 @@ $CMA: possibly delisted; no price data found  (1d 1928-01-05 -> 2026-12-11)
   yf NVO 1981-04-30..2026-12-10 11497
   yf F 1972-06-01..2026-12-10 13746
   yf TM 1980-03-17..2026-12-10 11780
-yf done in 58 s
-  worldbank {'url': 'https://thedocs.worldbank.org/en/doc/5d903e848db1d1b83e0ec8f744e55570-0350012021/related/CMO-Historical-Data-Monthly.xlsx', 'columns': 72, 'rows': 780, 'first': '1960-01', 'last': '2024-12'}
+yf done in 59 s
+  worldbank {'url': 'https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx', 'columns': 72, 'rows': 803, 'first': '1960-01', 'last': '2026-11'}
 worldbank done in 1 s
   nics https://www.fbi.gov/file-repository/cjis/nics_firearm_checks_-_month_year_by_state_type.pdf/@@download/file 200 1696345 True
   nics https://www.fbi.gov/file-repository/cjis/nics_firearm_checks_-_month_year.pdf/@@download/file 200 275063 True
-nics done in 34 s
+nics done in 13 s
   macro fed_g17_ip_sa.txt.gz [200, 2755976, True]
   macro fed_g17_utl_sa.txt.gz [200, 509648, True]
-  macro fed_ddp_H8.zip.gz [200, 0, False]
-  macro fed_ddp_CHGDEL.zip.gz [200, 0, False]
-  macro fed_ddp_SLOOS.zip.gz [200, 0, False]
+  macro fed H8 [200, 8467508, 28]
+  macro fed CHGDEL [200, 282290, 264]
+  macro fed SLOOS [200, 245686, 638]
   macro census_m3_no.json.gz [200, 8764, True]
   macro census_resconst.json.gz [200, 8764, True]
   macro census_marts.json.gz [200, 8764, True]
@@ -74,7 +74,7 @@ nics done in 34 s
   macro bls 2000 200 REQUEST_SUCCEEDED
   macro bls 2010 200 REQUEST_SUCCEEDED
   macro bls 2020 200 REQUEST_SUCCEEDED
-macro done in 19 s
+macro done in 20 s
   insider page https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets 200 83
   insider page https://www.sec.gov/dera/data/form-345 200 83
   insider files to try 83 ua ResearchMonster/1.0 
@@ -161,4 +161,107 @@ insider 2025q2_form345.zip 7594 5603
 insider 2025q3_form345.zip 5684 8517
 insider 2025q4_form345.zip 5909 6906
 insider 2026q1_form345.zip 10991 6901
-insider done in 99 s
+insider done in 90 s
+  fred RAILFRTCARLOADSD11 FAILED fredgraph ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read; legacy ReadTimeout; alfred ReadTimeout
+fred done in 26 s
+{
+ "at": "...",
+ "yf": "...",
+ "seconds": {
+  "yf": 59,
+  "worldbank": 1,
+  "nics": 13,
+  "macro": 20,
+  "insider": 90,
+  "fred": 26
+ },
+ "worldbank_links": "...",
+ "worldbank": {
+  "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+  "columns": 72,
+  "rows": 803,
+  "first": "1960-01",
+  "last": "2026-11"
+ },
+ "nics_tries": "...",
+ "nics_pages.json.gz": "...",
+ "nics_totals.json.gz": "...",
+ "macro": {
+  "fed_g17_ip_sa.txt.gz": [
+   "https://www.federalreserve.gov/releases/g17/ipdisk/ip_sa.txt",
+   200,
+   2755976,
+   true,
+   1.4,
+   "\"B50001: Total index\"\r\n\"B50001\"        1919       4.8739    4.6585    4.5238    4.6046    4.6315    4.9277    5.2239    5.3047    5.1970    5.1432    5.0624    5.1432\r\n\"B50001\"        1920       5.6279    5.6279    5.5201    5.2239    5.3586    5.4124    5.2778    5.3047    5.1162    4.9008    4.496"
+  ],
+  "fed_g17_utl_sa.txt.gz": [
+   "https://www.federalreserve.gov/releases/g17/ipdisk/utl_sa.txt",
+   200,
+   509648,
+   true,
+   0.3,
+   "\"B50001: Total index\"\r\n\"B50001\"        1967      89.3902   87.9750   87.0835   87.5089   86.3566   85.9603   85.3833   86.6339   86.1122   86.4325   87.2856   87.8417\r\n\"B50001\"        1968      87.3856   87.3520   87.2794   87.0627   87.6951   87.6744   87.2002   87.1055   87.0988   86.9369   87.724"
+  ],
+  "fed_H8": [
+   200,
+   8467508,
+   28
+  ],
+  "fed_CHGDEL": [
+   200,
+   282290,
+   264
+  ],
+  "fed_SLOOS": [
+   200,
+   245686,
+   638
+  ],
+  "census_m3_no.json.gz": [
+   "https://api.census.gov/data/timeseries/eits/m3?get=cell_value,data_type_code,category_code,seasonally_adj,time_slot_id&for=us:*&time=from+1992&data_type_code=NO",
+   200,
+   8764,
+   true,
+   0.1,
+   "<html style=\"font-size: 14px;\">\n\n<head>\n    <title>Missing Key</title>\n    <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"assets/styles.css\">\n    <script type=\"text/javascript\" src=\"assets/jquery-1.4.4.min.js\"></script>\n    <script type=\"tex"
+  ],
+  "census_resconst.json.gz": [
+   "https://api.census.gov/data/timeseries/eits/resconst?get=cell_value,data_type_code,category_code,seasonally_adj,time_slot_id&for=us:*&time=from+1959&category_code=STARTS",
+   200,
+   8764,
+   true,
+   0.1,
+   "<html style=\"font-size: 14px;\">\n\n<head>\n    <title>Missing Key</title>\n    <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"assets/styles.css\">\n    <script type=\"text/javascript\" src=\"assets/jquery-1.4.4.min.js\"></script>\n    <script type=\"tex"
+  ],
+  "census_marts.json.gz": [
+   "https://api.census.gov/data/timeseries/eits/marts?get=cell_value,data_type_code,category_code,seasonally_adj,time_slot_id&for=us:*&time=from+1992&data_type_code=SM",
+   200,
+   8764,
+   true,
+   0.1,
+   "<html style=\"font-size: 14px;\">\n\n<head>\n    <title>Missing Key</title>\n    <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"assets/styles.css\">\n    <script type=\"text/javascript\" src=\"assets/jquery-1.4.4.min.js\"></script>\n    <script type=\"tex"
+  ],
+  "bts_mts.csv.gz": [
+   "https://data.bts.gov/resource/crem-w557.csv?$limit=50000",
+   200,
+   751233,
+   true,
+   4.6,
+   "\"index\",\"date\",\"safety_general_aviation\",\"safety_highway_fatalities_1\",\"safety_highway_fatalities\",\"system_use_u_s_airline_2\",\"system_use_u_s_airline_1\",\"system_use_u_s_airline\",\"system_use_transit_ridership_2\",\"system_use_transit_ridership_1\",\"system_use_transit_ridership\",\"system_use_freight_rail_"
+  ],
+  "bea_nipa_q.txt.gz": [
+   "https://apps.bea.gov/national/Release/TXT/NipaDataQ.txt",
+   200,
+   35579545,
+   true
+  ],
+  "bls.json.gz": {
+   "1990": "REQUEST_SUCCEEDED",
+   "2000": "REQUEST_SUCCEEDED",
+   "2010": "REQUEST_SUCCEEDED",
+   "2020": "REQUEST_SUCCEEDED"
+  }
+ },
+ "insider_universe": 
+exit=0

@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T07:16Z",
+ "at": "2026-12-11T07:20Z",
  "yf": {
   "ok": {
    "CC=F": [
@@ -273,22 +273,23 @@
   }
  },
  "seconds": {
-  "yf": 58,
+  "yf": 59,
   "worldbank": 1,
-  "nics": 34,
-  "macro": 19,
-  "insider": 99
+  "nics": 13,
+  "macro": 20,
+  "insider": 90,
+  "fred": 26
  },
  "worldbank_links": [
-  "https://thedocs.worldbank.org/en/doc/5d903e848db1d1b83e0ec8f744e55570-0350012021/related/CMO-Historical-Data-Monthly.xlsx",
-  "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+  "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+  "https://thedocs.worldbank.org/en/doc/5d903e848db1d1b83e0ec8f744e55570-0350012021/related/CMO-Historical-Data-Monthly.xlsx"
  ],
  "worldbank": {
-  "url": "https://thedocs.worldbank.org/en/doc/5d903e848db1d1b83e0ec8f744e55570-0350012021/related/CMO-Historical-Data-Monthly.xlsx",
+  "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
   "columns": 72,
-  "rows": 780,
+  "rows": 803,
   "first": "1960-01",
-  "last": "2024-12"
+  "last": "2026-11"
  },
  "nics_tries": [
   [
@@ -322,72 +323,63 @@
    200,
    2755976,
    true,
-   1.5,
-   ""
+   1.4,
+   "\"B50001: Total index\"\r\n\"B50001\"        1919       4.8739    4.6585    4.5238    4.6046    4.6315    4.9277    5.2239    5.3047    5.1970    5.1432    5.0624    5.1432\r\n\"B50001\"        1920       5.6279    5.6279    5.5201    5.2239    5.3586    5.4124    5.2778    5.3047    5.1162    4.9008    4.496"
   ],
   "fed_g17_utl_sa.txt.gz": [
    "https://www.federalreserve.gov/releases/g17/ipdisk/utl_sa.txt",
    200,
    509648,
    true,
-   0.4,
-   ""
+   0.3,
+   "\"B50001: Total index\"\r\n\"B50001\"        1967      89.3902   87.9750   87.0835   87.5089   86.3566   85.9603   85.3833   86.6339   86.1122   86.4325   87.2856   87.8417\r\n\"B50001\"        1968      87.3856   87.3520   87.2794   87.0627   87.6951   87.6744   87.2002   87.1055   87.0988   86.9369   87.724"
   ],
-  "fed_ddp_H8.zip.gz": [
-   "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H8&filetype=zip&label=include&layout=seriescolumn",
+  "fed_H8": [
    200,
-   0,
-   false,
-   0.4,
-   ""
+   8467508,
+   28
   ],
-  "fed_ddp_CHGDEL.zip.gz": [
-   "https://www.federalreserve.gov/datadownload/Output.aspx?rel=CHGDEL&filetype=zip&label=include&layout=seriescolumn",
+  "fed_CHGDEL": [
    200,
-   0,
-   false,
-   0.1,
-   ""
+   282290,
+   264
   ],
-  "fed_ddp_SLOOS.zip.gz": [
-   "https://www.federalreserve.gov/datadownload/Output.aspx?rel=SLOOS&filetype=zip&label=include&layout=seriescolumn",
+  "fed_SLOOS": [
    200,
-   0,
-   false,
-   0.1,
-   ""
+   245686,
+   638
   ],
   "census_m3_no.json.gz": [
-   "https://api.census.gov/data/timeseries/eits/m3?get=cell_value,data_type_code,category_code,seasonally_adj,time_slot_id&time=from+1992&data_type_code=NO&seasonally_adj=yes",
+   "https://api.census.gov/data/timeseries/eits/m3?get=cell_value,data_type_code,category_code,seasonally_adj,time_slot_id&for=us:*&time=from+1992&data_type_code=NO",
    200,
    8764,
    true,
-   0.2,
-   ""
+   0.1,
+   "<html style=\"font-size: 14px;\">\n\n<head>\n    <title>Missing Key</title>\n    <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"assets/styles.css\">\n    <script type=\"text/javascript\" src=\"assets/jquery-1.4.4.min.js\"></script>\n    <script type=\"tex"
   ],
   "census_resconst.json.gz": [
-   "https://api.census.gov/data/timeseries/eits/resconst?get=cell_value,data_type_code,category_code,seasonally_adj,time_slot_id&time=from+1959&category_code=STARTS&seasonally_adj=yes",
+   "https://api.census.gov/data/timeseries/eits/resconst?get=cell_value,data_type_code,category_code,seasonally_adj,time_slot_id&for=us:*&time=from+1959&category_code=STARTS",
    200,
    8764,
    true,
    0.1,
-   ""
+   "<html style=\"font-size: 14px;\">\n\n<head>\n    <title>Missing Key</title>\n    <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"assets/styles.css\">\n    <script type=\"text/javascript\" src=\"assets/jquery-1.4.4.min.js\"></script>\n    <script type=\"tex"
   ],
   "census_marts.json.gz": [
-   "https://api.census.gov/data/timeseries/eits/marts?get=cell_value,data_type_code,category_code,seasonally_adj,time_slot_id&time=from+1992&data_type_code=SM&seasonally_adj=yes",
+   "https://api.census.gov/data/timeseries/eits/marts?get=cell_value,data_type_code,category_code,seasonally_adj,time_slot_id&for=us:*&time=from+1992&data_type_code=SM",
    200,
    8764,
    true,
    0.1,
-   ""
+   "<html style=\"font-size: 14px;\">\n\n<head>\n    <title>Missing Key</title>\n    <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.ico\">\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"assets/styles.css\">\n    <script type=\"text/javascript\" src=\"assets/jquery-1.4.4.min.js\"></script>\n    <script type=\"tex"
   ],
   "bts_mts.csv.gz": [
    "https://data.bts.gov/resource/crem-w557.csv?$limit=50000",
    200,
    751233,
    true,
-   6.4,
-   ""
+   4.6,
+   "\"index\",\"date\",\"safety_general_aviation\",\"safety_highway_fatalities_1\",\"safety_highway_fatalities\",\"system_use_u_s_airline_2\",\"system_use_u_s_airline_1\",\"system_use_u_s_airline\",\"system_use_transit_ridership_2\",\"system_use_transit_ridership_1\",\"system_use_transit_ridership\",\"system_use_freight_rail_"
   ],
   "bea_nipa_q.txt.gz": [
    "https://apps.bea.gov/national/Release/TXT/NipaDataQ.txt",
@@ -837,5 +829,75 @@
   "tickers": 432,
   "rows": 505485,
   "errors": {}
+ },
+ "fred": {
+  "ok": {},
+  "errors": {
+   "RAILFRTCARLOADSD11": "fredgraph ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read; legacy ReadTimeout; alfred ReadTimeout",
+   "RAILFRTINTERMODALD11": "skipped: the FRED block's 20 second budget ran out",
+   "TRUCKD11": "skipped: the FRED block's 20 second budget ran out",
+   "TSIFRGHT": "skipped: the FRED block's 20 second budget ran out",
+   "INDPRO": "skipped: the FRED block's 20 second budget ran out",
+   "IPMAN": "skipped: the FRED block's 20 second budget ran out",
+   "TCU": "skipped: the FRED block's 20 second budget ran out",
+   "NEWORDER": "skipped: the FRED block's 20 second budget ran out",
+   "DGORDER": "skipped: the FRED block's 20 second budget ran out",
+   "AMTMNO": "skipped: the FRED block's 20 second budget ran out",
+   "HOUST": "skipped: the FRED block's 20 second budget ran out",
+   "PERMIT": "skipped: the FRED block's 20 second budget ran out",
+   "TLNRESCONS": "skipped: the FRED block's 20 second budget ran out",
+   "TOTALSA": "skipped: the FRED block's 20 second budget ran out",
+   "DAUPSA": "skipped: the FRED block's 20 second budget ran out",
+   "IPG3361T3S": "skipped: the FRED block's 20 second budget ran out",
+   "AIRRPMTSID11": "skipped: the FRED block's 20 second budget ran out",
+   "LOADFACTOR": "skipped: the FRED block's 20 second budget ran out",
+   "DJFUELUSGULF": "skipped: the FRED block's 20 second budget ran out",
+   "ADEFNO": "skipped: the FRED block's 20 second budget ran out",
+   "ANAPNO": "skipped: the FRED block's 20 second budget ran out",
+   "FDEFX": "skipped: the FRED block's 20 second budget ran out",
+   "UMCSENT": "skipped: the FRED block's 20 second budget ran out",
+   "RSSGHBMS": "skipped: the FRED block's 20 second budget ran out",
+   "RSXFS": "skipped: the FRED block's 20 second budget ran out",
+   "DPSACBW027SBOG": "skipped: the FRED block's 20 second budget ran out",
+   "DPSSCBW027SBOG": "skipped: the FRED block's 20 second budget ran out",
+   "DPSLCBW027SBOG": "skipped: the FRED block's 20 second budget ran out",
+   "DRALACBS": "skipped: the FRED block's 20 second budget ran out",
+   "CORALACBS": "skipped: the FRED block's 20 second budget ran out",
+   "DRTSCILM": "skipped: the FRED block's 20 second budget ran out",
+   "DRTSCIS": "skipped: the FRED block's 20 second budget ran out",
+   "DRCRELEXFACBS": "skipped: the FRED block's 20 second budget ran out",
+   "BAMLC0A4CBBB": "skipped: the FRED block's 20 second budget ran out",
+   "TOTCI": "skipped: the FRED block's 20 second budget ran out",
+   "REALLN": "skipped: the FRED block's 20 second budget ran out",
+   "USINFO": "skipped: the FRED block's 20 second budget ran out",
+   "CES6054150001": "skipped: the FRED block's 20 second budget ran out",
+   "B985RC1Q027SBEA": "skipped: the FRED block's 20 second budget ran out",
+   "Y033RC1Q027SBEA": "skipped: the FRED block's 20 second budget ran out",
+   "NASDAQCOM": "skipped: the FRED block's 20 second budget ran out",
+   "IPG3344S": "skipped: the FRED block's 20 second budget ran out",
+   "A34SNO": "skipped: the FRED block's 20 second budget ran out",
+   "PCOCOUSDM": "skipped: the FRED block's 20 second budget ran out",
+   "PSUGAISAUSDM": "skipped: the FRED block's 20 second budget ran out",
+   "PCU311351311351": "skipped: the FRED block's 20 second budget ran out",
+   "CPIUFDSL": "skipped: the FRED block's 20 second budget ran out",
+   "PNGASEUUSDM": "skipped: the FRED block's 20 second budget ran out",
+   "PNGASUSUSDM": "skipped: the FRED block's 20 second budget ran out",
+   "DHHNGSP": "skipped: the FRED block's 20 second budget ran out",
+   "PCU325311325311": "skipped: the FRED block's 20 second budget ran out",
+   "PCU325312325312": "skipped: the FRED block's 20 second budget ran out",
+   "PMAIZMTUSDM": "skipped: the FRED block's 20 second budget ran out",
+   "PWHEAMTUSDM": "skipped: the FRED block's 20 second budget ran out",
+   "BAMLH0A0HYM2": "skipped: the FRED block's 20 second budget ran out",
+   "STLFSI4": "skipped: the FRED block's 20 second budget ran out",
+   "DGS2": "skipped: the FRED block's 20 second budget ran out",
+   "DGS10": "skipped: the FRED block's 20 second budget ran out",
+   "DFII10": "skipped: the FRED block's 20 second budget ran out",
+   "T10Y2Y": "skipped: the FRED block's 20 second budget ran out",
+   "ICSA": "skipped: the FRED block's 20 second budget ran out",
+   "DTWEXBGS": "skipped: the FRED block's 20 second budget ran out",
+   "DCOILWTICO": "skipped: the FRED block's 20 second budget ran out",
+   "VIXCLS": "skipped: the FRED block's 20 second budget ran out",
+   "NFCI": "skipped: the FRED block's 20 second budget ran out"
+  }
  }
 }
