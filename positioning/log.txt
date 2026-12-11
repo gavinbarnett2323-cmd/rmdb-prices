@@ -1,1 +1,4 @@
-unknown stage positioning
+/home/runner/work/rmdb-prices/rmdb-prices/relay/research_lt/run.py:563: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  rep = {"at": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ")}
+{"at": "2026-12-11T07:06Z", "status": 200, "n": 1069, "first": "2006-06-13", "last": "2026-12-01"}
+exit=0
