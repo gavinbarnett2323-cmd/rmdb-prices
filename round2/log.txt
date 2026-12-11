@@ -1,2 +1,62 @@
-/home/runner/work/rmdb-prices/rmdb-prices/relay/research_curated.py:38: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
-  REP = {"at": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ")}
+  yf CC=F 2000-01-03..2026-12-10 6757
+  yf SB=F 2000-03-01..2026-12-10 6718
+  yf KC=F 2000-01-03..2026-12-10 6755
+  yf NG=F 2000-08-30..2026-12-11 6602
+  yf TTF=F 2017-10-23..2026-12-10 2298
+  yf ZC=F 2000-07-17..2026-12-11 6608
+  yf ZW=F 2000-07-17..2026-12-11 6620
+  yf ZS=F 2000-09-15..2026-12-11 6600
+  yf HO=F 2000-09-01..2026-12-11 6599
+  yf CL=F 2000-08-23..2026-12-11 6605
+  yf RB=F 2000-11-01..2026-12-11 6560
+  yf HG=F 2000-08-30..2026-12-11 6601
+  yf ^SOX 1994-05-04..2026-12-10 8207
+  yf ^DJT 1992-01-02..2026-12-10 8798
+  yf ^BKX 1993-02-22..2026-12-10 8508
+  yf DX-Y.NYB 1971-01-04..2026-12-11 14205
+  yf ^NDX 1985-10-01..2026-12-10 10379
+  yf CSX 1980-11-03..2026-12-10 11619
+  yf CP 1983-12-30..2026-12-10 10821
+  yf CNI 1996-11-26..2026-12-10 7557
+  yf BA 1962-01-02..2026-12-10 16345
+  yf DAL 2007-05-03..2026-12-10 4934
+  yf UAL 2006-02-06..2026-12-10 5245
+  yf AAL 2005-09-27..2026-12-10 5335
+  yf ALK 1980-03-17..2026-12-10 11780
+  yf SWBI 1999-08-17..2026-12-10 6872
+  yf OLN 1973-02-21..2026-12-10 13566
+  yf AOUT 2020-08-21..2026-12-10 1584
+  yf TXN 1972-06-01..2026-12-10 13746
+  yf ADI 1980-03-17..2026-12-10 11780
+  yf MCHP 1993-03-19..2026-12-10 8491
+  yf NXPI 2010-08-06..2026-12-10 4112
+  yf STM 1994-12-08..2026-12-10 8055
+  yf WOLF 2025-09-29..2026-12-10 303
+  yf IFNNY 2000-03-13..2026-12-10 6728
+  yf MDLZ 2001-06-13..2026-12-10 6412
+  yf CPB 1973-02-21..2026-12-10 13566
+  yf SJM 1994-10-31..2026-12-10 8082
+  yf MKC 1973-02-21..2026-12-10 13566
+  yf KDP 2008-05-07..2026-12-10 4679
+  yf YARIY 2006-03-06..2026-12-10 5226
+  yf LXU 1980-01-02..2026-12-10 11832
+  yf IPI 2008-04-22..2026-12-10 4690
+  yf UAN 2011-04-08..2026-12-10 3942
+$CMA: possibly delisted; no price data found  (1d 1928-01-05 -> 2026-12-11)
+$CMA: possibly delisted; no price data found  (1d 1928-01-05 -> 2026-12-11)
+$CMA: possibly delisted; no price data found  (1d 1928-01-05 -> 2026-12-11)
+  yf ZION 1980-03-17..2026-12-10 11780
+  yf CFG 2014-09-24..2026-12-10 3072
+  yf SAP 1995-09-18..2026-12-10 7860
+  yf TEAM 2015-12-09..2026-12-10 2767
+  yf HUBS 2014-10-09..2026-12-10 3061
+  yf LLY 1972-06-01..2026-12-10 13746
+  yf NVO 1981-04-30..2026-12-10 11497
+  yf F 1972-06-01..2026-12-10 13746
+  yf TM 1980-03-17..2026-12-10 11780
+yf done in 62 s
+worldbank done in 1 s
+nics done in 18 s
+insider done in 1 s
+  fred RAILFRTCARLOADSD11 FAILED fredgraph ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read; fredgraph ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read; legacy ReadTimeout; alfred ReadTimeout
+  fred RAILFRTINTERMODALD11 FAILED fredgraph ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read; fredgraph ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read; legacy ReadTimeout; alfred ReadTimeout
