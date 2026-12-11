@@ -539,6 +539,19 @@ def stage_comfort(OUT):
             sheets("aaii", os.path.join(OUT, "aaii_sentiment.xls"))
     except Exception as e:
         rep["aaii"] = "%s: %s" % (type(e).__name__, str(e)[:160])
+    # 4. FRED public csv endpoint (the same one relay/fetch_fred.py uses): quarterly margin loans from the Fed's Financial Accounts, GDP, spreads
+    fr = {}
+    for sid in ("BOGZ1FL663067003Q", "GDP", "BAMLH0A3HYC", "BAMLH0A0HYM2", "BAMLC0A0CM", "VIXCLS", "VXVCLS", "NFCI"):
+        try:
+            r = web("https://fred.stlouisfed.org/graph/fredgraph.csv?id=%s" % sid)
+            if r.ok and len(r.content) > 200:
+                save("fred_%s.csv" % sid, r.content); fr[sid] = len(r.content)
+            else:
+                fr[sid] = [r.status_code, len(r.content)]
+        except Exception as e:
+            fr[sid] = "%s: %s" % (type(e).__name__, str(e)[:100])
+        time.sleep(1)
+    rep["fred"] = fr
     json.dump(rep, open(os.path.join(OUT, "comfort_report.json"), "w"), indent=1)
     print(json.dumps(rep, indent=1)[:3000], flush=True)
     return 0
