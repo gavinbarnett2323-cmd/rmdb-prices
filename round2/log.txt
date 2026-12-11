@@ -54,9 +54,111 @@ $CMA: possibly delisted; no price data found  (1d 1928-01-05 -> 2026-12-11)
   yf NVO 1981-04-30..2026-12-10 11497
   yf F 1972-06-01..2026-12-10 13746
   yf TM 1980-03-17..2026-12-10 11780
-yf done in 62 s
+yf done in 58 s
+  worldbank {'url': 'https://thedocs.worldbank.org/en/doc/5d903e848db1d1b83e0ec8f744e55570-0350012021/related/CMO-Historical-Data-Monthly.xlsx', 'columns': 72, 'rows': 780, 'first': '1960-01', 'last': '2024-12'}
 worldbank done in 1 s
-nics done in 18 s
-insider done in 1 s
-  fred RAILFRTCARLOADSD11 FAILED fredgraph ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read; fredgraph ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read; legacy ReadTimeout; alfred ReadTimeout
-  fred RAILFRTINTERMODALD11 FAILED fredgraph ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read; fredgraph ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read; legacy ReadTimeout; alfred ReadTimeout
+  nics https://www.fbi.gov/file-repository/cjis/nics_firearm_checks_-_month_year_by_state_type.pdf/@@download/file 200 1696345 True
+  nics https://www.fbi.gov/file-repository/cjis/nics_firearm_checks_-_month_year.pdf/@@download/file 200 275063 True
+nics done in 34 s
+  macro fed_g17_ip_sa.txt.gz [200, 2755976, True]
+  macro fed_g17_utl_sa.txt.gz [200, 509648, True]
+  macro fed_ddp_H8.zip.gz [200, 0, False]
+  macro fed_ddp_CHGDEL.zip.gz [200, 0, False]
+  macro fed_ddp_SLOOS.zip.gz [200, 0, False]
+  macro census_m3_no.json.gz [200, 8764, True]
+  macro census_resconst.json.gz [200, 8764, True]
+  macro census_marts.json.gz [200, 8764, True]
+  macro bts_mts.csv.gz [200, 751233, True]
+  macro bea [200, 35579545, True]
+  macro bls 1990 200 REQUEST_SUCCEEDED
+  macro bls 2000 200 REQUEST_SUCCEEDED
+  macro bls 2010 200 REQUEST_SUCCEEDED
+  macro bls 2020 200 REQUEST_SUCCEEDED
+macro done in 19 s
+  insider page https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets 200 83
+  insider page https://www.sec.gov/dera/data/form-345 200 83
+  insider files to try 83 ua ResearchMonster/1.0 
+insider 2026q2_form345.zip 7857 8922
+insider 2026q3_form345.zip 5764 8401
+insider 2006q1_form345.zip 8479 16898
+insider 2006q2_form345.zip 6087 13637
+insider 2006q3_form345.zip 5021 11823
+insider 2006q4_form345.zip 5989 13281
+insider 2007q1_form345.zip 8193 12883
+insider 2007q2_form345.zip 6391 13084
+insider 2007q3_form345.zip 5490 15291
+insider 2007q4_form345.zip 5997 15608
+insider 2008q1_form345.zip 8172 16418
+insider 2008q2_form345.zip 6665 20363
+insider 2008q3_form345.zip 5165 8727
+insider 2008q4_form345.zip 4641 2768
+insider 2009q1_form345.zip 7099 2538
+insider 2009q2_form345.zip 4840 2512
+insider 2009q3_form345.zip 4714 6648
+insider 2009q4_form345.zip 5217 4451
+insider 2010q1_form345.zip 8034 5028
+insider 2010q2_form345.zip 6132 5247
+insider 2010q3_form345.zip 5081 2737
+insider 2010q4_form345.zip 6150 4199
+insider 2011q1_form345.zip 8596 4349
+insider 2011q2_form345.zip 6255 4530
+insider 2011q3_form345.zip 4670 2709
+insider 2011q4_form345.zip 5215 3018
+insider 2012q1_form345.zip 8905 4747
+insider 2012q2_form345.zip 6268 2901
+insider 2012q3_form345.zip 5199 2798
+insider 2012q4_form345.zip 5961 3336
+insider 2013q1_form345.zip 8948 3323
+insider 2013q2_form345.zip 6357 3249
+insider 2013q3_form345.zip 5205 3024
+insider 2013q4_form345.zip 5855 4189
+insider 2014q1_form345.zip 9246 3983
+insider 2014q2_form345.zip 6212 3391
+insider 2014q3_form345.zip 5228 3482
+insider 2014q4_form345.zip 5878 3824
+insider 2015q1_form345.zip 9451 3816
+insider 2015q2_form345.zip 6417 3249
+insider 2015q3_form345.zip 4939 3609
+insider 2015q4_form345.zip 5309 4197
+insider 2016q1_form345.zip 8932 4458
+insider 2016q2_form345.zip 6219 3587
+insider 2016q3_form345.zip 5059 3595
+insider 2016q4_form345.zip 5216 3954
+insider 2017q1_form345.zip 9713 4040
+insider 2017q2_form345.zip 6404 3475
+insider 2017q3_form345.zip 4745 3066
+insider 2017q4_form345.zip 5315 3438
+insider 2018q1_form345.zip 9792 4487
+insider 2018q2_form345.zip 6644 3714
+insider 2018q3_form345.zip 5140 3930
+insider 2018q4_form345.zip 5044 3481
+insider 2019q1_form345.zip 10218 4208
+insider 2019q2_form345.zip 6906 3785
+insider 2019q3_form345.zip 5282 4540
+insider 2019q4_form345.zip 5494 4616
+insider 2020q1_form345.zip 10623 5554
+insider 2020q2_form345.zip 6839 5326
+insider 2020q3_form345.zip 5305 5898
+insider 2020q4_form345.zip 5915 7083
+insider 2021q1_form345.zip 11238 9255
+insider 2021q2_form345.zip 7586 9222
+insider 2021q3_form345.zip 5832 8945
+insider 2021q4_form345.zip 5886 9782
+insider 2022q1_form345.zip 11371 7728
+insider 2022q2_form345.zip 6990 5226
+insider 2022q3_form345.zip 5079 3632
+insider 2022q4_form345.zip 5234 4599
+insider 2023q1_form345.zip 10835 4640
+insider 2023q2_form345.zip 7127 3279
+insider 2023q3_form345.zip 5314 3966
+insider 2023q4_form345.zip 5615 4618
+insider 2024q1_form345.zip 11410 8294
+insider 2024q2_form345.zip 7571 5843
+insider 2024q3_form345.zip 5792 6135
+insider 2024q4_form345.zip 5853 6253
+insider 2025q1_form345.zip 10748 6718
+insider 2025q2_form345.zip 7594 5603
+insider 2025q3_form345.zip 5684 8517
+insider 2025q4_form345.zip 5909 6906
+insider 2026q1_form345.zip 10991 6901
+insider done in 99 s

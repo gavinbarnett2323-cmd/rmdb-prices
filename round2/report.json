@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T07:10Z",
+ "at": "2026-12-11T07:16Z",
  "yf": {
   "ok": {
    "CC=F": [
@@ -273,84 +273,569 @@
   }
  },
  "seconds": {
-  "yf": 62,
+  "yf": 58,
   "worldbank": 1,
-  "nics": 18,
-  "insider": 1
+  "nics": 34,
+  "macro": 19,
+  "insider": 99
  },
  "worldbank_links": [
+  "https://thedocs.worldbank.org/en/doc/5d903e848db1d1b83e0ec8f744e55570-0350012021/related/CMO-Historical-Data-Monthly.xlsx",
   "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
  ],
  "worldbank": {
-  "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+  "url": "https://thedocs.worldbank.org/en/doc/5d903e848db1d1b83e0ec8f744e55570-0350012021/related/CMO-Historical-Data-Monthly.xlsx",
   "columns": 72,
-  "rows": 803,
+  "rows": 780,
   "first": "1960-01",
-  "last": "2026-11"
+  "last": "2024-12"
  },
  "nics_tries": [
   [
-   "https://www.fbi.gov/file-repository/cjis/nics_firearm_checks_-_month_year.pdf/view",
+   "https://www.fbi.gov/file-repository/cjis/nics_firearm_checks_-_month_year_by_state_type.pdf/@@download/file",
    200,
-   38482,
-   false
-  ],
-  [
-   "https://www.fbi.gov/file-repository/nics_firearm_checks_-_month_year.pdf/view",
-   200,
-   38482,
-   false
+   1696345,
+   true,
+   "application/pdf",
+   ""
   ],
   [
    "https://www.fbi.gov/file-repository/cjis/nics_firearm_checks_-_month_year.pdf/@@download/file",
    200,
    275063,
-   true
-  ],
-  [
-   "https://www.fbi.gov/file-repository/cjis/nics_firearm_checks_-_month_year_by_state_type.pdf/view",
-   200,
-   38661,
-   false
-  ],
-  [
-   "https://www.fbi.gov/file-repository/nics_firearm_checks_-_month_year_by_state_type.pdf/view",
-   200,
-   38661,
-   false
-  ],
-  [
-   "https://www.fbi.gov/file-repository/cjis/nics_firearm_checks_-_month_year_by_state_type.pdf/@@download/file",
-   200,
-   1696345,
-   true
+   true,
+   "application/pdf",
+   ""
   ]
  ],
+ "nics_pages.json.gz": {
+  "url": "https://www.fbi.gov/file-repository/cjis/nics_firearm_checks_-_month_year_by_state_type.pdf/@@download/file",
+  "pages": 28
+ },
  "nics_totals.json.gz": {
   "url": "https://www.fbi.gov/file-repository/cjis/nics_firearm_checks_-_month_year.pdf/@@download/file",
   "pages": 2
  },
- "nics_pages.json.gz": {
-  "url": "https://www.fbi.gov/file-repository/cjis/nics_firearm_checks_-_month_year_by_state_type.pdf/@@download/file",
-  "pages": 28
+ "macro": {
+  "fed_g17_ip_sa.txt.gz": [
+   "https://www.federalreserve.gov/releases/g17/ipdisk/ip_sa.txt",
+   200,
+   2755976,
+   true,
+   1.5,
+   ""
+  ],
+  "fed_g17_utl_sa.txt.gz": [
+   "https://www.federalreserve.gov/releases/g17/ipdisk/utl_sa.txt",
+   200,
+   509648,
+   true,
+   0.4,
+   ""
+  ],
+  "fed_ddp_H8.zip.gz": [
+   "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H8&filetype=zip&label=include&layout=seriescolumn",
+   200,
+   0,
+   false,
+   0.4,
+   ""
+  ],
+  "fed_ddp_CHGDEL.zip.gz": [
+   "https://www.federalreserve.gov/datadownload/Output.aspx?rel=CHGDEL&filetype=zip&label=include&layout=seriescolumn",
+   200,
+   0,
+   false,
+   0.1,
+   ""
+  ],
+  "fed_ddp_SLOOS.zip.gz": [
+   "https://www.federalreserve.gov/datadownload/Output.aspx?rel=SLOOS&filetype=zip&label=include&layout=seriescolumn",
+   200,
+   0,
+   false,
+   0.1,
+   ""
+  ],
+  "census_m3_no.json.gz": [
+   "https://api.census.gov/data/timeseries/eits/m3?get=cell_value,data_type_code,category_code,seasonally_adj,time_slot_id&time=from+1992&data_type_code=NO&seasonally_adj=yes",
+   200,
+   8764,
+   true,
+   0.2,
+   ""
+  ],
+  "census_resconst.json.gz": [
+   "https://api.census.gov/data/timeseries/eits/resconst?get=cell_value,data_type_code,category_code,seasonally_adj,time_slot_id&time=from+1959&category_code=STARTS&seasonally_adj=yes",
+   200,
+   8764,
+   true,
+   0.1,
+   ""
+  ],
+  "census_marts.json.gz": [
+   "https://api.census.gov/data/timeseries/eits/marts?get=cell_value,data_type_code,category_code,seasonally_adj,time_slot_id&time=from+1992&data_type_code=SM&seasonally_adj=yes",
+   200,
+   8764,
+   true,
+   0.1,
+   ""
+  ],
+  "bts_mts.csv.gz": [
+   "https://data.bts.gov/resource/crem-w557.csv?$limit=50000",
+   200,
+   751233,
+   true,
+   6.4,
+   ""
+  ],
+  "bea_nipa_q.txt.gz": [
+   "https://apps.bea.gov/national/Release/TXT/NipaDataQ.txt",
+   200,
+   35579545,
+   true
+  ],
+  "bls.json.gz": {
+   "1990": "REQUEST_SUCCEEDED",
+   "2000": "REQUEST_SUCCEEDED",
+   "2010": "REQUEST_SUCCEEDED",
+   "2020": "REQUEST_SUCCEEDED"
+  }
  },
  "insider_universe": 441,
  "insider_pages": [
   [
    "https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets",
-   403,
-   0
+   200,
+   83
   ],
   [
    "https://www.sec.gov/dera/data/form-345",
-   403,
-   0
+   200,
+   83
   ]
  ],
- "insider_files": 0,
+ "insider_files": 83,
+ "insider_done": [
+  [
+   "2026q2_form345.zip",
+   7857,
+   8922
+  ],
+  [
+   "2026q3_form345.zip",
+   5764,
+   8401
+  ],
+  [
+   "2006q1_form345.zip",
+   8479,
+   16898
+  ],
+  [
+   "2006q2_form345.zip",
+   6087,
+   13637
+  ],
+  [
+   "2006q3_form345.zip",
+   5021,
+   11823
+  ],
+  [
+   "2006q4_form345.zip",
+   5989,
+   13281
+  ],
+  [
+   "2007q1_form345.zip",
+   8193,
+   12883
+  ],
+  [
+   "2007q2_form345.zip",
+   6391,
+   13084
+  ],
+  [
+   "2007q3_form345.zip",
+   5490,
+   15291
+  ],
+  [
+   "2007q4_form345.zip",
+   5997,
+   15608
+  ],
+  [
+   "2008q1_form345.zip",
+   8172,
+   16418
+  ],
+  [
+   "2008q2_form345.zip",
+   6665,
+   20363
+  ],
+  [
+   "2008q3_form345.zip",
+   5165,
+   8727
+  ],
+  [
+   "2008q4_form345.zip",
+   4641,
+   2768
+  ],
+  [
+   "2009q1_form345.zip",
+   7099,
+   2538
+  ],
+  [
+   "2009q2_form345.zip",
+   4840,
+   2512
+  ],
+  [
+   "2009q3_form345.zip",
+   4714,
+   6648
+  ],
+  [
+   "2009q4_form345.zip",
+   5217,
+   4451
+  ],
+  [
+   "2010q1_form345.zip",
+   8034,
+   5028
+  ],
+  [
+   "2010q2_form345.zip",
+   6132,
+   5247
+  ],
+  [
+   "2010q3_form345.zip",
+   5081,
+   2737
+  ],
+  [
+   "2010q4_form345.zip",
+   6150,
+   4199
+  ],
+  [
+   "2011q1_form345.zip",
+   8596,
+   4349
+  ],
+  [
+   "2011q2_form345.zip",
+   6255,
+   4530
+  ],
+  [
+   "2011q3_form345.zip",
+   4670,
+   2709
+  ],
+  [
+   "2011q4_form345.zip",
+   5215,
+   3018
+  ],
+  [
+   "2012q1_form345.zip",
+   8905,
+   4747
+  ],
+  [
+   "2012q2_form345.zip",
+   6268,
+   2901
+  ],
+  [
+   "2012q3_form345.zip",
+   5199,
+   2798
+  ],
+  [
+   "2012q4_form345.zip",
+   5961,
+   3336
+  ],
+  [
+   "2013q1_form345.zip",
+   8948,
+   3323
+  ],
+  [
+   "2013q2_form345.zip",
+   6357,
+   3249
+  ],
+  [
+   "2013q3_form345.zip",
+   5205,
+   3024
+  ],
+  [
+   "2013q4_form345.zip",
+   5855,
+   4189
+  ],
+  [
+   "2014q1_form345.zip",
+   9246,
+   3983
+  ],
+  [
+   "2014q2_form345.zip",
+   6212,
+   3391
+  ],
+  [
+   "2014q3_form345.zip",
+   5228,
+   3482
+  ],
+  [
+   "2014q4_form345.zip",
+   5878,
+   3824
+  ],
+  [
+   "2015q1_form345.zip",
+   9451,
+   3816
+  ],
+  [
+   "2015q2_form345.zip",
+   6417,
+   3249
+  ],
+  [
+   "2015q3_form345.zip",
+   4939,
+   3609
+  ],
+  [
+   "2015q4_form345.zip",
+   5309,
+   4197
+  ],
+  [
+   "2016q1_form345.zip",
+   8932,
+   4458
+  ],
+  [
+   "2016q2_form345.zip",
+   6219,
+   3587
+  ],
+  [
+   "2016q3_form345.zip",
+   5059,
+   3595
+  ],
+  [
+   "2016q4_form345.zip",
+   5216,
+   3954
+  ],
+  [
+   "2017q1_form345.zip",
+   9713,
+   4040
+  ],
+  [
+   "2017q2_form345.zip",
+   6404,
+   3475
+  ],
+  [
+   "2017q3_form345.zip",
+   4745,
+   3066
+  ],
+  [
+   "2017q4_form345.zip",
+   5315,
+   3438
+  ],
+  [
+   "2018q1_form345.zip",
+   9792,
+   4487
+  ],
+  [
+   "2018q2_form345.zip",
+   6644,
+   3714
+  ],
+  [
+   "2018q3_form345.zip",
+   5140,
+   3930
+  ],
+  [
+   "2018q4_form345.zip",
+   5044,
+   3481
+  ],
+  [
+   "2019q1_form345.zip",
+   10218,
+   4208
+  ],
+  [
+   "2019q2_form345.zip",
+   6906,
+   3785
+  ],
+  [
+   "2019q3_form345.zip",
+   5282,
+   4540
+  ],
+  [
+   "2019q4_form345.zip",
+   5494,
+   4616
+  ],
+  [
+   "2020q1_form345.zip",
+   10623,
+   5554
+  ],
+  [
+   "2020q2_form345.zip",
+   6839,
+   5326
+  ],
+  [
+   "2020q3_form345.zip",
+   5305,
+   5898
+  ],
+  [
+   "2020q4_form345.zip",
+   5915,
+   7083
+  ],
+  [
+   "2021q1_form345.zip",
+   11238,
+   9255
+  ],
+  [
+   "2021q2_form345.zip",
+   7586,
+   9222
+  ],
+  [
+   "2021q3_form345.zip",
+   5832,
+   8945
+  ],
+  [
+   "2021q4_form345.zip",
+   5886,
+   9782
+  ],
+  [
+   "2022q1_form345.zip",
+   11371,
+   7728
+  ],
+  [
+   "2022q2_form345.zip",
+   6990,
+   5226
+  ],
+  [
+   "2022q3_form345.zip",
+   5079,
+   3632
+  ],
+  [
+   "2022q4_form345.zip",
+   5234,
+   4599
+  ],
+  [
+   "2023q1_form345.zip",
+   10835,
+   4640
+  ],
+  [
+   "2023q2_form345.zip",
+   7127,
+   3279
+  ],
+  [
+   "2023q3_form345.zip",
+   5314,
+   3966
+  ],
+  [
+   "2023q4_form345.zip",
+   5615,
+   4618
+  ],
+  [
+   "2024q1_form345.zip",
+   11410,
+   8294
+  ],
+  [
+   "2024q2_form345.zip",
+   7571,
+   5843
+  ],
+  [
+   "2024q3_form345.zip",
+   5792,
+   6135
+  ],
+  [
+   "2024q4_form345.zip",
+   5853,
+   6253
+  ],
+  [
+   "2025q1_form345.zip",
+   10748,
+   6718
+  ],
+  [
+   "2025q2_form345.zip",
+   7594,
+   5603
+  ],
+  [
+   "2025q3_form345.zip",
+   5684,
+   8517
+  ],
+  [
+   "2025q4_form345.zip",
+   5909,
+   6906
+  ],
+  [
+   "2026q1_form345.zip",
+   10991,
+   6901
+  ]
+ ],
  "insider": {
-  "tickers": 0,
-  "rows": 0,
+  "tickers": 432,
+  "rows": 505485,
   "errors": {}
  }
 }
