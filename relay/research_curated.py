@@ -35,7 +35,7 @@ import requests
 UA_SEC = "rmdb-prices research bot (github.com/gavinbarnett2323-cmd/rmdb-prices) gavinbarnett2323-cmd@users.noreply.github.com"
 UA_WEB = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 S = requests.Session()
-REP = {"at": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ")}
+REP = {"at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")}
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 FRED = [
@@ -116,27 +116,35 @@ def dump(OUT, name, obj):
 
 
 # ------------------------------------------------------------------------------------------------------------------- FRED
-def fred_one(sid):
+def _parse_csv_text(text):
+    rows = list(csv.reader(io.StringIO(text)))
+    d, v = [], []
+    for row in rows[1:]:
+        if len(row) >= 2 and re.match(r"\d{4}-\d{2}-\d{2}", row[0]):
+            x = num(row[-1])
+            if x is not None:
+                d.append(row[0][:10]); v.append(x)
+    return d, v
+
+
+def fred_one(sid, timeout=25):
+    """FRED's public csv endpoint, then the legacy text endpoint, then ALFRED's csv; short timeouts so a slow or blocked
+    host cannot hold the whole job (run 1 spent half an hour inside this block without finishing)"""
     hdr = {"Accept": "text/csv,text/plain,*/*;q=0.8", "Referer": "https://fred.stlouisfed.org/"}
-    for attempt in range(3):
+    errs = []
+    for attempt in range(2):
         try:
-            r = web("https://fred.stlouisfed.org/graph/fredgraph.csv?id=%s" % sid, headers=hdr)
+            r = web("https://fred.stlouisfed.org/graph/fredgraph.csv?id=%s" % sid, headers=hdr, timeout=timeout)
             if r.ok and "," in r.text[:200]:
-                rows = list(csv.reader(io.StringIO(r.text)))
-                d, v = [], []
-                for row in rows[1:]:
-                    if len(row) >= 2 and re.match(r"\d{4}-\d{2}-\d{2}", row[0]):
-                        x = num(row[1])
-                        if x is not None:
-                            d.append(row[0]); v.append(x)
+                d, v = _parse_csv_text(r.text)
                 if len(d) > 5:
                     return {"d": d, "v": v}, None
-            err = "fredgraph %s %d" % (r.status_code, len(r.content))
+            errs.append("fredgraph %s %d" % (r.status_code, len(r.content)))
         except Exception as e:
-            err = "fredgraph %s: %s" % (type(e).__name__, str(e)[:120])
-        time.sleep(2 + 2 * attempt)
+            errs.append("fredgraph %s: %s" % (type(e).__name__, str(e)[:80]))
+        time.sleep(1 + attempt)
     try:
-        r = web("https://fred.stlouisfed.org/data/%s.txt" % sid)
+        r = web("https://fred.stlouisfed.org/data/%s.txt" % sid, timeout=timeout)
         d, v = [], []
         for line in r.text.splitlines():
             m = re.match(r"(\d{4}-\d{2}-\d{2})\s+(-?[\d.]+)", line)
@@ -144,21 +152,35 @@ def fred_one(sid):
                 d.append(m.group(1)); v.append(float(m.group(2)))
         if len(d) > 5:
             return {"d": d, "v": v}, None
-        err += "; legacy %s %d" % (r.status_code, len(d))
+        errs.append("legacy %s %d" % (r.status_code, len(d)))
     except Exception as e:
-        err += "; legacy %s" % type(e).__name__
-    return None, err
+        errs.append("legacy %s" % type(e).__name__)
+    try:
+        r = web("https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=%s" % sid, headers=hdr, timeout=timeout)
+        if r.ok and "," in r.text[:200]:
+            d, v = _parse_csv_text(r.text)
+            if len(d) > 5:
+                return {"d": d, "v": v}, None
+        errs.append("alfred %s %d" % (r.status_code, len(r.content)))
+    except Exception as e:
+        errs.append("alfred %s" % type(e).__name__)
+    return None, "; ".join(errs)
 
 
-def block_fred(OUT):
-    out, errs = {}, {}
+def block_fred(OUT, budget=1800):
+    out, errs, t0 = {}, {}, time.time()
     for sid in FRED:
+        if time.time() - t0 > budget:
+            errs[sid] = "skipped: the FRED block's %d second budget ran out" % budget
+            continue
         rec, err = fred_one(sid)
         if rec:
             out[sid] = rec
+            print("  fred %s ok %s..%s %d" % (sid, rec["d"][0], rec["d"][-1], len(rec["d"])), flush=True)
         else:
             errs[sid] = err
-        time.sleep(0.8)
+            print("  fred %s FAILED %s" % (sid, err), flush=True)
+        time.sleep(0.5)
     dump(OUT, "fred.json.gz", out)
     REP["fred"] = {"ok": {k: [v["d"][0], v["d"][-1], len(v["d"])] for k, v in out.items()}, "errors": errs}
 
@@ -186,6 +208,7 @@ def block_yf(OUT):
         out[sym] = {"d": idx, "c": [num(x) for x in df["Close"]], "ac": [num(x) for x in df.get("Adj Close", df["Close"])],
                     "v": [num(x, 0) for x in df["Volume"]]}
         errs.pop(sym, None)
+        print("  yf %s %s..%s %d" % (sym, idx[0], idx[-1], len(idx)), flush=True)
         time.sleep(0.5)
     dump(OUT, "yf.json.gz", out)
     REP["yf"] = {"ok": {k: [v["d"][0], v["d"][-1], len(v["d"])] for k, v in out.items()}, "errors": errs}
@@ -362,7 +385,7 @@ def block_insider(OUT):
 def main():
     OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "research", "curated")
     os.makedirs(OUT, exist_ok=True)
-    for name, fn in (("fred", block_fred), ("yf", block_yf), ("worldbank", block_worldbank), ("nics", block_nics), ("insider", block_insider)):
+    for name, fn in (("yf", block_yf), ("worldbank", block_worldbank), ("nics", block_nics), ("insider", block_insider), ("fred", block_fred)):
         t0 = time.time()
         try:
             fn(OUT)
