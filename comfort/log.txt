@@ -6,7 +6,7 @@
 /home/runner/work/rmdb-prices/rmdb-prices/relay/research_lt/run.py:472: Pandas4Warning: The xlrd engine is deprecated and will be removed in a future version. Use the calamine engine instead, by setting engine='calamine'.
   x = pd.read_excel(path, sheet_name=None, header=None)
 {
- "at": "2026-12-11T06:07Z",
+ "at": "2026-12-11T06:10Z",
  "finra_page": 403,
  "finra_links": [
   "https://www.finra.org/sites/default/files/2021-03/margin-statistics.xlsx"
@@ -15,7 +15,7 @@
   [
    "https://www.finra.org/sites/default/files/2021-03/margin-statistics.xlsx",
    403,
-   5339
+   5347
   ]
  ],
  "naaim_page": 200,
@@ -37,6 +37,16 @@
    0,
    0
   ]
+ },
+ "fred": {
+  "BOGZ1FL663067003Q": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=60)",
+  "GDP": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=60)",
+  "BAMLH0A3HYC": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=60)",
+  "BAMLH0A0HYM2": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=60)",
+  "BAMLC0A0CM": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=60)",
+  "VIXCLS": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=60)",
+  "VXVCLS": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=60)",
+  "NFCI": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=60)"
  }
 }
 exit=0
