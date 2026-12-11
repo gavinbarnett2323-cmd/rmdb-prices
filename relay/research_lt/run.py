@@ -455,10 +455,99 @@ def stage_prices(OUT):
     return 0
 
 
+def stage_comfort(OUT):
+    """2026-12-10 comfort composite inputs (Gavin: tops, "when humans are too comfortable using too much leverage"): FINRA margin
+    statistics, the NAAIM exposure index, the AAII sentiment survey. Public pages, no keys. Each source is saved raw and as csv; a
+    source that fails is named in comfort_report.json, never filled in. Nothing on the decision path reads any of it."""
+    import subprocess
+    import pandas as pd
+    rep = {"at": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ")}
+
+    def save(name, content):
+        with open(os.path.join(OUT, name), "wb") as f:
+            f.write(content)
+
+    def sheets(tag, path):
+        try:
+            x = pd.read_excel(path, sheet_name=None, header=None)
+            for k, v in x.items():
+                v.to_csv(os.path.join(OUT, "%s_%s.csv" % (tag, re.sub(r"\W+", "_", str(k))[:30])), index=False, header=False)
+            rep[tag + "_sheets"] = {str(k): list(v.shape) for k, v in x.items()}
+        except Exception as e:
+            rep[tag + "_sheets"] = "%s: %s" % (type(e).__name__, str(e)[:160])
+
+    try:
+        subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "xlrd"], check=False)
+    except Exception:
+        pass
+    # 1. FINRA margin statistics (monthly debit balances in customers' margin accounts)
+    try:
+        urls = []
+        try:
+            r = web("https://www.finra.org/rules-guidance/key-topics/margin-accounts/margin-statistics")
+            rep["finra_page"] = r.status_code
+            if r.ok:
+                save("finra_page.html", r.content)
+                urls += [("https://www.finra.org" + u if u.startswith("/") else u) for u in re.findall(r'href="([^"]+\.xlsx?)"', r.text)]
+                try:
+                    tabs = pd.read_html(io.StringIO(r.text))
+                    rep["finra_tables"] = [list(t.shape) for t in tabs]
+                    for i, t in enumerate(tabs):
+                        t.to_csv(os.path.join(OUT, "finra_table_%02d.csv" % i), index=False)
+                except Exception as e:
+                    rep["finra_tables"] = "%s: %s" % (type(e).__name__, str(e)[:160])
+        except Exception as e:
+            rep["finra_page"] = "%s: %s" % (type(e).__name__, str(e)[:160])
+        urls.append("https://www.finra.org/sites/default/files/2021-03/margin-statistics.xlsx")
+        rep["finra_links"] = list(dict.fromkeys(urls))[:8]
+        for u in dict.fromkeys(urls):
+            try:
+                r = web(u)
+                if r.ok and len(r.content) > 5000:
+                    save("finra_margin.xlsx", r.content); rep["finra_xlsx"] = u
+                    sheets("finra", os.path.join(OUT, "finra_margin.xlsx"))
+                    break
+                rep.setdefault("finra_tries", []).append([u, r.status_code, len(r.content)])
+            except Exception as e:
+                rep.setdefault("finra_tries", []).append([u, "%s: %s" % (type(e).__name__, str(e)[:100])])
+    except Exception as e:
+        rep["finra"] = "%s: %s" % (type(e).__name__, str(e)[:160])
+    # 2. NAAIM exposure index (weekly, active managers' equity exposure)
+    try:
+        r = web("https://www.naaim.org/programs/naaim-exposure-index/")
+        rep["naaim_page"] = r.status_code
+        links = re.findall(r'href="([^"]+\.xlsx?)"', r.text) if r.ok else []
+        rep["naaim_links"] = links[:6]
+        for u in links:
+            try:
+                q = web(u if u.startswith("http") else "https://www.naaim.org" + u)
+                if q.ok and len(q.content) > 5000:
+                    ext = ".xlsx" if u.lower().endswith("x") else ".xls"
+                    save("naaim" + ext, q.content); rep["naaim_file"] = u
+                    sheets("naaim", os.path.join(OUT, "naaim" + ext))
+                    break
+            except Exception as e:
+                rep.setdefault("naaim_tries", []).append([u, "%s: %s" % (type(e).__name__, str(e)[:100])])
+    except Exception as e:
+        rep["naaim"] = "%s: %s" % (type(e).__name__, str(e)[:160])
+    # 3. AAII sentiment survey (weekly bulls, neutral, bears)
+    try:
+        r = web("https://www.aaii.com/files/surveys/sentiment.xls", headers={"Referer": "https://www.aaii.com/sentimentsurvey/sent_results"})
+        rep["aaii"] = [r.status_code, len(r.content)]
+        if r.ok and len(r.content) > 20000:
+            save("aaii_sentiment.xls", r.content)
+            sheets("aaii", os.path.join(OUT, "aaii_sentiment.xls"))
+    except Exception as e:
+        rep["aaii"] = "%s: %s" % (type(e).__name__, str(e)[:160])
+    json.dump(rep, open(os.path.join(OUT, "comfort_report.json"), "w"), indent=1)
+    print(json.dumps(rep, indent=1)[:3000], flush=True)
+    return 0
+
+
 def main():
     stage, OUT = sys.argv[1], sys.argv[2]
     os.makedirs(OUT, exist_ok=True)
-    fn = {"probe": stage_probe, "probe2": stage_probe2, "master": stage_master, "prices": stage_prices, "prices2": stage_prices}.get(stage)
+    fn = {"probe": stage_probe, "probe2": stage_probe2, "master": stage_master, "prices": stage_prices, "prices2": stage_prices, "comfort": stage_comfort}.get(stage)
     if fn is None:
         print("unknown stage", stage)
         return 2
