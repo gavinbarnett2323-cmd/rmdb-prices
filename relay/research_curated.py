@@ -1,0 +1,379 @@
+#!/usr/bin/env python3
+"""research_curated.py (2026-12-10): company data for the curated ticker stress study, round two.
+
+Gavin, 2026-12-10 22:15 PT: "using any data you can imagine, we can add data to the vault always". Round one
+(Investing/Studies/Curated Ticker Stress Study (2026-12-10).md in the vault) found that a stock's own stress built only from
+prices and macro series mostly measures the market again. This job pulls the data that is the company's own: freight volumes
+for a railroad, NICS checks for a gun maker, cocoa for a chocolate maker, urea and the Europe-US gas spread for a fertilizer
+maker, bank deposits and delinquencies for a bank, insider buying from SEC Form 4 for every name, and the peers the chart data
+lacks. Public sources only, no keys; the vault and Claude's sandbox cannot reach them, so it runs on GitHub's runner.
+
+Writes into OUT (published by the workflow to the orphan branch research-curated, folder round2/):
+  fred.json.gz       {id: {"d": [...], "v": [...]}}           FRED public csv endpoint
+  yf.json.gz         {sym: {"d", "c", "ac", "v"}}             Yahoo daily history, period max
+  worldbank.json.gz  {"columns": [...], "units": [...], "rows": [[YYYY-MM, ...], ...]}   World Bank pink sheet, monthly
+  nics_pages.json.gz {"pdf_url": ..., "pages": [text, ...]}   FBI NICS month/year by state/type, raw page text
+  nics_totals.json.gz{"pdf_url": ..., "pages": [text, ...]}   FBI NICS month/year totals, raw page text
+  insider.json.gz    {ticker: [[trans_date, filing_date, code, shares, price, relationship, title], ...]}  SEC Form 4 data sets, codes P and S
+  report.json        what came back, what failed and why (a failure is named, never filled in)
+Nothing on the decision path reads any of it."""
+import csv
+import datetime
+import gzip
+import io
+import json
+import math
+import os
+import re
+import sys
+import time
+import traceback
+import zipfile
+
+import requests
+
+UA_SEC = "rmdb-prices research bot (github.com/gavinbarnett2323-cmd/rmdb-prices) gavinbarnett2323-cmd@users.noreply.github.com"
+UA_WEB = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+S = requests.Session()
+REP = {"at": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ")}
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+FRED = [
+    # freight and the industrial cycle (UNP, IEX, ITW)
+    "RAILFRTCARLOADSD11", "RAILFRTINTERMODALD11", "TRUCKD11", "TSIFRGHT", "INDPRO", "IPMAN", "TCU", "NEWORDER", "DGORDER",
+    "AMTMNO", "HOUST", "PERMIT", "TLNRESCONS", "TOTALSA", "DAUPSA", "IPG3361T3S",
+    # aerospace and defense (RTX)
+    "AIRRPMTSID11", "LOADFACTOR", "DJFUELUSGULF", "ADEFNO", "ANAPNO", "FDEFX",
+    # firearms demand and the consumer (RGR)
+    "UMCSENT", "RSSGHBMS", "RSXFS",
+    # banks (FITB)
+    "DPSACBW027SBOG", "DPSSCBW027SBOG", "DPSLCBW027SBOG", "DRALACBS", "CORALACBS", "DRTSCILM", "DRTSCIS", "DRCRELEXFACBS",
+    "BAMLC0A4CBBB", "TOTCI", "REALLN",
+    # software (CRM)
+    "USINFO", "CES6054150001", "B985RC1Q027SBEA", "Y033RC1Q027SBEA", "NASDAQCOM",
+    # chips and autos (ON)
+    "IPG3344S", "A34SNO",
+    # chocolate and food (HSY)
+    "PCOCOUSDM", "PSUGAISAUSDM", "PCU311351311351", "CPIUFDSL",
+    # nitrogen fertilizer (CF)
+    "PNGASEUUSDM", "PNGASUSUSDM", "DHHNGSP", "PCU325311325311", "PCU325312325312", "PMAIZMTUSDM", "PWHEAMTUSDM",
+    # the round one macro drivers, refreshed to today
+    "BAMLH0A0HYM2", "STLFSI4", "DGS2", "DGS10", "DFII10", "T10Y2Y", "ICSA", "DTWEXBGS", "DCOILWTICO", "VIXCLS", "NFCI",
+]
+YF = [
+    # futures and long index histories
+    "CC=F", "SB=F", "KC=F", "NG=F", "TTF=F", "ZC=F", "ZW=F", "ZS=F", "HO=F", "CL=F", "RB=F", "HG=F",
+    "^SOX", "^DJT", "^BKX", "DX-Y.NYB", "^NDX",
+    # peers the chart data lacks
+    "CSX", "CP", "CNI", "BA", "DAL", "UAL", "AAL", "ALK", "SWBI", "OLN", "AOUT", "TXN", "ADI", "MCHP", "NXPI", "STM", "WOLF",
+    "IFNNY", "MDLZ", "CPB", "SJM", "MKC", "KDP", "YARIY", "LXU", "IPI", "UAN", "CMA", "ZION", "CFG", "SAP", "TEAM", "HUBS",
+    "LLY", "NVO", "F", "TM",
+]
+
+
+def num(x, nd=6):
+    try:
+        x = float(x)
+    except Exception:
+        return None
+    return round(x, nd) if math.isfinite(x) else None
+
+
+def web(url, timeout=90, **kw):
+    h = {"User-Agent": UA_WEB, "Accept-Language": "en-US,en;q=0.9"}
+    h.update(kw.pop("headers", {}))
+    return S.get(url, headers=h, timeout=timeout, **kw)
+
+
+_last = [0.0]
+
+
+def sec(url, timeout=120, stream=False):
+    """SEC fair access: declared user agent, at most about 8 requests a second"""
+    wait = 0.13 - (time.time() - _last[0])
+    if wait > 0:
+        time.sleep(wait)
+    _last[0] = time.time()
+    h = {"User-Agent": UA_SEC, "Accept-Encoding": "gzip, deflate"}
+    r = None
+    for attempt in range(4):
+        try:
+            r = S.get(url, headers=h, timeout=timeout, stream=stream)
+            if r.status_code in (429, 503):
+                time.sleep(3 + 5 * attempt)
+                continue
+            return r
+        except Exception:
+            if attempt == 3:
+                raise
+            time.sleep(3 + 3 * attempt)
+    return r
+
+
+def dump(OUT, name, obj):
+    with gzip.open(os.path.join(OUT, name), "wt") as f:
+        json.dump(obj, f, separators=(",", ":"))
+
+
+# ------------------------------------------------------------------------------------------------------------------- FRED
+def fred_one(sid):
+    hdr = {"Accept": "text/csv,text/plain,*/*;q=0.8", "Referer": "https://fred.stlouisfed.org/"}
+    for attempt in range(3):
+        try:
+            r = web("https://fred.stlouisfed.org/graph/fredgraph.csv?id=%s" % sid, headers=hdr)
+            if r.ok and "," in r.text[:200]:
+                rows = list(csv.reader(io.StringIO(r.text)))
+                d, v = [], []
+                for row in rows[1:]:
+                    if len(row) >= 2 and re.match(r"\d{4}-\d{2}-\d{2}", row[0]):
+                        x = num(row[1])
+                        if x is not None:
+                            d.append(row[0]); v.append(x)
+                if len(d) > 5:
+                    return {"d": d, "v": v}, None
+            err = "fredgraph %s %d" % (r.status_code, len(r.content))
+        except Exception as e:
+            err = "fredgraph %s: %s" % (type(e).__name__, str(e)[:120])
+        time.sleep(2 + 2 * attempt)
+    try:
+        r = web("https://fred.stlouisfed.org/data/%s.txt" % sid)
+        d, v = [], []
+        for line in r.text.splitlines():
+            m = re.match(r"(\d{4}-\d{2}-\d{2})\s+(-?[\d.]+)", line)
+            if m:
+                d.append(m.group(1)); v.append(float(m.group(2)))
+        if len(d) > 5:
+            return {"d": d, "v": v}, None
+        err += "; legacy %s %d" % (r.status_code, len(d))
+    except Exception as e:
+        err += "; legacy %s" % type(e).__name__
+    return None, err
+
+
+def block_fred(OUT):
+    out, errs = {}, {}
+    for sid in FRED:
+        rec, err = fred_one(sid)
+        if rec:
+            out[sid] = rec
+        else:
+            errs[sid] = err
+        time.sleep(0.8)
+    dump(OUT, "fred.json.gz", out)
+    REP["fred"] = {"ok": {k: [v["d"][0], v["d"][-1], len(v["d"])] for k, v in out.items()}, "errors": errs}
+
+
+# ------------------------------------------------------------------------------------------------------------------ Yahoo
+def block_yf(OUT):
+    import pandas as pd
+    import yfinance as yf
+    out, errs = {}, {}
+    for sym in YF:
+        df = None
+        for attempt in range(3):
+            try:
+                df = yf.Ticker(sym).history(period="max", interval="1d", auto_adjust=False, actions=False)
+                if df is not None and len(df):
+                    break
+            except Exception as e:
+                errs[sym] = "%s: %s" % (type(e).__name__, str(e)[:120])
+            time.sleep(1 + 2 * attempt)
+        if df is None or not len(df):
+            errs.setdefault(sym, "no data")
+            continue
+        df = df.dropna(subset=["Close"])
+        idx = [d.strftime("%Y-%m-%d") for d in pd.DatetimeIndex(df.index).tz_localize(None)]
+        out[sym] = {"d": idx, "c": [num(x) for x in df["Close"]], "ac": [num(x) for x in df.get("Adj Close", df["Close"])],
+                    "v": [num(x, 0) for x in df["Volume"]]}
+        errs.pop(sym, None)
+        time.sleep(0.5)
+    dump(OUT, "yf.json.gz", out)
+    REP["yf"] = {"ok": {k: [v["d"][0], v["d"][-1], len(v["d"])] for k, v in out.items()}, "errors": errs}
+
+
+# ---------------------------------------------------------------------------------------------------- World Bank pink sheet
+def block_worldbank(OUT):
+    import pandas as pd
+    links = []
+    for page in ("https://www.worldbank.org/en/research/commodity-markets", "https://www.worldbank.org/en/research/commodity-markets#1"):
+        try:
+            r = web(page)
+            links += re.findall(r'href="([^"]*CMO-Historical-Data-Monthly\.xlsx)"', r.text)
+        except Exception as e:
+            REP.setdefault("worldbank_page", []).append("%s: %s" % (type(e).__name__, str(e)[:100]))
+    links = list(dict.fromkeys(("https:" + u if u.startswith("//") else u) for u in links))
+    REP["worldbank_links"] = links[:4]
+    for u in links:
+        try:
+            r = web(u)
+            if not (r.ok and len(r.content) > 100000):
+                REP.setdefault("worldbank_tries", []).append([u, r.status_code, len(r.content)])
+                continue
+            with open(os.path.join(OUT, "CMO-Historical-Data-Monthly.xlsx"), "wb") as f:
+                f.write(r.content)
+            x = pd.read_excel(io.BytesIO(r.content), sheet_name="Monthly Prices", header=None)
+            head = None
+            for i in range(min(15, len(x))):
+                row = [str(c) for c in x.iloc[i].tolist()]
+                if any("Urea" in c for c in row) or any("Cocoa" in c for c in row):
+                    head = i
+                    break
+            if head is None:
+                REP["worldbank"] = "no header row with Urea or Cocoa"
+                continue
+            cols = [str(c).strip() for c in x.iloc[head].tolist()]
+            units = [str(c).strip() for c in x.iloc[head + 1].tolist()]
+            rows = []
+            for i in range(head + 2, len(x)):
+                k = str(x.iat[i, 0]).strip()
+                m = re.match(r"^(\d{4})M(\d{2})$", k)
+                if not m:
+                    continue
+                rows.append(["%s-%s" % (m.group(1), m.group(2))] + [num(v) for v in x.iloc[i, 1:].tolist()])
+            dump(OUT, "worldbank.json.gz", {"url": u, "columns": cols, "units": units, "rows": rows})
+            REP["worldbank"] = {"url": u, "columns": len(cols), "rows": len(rows), "first": rows[0][0] if rows else None,
+                                "last": rows[-1][0] if rows else None}
+            return
+        except Exception as e:
+            REP.setdefault("worldbank_tries", []).append([u, "%s: %s" % (type(e).__name__, str(e)[:160])])
+    REP.setdefault("worldbank", "failed")
+
+
+# -------------------------------------------------------------------------------------------------------------- FBI NICS
+def pdf_pages(content):
+    import pdfplumber
+    out = []
+    with pdfplumber.open(io.BytesIO(content)) as pdf:
+        for p in pdf.pages:
+            try:
+                out.append(p.extract_text() or "")
+            except Exception as e:
+                out.append("EXTRACT ERROR %s" % type(e).__name__)
+    return out
+
+
+def block_nics(OUT):
+    jobs = {
+        "nics_totals.json.gz": ["https://www.fbi.gov/file-repository/cjis/nics_firearm_checks_-_month_year.pdf/view",
+                                "https://www.fbi.gov/file-repository/nics_firearm_checks_-_month_year.pdf/view",
+                                "https://www.fbi.gov/file-repository/cjis/nics_firearm_checks_-_month_year.pdf/@@download/file"],
+        "nics_pages.json.gz": ["https://www.fbi.gov/file-repository/cjis/nics_firearm_checks_-_month_year_by_state_type.pdf/view",
+                               "https://www.fbi.gov/file-repository/nics_firearm_checks_-_month_year_by_state_type.pdf/view",
+                               "https://www.fbi.gov/file-repository/cjis/nics_firearm_checks_-_month_year_by_state_type.pdf/@@download/file"],
+    }
+    for name, urls in jobs.items():
+        for u in urls:
+            try:
+                r = web(u, headers={"Accept": "application/pdf,*/*"})
+                ok = r.ok and r.content[:4] == b"%PDF"
+                REP.setdefault("nics_tries", []).append([u, r.status_code, len(r.content), ok])
+                if not ok:
+                    continue
+                pages = pdf_pages(r.content)
+                dump(OUT, name, {"pdf_url": u, "pages": pages})
+                REP[name] = {"url": u, "pages": len(pages)}
+                break
+            except Exception as e:
+                REP.setdefault("nics_tries", []).append([u, "%s: %s" % (type(e).__name__, str(e)[:120])])
+
+
+# ------------------------------------------------------------------------------------------------------- SEC Form 4 data sets
+def universe_ciks():
+    p = os.path.join(HERE, "research", "fundamentals.json.gz")
+    o = json.load(gzip.open(p, "rt"))
+    out = {}
+    for t, d in o.get("tickers", {}).items():
+        try:
+            out[int(d["cik"])] = t
+        except Exception:
+            pass
+    return out
+
+
+def tsv_rows(zf, name):
+    cand = [n for n in zf.namelist() if n.upper().endswith(name)]
+    if not cand:
+        return
+    with zf.open(cand[0]) as f:
+        rd = csv.DictReader(io.TextIOWrapper(f, encoding="utf-8", errors="replace"), delimiter="\t")
+        for row in rd:
+            yield row
+
+
+def block_insider(OUT):
+    ciks = universe_ciks()
+    REP["insider_universe"] = len(ciks)
+    links = []
+    for page in ("https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets",
+                 "https://www.sec.gov/dera/data/form-345"):
+        try:
+            r = sec(page)
+            found = re.findall(r'href="([^"]*_form345\.zip)"', r.text)
+            REP.setdefault("insider_pages", []).append([page, r.status_code, len(found)])
+            links += found
+        except Exception as e:
+            REP.setdefault("insider_pages", []).append([page, "%s: %s" % (type(e).__name__, str(e)[:100])])
+    links = sorted(set(("https://www.sec.gov" + u) if u.startswith("/") else u for u in links))
+    REP["insider_files"] = len(links)
+    out, errs = {}, {}
+    for u in links:
+        try:
+            r = sec(u, timeout=300)
+            if not r.ok:
+                errs[u] = r.status_code
+                continue
+            zf = zipfile.ZipFile(io.BytesIO(r.content))
+            sub = {}
+            for row in tsv_rows(zf, "SUBMISSION.TSV"):
+                try:
+                    c = int(row.get("ISSUERCIK") or 0)
+                except ValueError:
+                    continue
+                if c in ciks:
+                    sub[row["ACCESSION_NUMBER"]] = (ciks[c], row.get("FILING_DATE", ""))
+            if not sub:
+                continue
+            owner = {}
+            for row in tsv_rows(zf, "REPORTINGOWNER.TSV"):
+                a = row.get("ACCESSION_NUMBER")
+                if a in sub and a not in owner:
+                    owner[a] = (row.get("RPTOWNER_RELATIONSHIP", ""), (row.get("RPTOWNER_TITLE") or "")[:40])
+            n = 0
+            for row in tsv_rows(zf, "NONDERIV_TRANS.TSV"):
+                a = row.get("ACCESSION_NUMBER")
+                if a not in sub:
+                    continue
+                code = (row.get("TRANS_CODE") or "").strip()
+                if code not in ("P", "S"):
+                    continue
+                t, fd = sub[a]
+                rel, title = owner.get(a, ("", ""))
+                out.setdefault(t, []).append([row.get("TRANS_DATE", ""), fd, code, num(row.get("TRANS_SHARES")),
+                                              num(row.get("TRANS_PRICEPERSHARE")), rel, title])
+                n += 1
+            REP.setdefault("insider_done", []).append([u.rsplit("/", 1)[-1], len(sub), n])
+            print("insider", u.rsplit("/", 1)[-1], len(sub), n, flush=True)
+        except Exception as e:
+            errs[u] = "%s: %s" % (type(e).__name__, str(e)[:120])
+    dump(OUT, "insider.json.gz", out)
+    REP["insider"] = {"tickers": len(out), "rows": sum(len(v) for v in out.values()), "errors": errs}
+
+
+def main():
+    OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "research", "curated")
+    os.makedirs(OUT, exist_ok=True)
+    for name, fn in (("fred", block_fred), ("yf", block_yf), ("worldbank", block_worldbank), ("nics", block_nics), ("insider", block_insider)):
+        t0 = time.time()
+        try:
+            fn(OUT)
+        except Exception as e:
+            REP[name + "_crash"] = "%s: %s | %s" % (type(e).__name__, str(e)[:200], traceback.format_exc()[-600:])
+        REP.setdefault("seconds", {})[name] = round(time.time() - t0)
+        json.dump(REP, open(os.path.join(OUT, "report.json"), "w"), indent=1)
+        print(name, "done in", REP["seconds"][name], "s", flush=True)
+    print(json.dumps({k: (v if k in ("seconds", "worldbank", "insider") else "...") for k, v in REP.items()}, indent=1)[:3000], flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
