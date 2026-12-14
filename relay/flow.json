@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-07 02:59 UTC",
+ "as_of": "2026-12-14 09:49 UTC",
  "n_focus_tickers": 50,
  "n_sources_live": 3,
  "sources": {
@@ -10,18 +10,18 @@
   },
   "shares_outstanding": {
    "status": "ok",
-   "asof": "2026-12-01",
+   "asof": "2026-12-07",
    "note": "48 ok, 2 failed of 50 focus tickers"
   },
   "filings_8k": {
    "status": "ok",
-   "asof": "2026-12-07",
+   "asof": "2026-12-14",
    "note": "50 ok, 0 failed of 50 focus tickers"
   },
   "top_holders_13f": {
    "status": "not_implemented_v1",
    "asof": null,
-   "note": "13F top-holder concentration needs a real per-filer INFORMATION TABLE parse (not shipped in v1 \u2014 see this function's docstring). Most recent quarter with 13Fs due: 2026-09-30 (68 days ago, disclosure should be filed)."
+   "note": "13F top-holder concentration needs a real per-filer INFORMATION TABLE parse (not shipped in v1 \u2014 see this function's docstring). Most recent quarter with 13Fs due: 2026-09-30 (75 days ago, disclosure should be filed)."
   }
  },
  "tickers": {
@@ -31,11 +31,11 @@
    "si_settlement_date": "2026-11-13",
    "shares_out": 637016143,
    "shares_out_asof": "2010-03-19",
-   "last_8k": "2026-10-14",
-   "n_8k_3w": 0,
+   "last_8k": "2026-12-07",
+   "n_8k_3w": 1,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "ADSK": {
    "si_shares": 9356043,
@@ -47,7 +47,7 @@
    "n_8k_3w": 1,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "AEIS": {
    "si_shares": 1525355,
@@ -59,7 +59,7 @@
    "n_8k_3w": 0,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "AKAM": {
    "si_shares": 22092584,
@@ -71,7 +71,7 @@
    "n_8k_3w": 0,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "AMCR": {
    "si_shares": 23025976,
@@ -83,7 +83,7 @@
    "n_8k_3w": 1,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "AON": {
    "si_shares": 3993438,
@@ -92,10 +92,10 @@
    "shares_out": 212157176,
    "shares_out_asof": "2026-10-27",
    "last_8k": "2026-11-16",
-   "n_8k_3w": 1,
+   "n_8k_3w": 0,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "APO": {
    "si_shares": 21213272,
@@ -103,11 +103,11 @@
    "si_settlement_date": "2026-11-13",
    "shares_out": 590432584,
    "shares_out_asof": "2026-11-03",
-   "last_8k": "2026-11-13",
-   "n_8k_3w": 0,
+   "last_8k": "2026-12-09",
+   "n_8k_3w": 1,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "AVGO": {
    "si_shares": 57820222,
@@ -115,11 +115,11 @@
    "si_settlement_date": "2026-11-13",
    "shares_out": 4773629865,
    "shares_out_asof": "2026-08-28",
-   "last_8k": "2026-10-27",
-   "n_8k_3w": 0,
+   "last_8k": "2026-12-09",
+   "n_8k_3w": 1,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "BEPC": {
    "si_shares": 17837894,
@@ -131,7 +131,7 @@
    "n_8k_3w": 0,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "BFLY": {
    "si_shares": 36561003,
@@ -143,7 +143,7 @@
    "n_8k_3w": 1,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "BSOL": {
    "si_shares": 4758461,
@@ -155,7 +155,7 @@
    "n_8k_3w": 0,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "BURL": {
    "si_shares": 3233397,
@@ -167,7 +167,7 @@
    "n_8k_3w": 1,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "CBOE": {
    "si_shares": 2553309,
@@ -175,11 +175,11 @@
    "si_settlement_date": "2026-11-13",
    "shares_out": 104330235,
    "shares_out_asof": "2026-10-23",
-   "last_8k": "2026-10-30",
-   "n_8k_3w": 0,
+   "last_8k": "2026-12-07",
+   "n_8k_3w": 1,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "CMI": {
    "si_shares": 4259914,
@@ -191,7 +191,7 @@
    "n_8k_3w": 0,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "COHR": {
    "si_shares": 11808878,
@@ -199,11 +199,11 @@
    "si_settlement_date": "2026-11-13",
    "shares_out": 196958669,
    "shares_out_asof": "2026-11-02",
-   "last_8k": "2026-11-20",
-   "n_8k_3w": 2,
+   "last_8k": "2026-12-07",
+   "n_8k_3w": 1,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "CPAY": {
    "si_shares": 3844776,
@@ -212,10 +212,10 @@
    "shares_out": 63971827,
    "shares_out_asof": "2026-10-30",
    "last_8k": "2026-11-20",
-   "n_8k_3w": 1,
+   "n_8k_3w": 0,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "CRM": {
    "si_shares": 22161030,
@@ -227,7 +227,7 @@
    "n_8k_3w": 1,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "CTSH": {
    "si_shares": 20274212,
@@ -239,7 +239,7 @@
    "n_8k_3w": 0,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "DUK": {
    "si_shares": 19233277,
@@ -248,10 +248,10 @@
    "shares_out": 779596217,
    "shares_out_asof": "2026-04-30",
    "last_8k": "2026-11-30",
-   "n_8k_3w": 3,
+   "n_8k_3w": 1,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "EAT": {
    "si_shares": 5190434,
@@ -263,7 +263,7 @@
    "n_8k_3w": 0,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "ETHA": {
    "si_shares": 22003744,
@@ -275,7 +275,7 @@
    "n_8k_3w": 0,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "EVTC": {
    "si_shares": 2462977,
@@ -287,7 +287,7 @@
    "n_8k_3w": 0,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "EWBC": {
    "si_shares": 4222200,
@@ -299,7 +299,7 @@
    "n_8k_3w": 0,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "EXC": {
    "si_shares": 36043201,
@@ -311,7 +311,7 @@
    "n_8k_3w": 0,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "FE": {
    "si_shares": 32501329,
@@ -320,10 +320,10 @@
    "shares_out": 578431175,
    "shares_out_asof": "2026-03-31",
    "last_8k": "2026-11-25",
-   "n_8k_3w": 3,
+   "n_8k_3w": 2,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "FLUT": {
    "si_shares": 14612521,
@@ -335,7 +335,7 @@
    "n_8k_3w": 0,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "HBAN": {
    "si_shares": 52419397,
@@ -347,7 +347,7 @@
    "n_8k_3w": 0,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "IBIT": {
    "si_shares": 35376662,
@@ -359,7 +359,7 @@
    "n_8k_3w": 0,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "ICFI": {
    "si_shares": 434060,
@@ -371,7 +371,7 @@
    "n_8k_3w": 0,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "INTU": {
    "si_shares": 8356364,
@@ -380,10 +380,10 @@
    "shares_out": 264015000,
    "shares_out_asof": "2026-11-12",
    "last_8k": "2026-11-19",
-   "n_8k_3w": 3,
+   "n_8k_3w": 0,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "LYB": {
    "si_shares": 10464350,
@@ -392,10 +392,10 @@
    "shares_out": 323242496,
    "shares_out_asof": "2026-10-28",
    "last_8k": "2026-11-20",
-   "n_8k_3w": 1,
+   "n_8k_3w": 0,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "MDT": {
    "si_shares": 20504637,
@@ -407,19 +407,19 @@
    "n_8k_3w": 1,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "NVDA": {
    "si_shares": 305326286,
    "si_dtc": 1.0,
    "si_settlement_date": "2026-11-13",
-   "shares_out": 24100000000,
-   "shares_out_asof": "2026-08-21",
-   "last_8k": "2026-11-23",
+   "shares_out": 24000000000,
+   "shares_out_asof": "2026-12-07",
+   "last_8k": "2026-12-09",
    "n_8k_3w": 2,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "PAYX": {
    "si_shares": 20147734,
@@ -431,7 +431,7 @@
    "n_8k_3w": 0,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "PRU": {
    "si_shares": 12977284,
@@ -443,7 +443,7 @@
    "n_8k_3w": 2,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "Q": {
    "si_shares": 4454860,
@@ -455,7 +455,7 @@
    "n_8k_3w": 0,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "REGN": {
    "si_shares": 2443317,
@@ -467,7 +467,7 @@
    "n_8k_3w": 0,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "ROCK": {
    "si_shares": 1949700,
@@ -475,11 +475,11 @@
    "si_settlement_date": "2026-11-13",
    "shares_out": 29706414,
    "shares_out_asof": "2026-11-03",
-   "last_8k": "2026-11-05",
-   "n_8k_3w": 0,
+   "last_8k": "2026-12-07",
+   "n_8k_3w": 1,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "ROP": {
    "si_shares": 5117883,
@@ -491,7 +491,7 @@
    "n_8k_3w": 0,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "SPCX": {
    "si_shares": 137068748,
@@ -499,11 +499,11 @@
    "si_settlement_date": "2026-11-13",
    "shares_out": null,
    "shares_out_asof": null,
-   "last_8k": "2026-12-04",
-   "n_8k_3w": 1,
+   "last_8k": "2026-12-07",
+   "n_8k_3w": 2,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "TJX": {
    "si_shares": 17246242,
@@ -512,10 +512,10 @@
    "shares_out": 1094143141,
    "shares_out_asof": "2026-11-20",
    "last_8k": "2026-11-18",
-   "n_8k_3w": 1,
+   "n_8k_3w": 0,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "TLN": {
    "si_shares": 4757592,
@@ -527,7 +527,7 @@
    "n_8k_3w": 0,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "TMUS": {
    "si_shares": 18467695,
@@ -535,11 +535,11 @@
    "si_settlement_date": "2026-11-13",
    "shares_out": 1059272571,
    "shares_out_asof": "2026-10-23",
-   "last_8k": "2026-10-28",
-   "n_8k_3w": 0,
+   "last_8k": "2026-12-08",
+   "n_8k_3w": 2,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "TPR": {
    "si_shares": 16926032,
@@ -551,7 +551,7 @@
    "n_8k_3w": 0,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "TSLA": {
    "si_shares": 63648572,
@@ -559,11 +559,11 @@
    "si_settlement_date": "2026-11-13",
    "shares_out": 3952757946,
    "shares_out_asof": "2026-10-15",
-   "last_8k": "2026-12-04",
-   "n_8k_3w": 1,
+   "last_8k": "2026-12-07",
+   "n_8k_3w": 2,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "UBER": {
    "si_shares": 46585636,
@@ -575,7 +575,7 @@
    "n_8k_3w": 0,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "URI": {
    "si_shares": 1314386,
@@ -587,7 +587,7 @@
    "n_8k_3w": 0,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "VEEV": {
    "si_shares": 3954499,
@@ -599,7 +599,7 @@
    "n_8k_3w": 1,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "WTW": {
    "si_shares": 2069476,
@@ -611,7 +611,7 @@
    "n_8k_3w": 0,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   },
   "XYL": {
    "si_shares": 8599617,
@@ -623,7 +623,7 @@
    "n_8k_3w": 0,
    "top5_pct": null,
    "top5_asof_quarter": "2026-09-30",
-   "top5_lag_days": 68
+   "top5_lag_days": 75
   }
  }
 }
