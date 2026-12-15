@@ -1,234 +1,234 @@
 [
 {
 "symbol": "A",
-"price": 174.96,
+"price": 176.48,
 "low": 173.55,
-"high": 176.46,
-"asof": "2026-12-15 15:37 UTC"
+"high": 176.57,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AA",
-"price": 34.01,
-"low": 33.96,
+"price": 33.97,
+"low": 33.86,
 "high": 34.62,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AADX",
-"price": 8.03,
+"price": 8.11,
 "low": 7.93,
 "high": 8.21,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AAL",
-"price": 12.57,
-"low": 12.55,
+"price": 12.59,
+"low": 12.53,
 "high": 12.97,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AAOI",
-"price": 30.58,
+"price": 32.3,
 "low": 30.07,
 "high": 34.0,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AAON",
-"price": 83.32,
+"price": 84.98,
 "low": 82.51,
-"high": 84.89,
-"asof": "2026-12-15 15:37 UTC"
+"high": 85.25,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AAPL",
-"price": 329.1,
-"low": 328.92,
+"price": 330.01,
+"low": 328.49,
 "high": 333.37,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ABBV",
-"price": 283.85,
-"low": 283.03,
+"price": 282.85,
+"low": 282.28,
 "high": 289.0,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ABCL",
-"price": 10.73,
+"price": 10.79,
 "low": 10.65,
 "high": 11.0,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ABNB",
-"price": 183.41,
-"low": 183.26,
+"price": 183.35,
+"low": 182.6,
 "high": 187.83,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ABR",
-"price": 0.62,
-"low": 0.62,
+"price": 0.63,
+"low": 0.61,
 "high": 0.7,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ABSI",
-"price": 6.2,
-"low": 6.17,
+"price": 6.74,
+"low": 6.03,
 "high": 8.12,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ABT",
-"price": 102.76,
-"low": 102.57,
+"price": 102.67,
+"low": 102.46,
 "high": 104.41,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ACCS",
-"price": 3.83,
+"price": 4.2,
 "low": 3.98,
-"high": 3.98,
-"asof": "2026-12-15 15:37 UTC"
+"high": 4.2,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ACDC",
-"price": 2.8,
-"low": 2.77,
+"price": 2.85,
+"low": 2.76,
 "high": 2.86,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ACGL",
-"price": 99.91,
-"low": 99.73,
+"price": 99.13,
+"low": 99.04,
 "high": 100.51,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ACHC",
-"price": 33.63,
+"price": 33.92,
 "low": 33.51,
 "high": 34.39,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ACI",
-"price": 11.07,
-"low": 11.05,
+"price": 11.03,
+"low": 11.02,
 "high": 11.61,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ACM",
-"price": 81.93,
+"price": 82.11,
 "low": 81.71,
 "high": 83.44,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ACMR",
-"price": 36.74,
+"price": 37.02,
 "low": 36.23,
 "high": 37.69,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ACN",
-"price": 228.13,
+"price": 228.65,
 "low": 225.95,
 "high": 233.46,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ADBE",
-"price": 198.32,
-"low": 198.01,
+"price": 198.78,
+"low": 197.16,
 "high": 203.9,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ADC",
-"price": 73.34,
-"low": 73.2,
+"price": 73.18,
+"low": 73.11,
 "high": 73.98,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ADI",
-"price": 326.26,
+"price": 329.25,
 "low": 324.48,
 "high": 332.43,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ADM",
-"price": 61.46,
+"price": 61.43,
 "low": 61.28,
 "high": 62.34,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ADP",
-"price": 304.98,
-"low": 303.74,
+"price": 304.32,
+"low": 303.17,
 "high": 309.76,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ADSK",
-"price": 220.7,
-"low": 220.5,
+"price": 222.03,
+"low": 220.41,
 "high": 228.66,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ADT",
-"price": 9.95,
+"price": 9.94,
 "low": 9.94,
 "high": 9.95,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AEBI",
-"price": 8.71,
-"low": 8.69,
+"price": 8.7,
+"low": 8.61,
 "high": 8.96,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AEE",
-"price": 105.78,
-"low": 105.71,
+"price": 105.6,
+"low": 105.53,
 "high": 106.72,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AEIS",
-"price": 210.87,
+"price": 212.21,
 "low": 209.31,
 "high": 213.95,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AEM",
-"price": 166.23,
+"price": 166.68,
 "low": 165.94,
 "high": 169.31,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AEP",
-"price": 122.39,
-"low": 122.19,
+"price": 121.88,
+"low": 121.75,
 "high": 123.64,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AES",
@@ -239,486 +239,486 @@
 },
 {
 "symbol": "AFG",
-"price": 144.71,
-"low": 144.48,
+"price": 143.9,
+"low": 143.73,
 "high": 147.14,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AFL",
-"price": 112.93,
+"price": 112.3,
 "low": 111.12,
 "high": 113.22,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AFRM",
-"price": 64.75,
+"price": 65.37,
 "low": 63.78,
-"high": 65.33,
-"asof": "2026-12-15 15:37 UTC"
+"high": 65.45,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AGCO",
-"price": 94.6,
-"low": 94.42,
+"price": 94.73,
+"low": 94.26,
 "high": 96.79,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AGNC",
 "price": 7.99,
 "low": 7.98,
 "high": 8.12,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AGO",
-"price": 64.6,
-"low": 64.6,
+"price": 64.29,
+"low": 64.29,
 "high": 66.15,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AIG",
-"price": 73.31,
-"low": 73.0,
+"price": 72.85,
+"low": 72.82,
 "high": 73.83,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AII",
-"price": 28.0,
-"low": 27.97,
+"price": 27.84,
+"low": 27.84,
 "high": 28.26,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AIT",
-"price": 284.02,
+"price": 284.39,
 "low": 283.17,
 "high": 287.17,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AIZ",
-"price": 298.82,
+"price": 296.61,
 "low": 296.46,
 "high": 301.26,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AJG",
-"price": 274.45,
+"price": 272.58,
 "low": 270.65,
 "high": 274.92,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AKAM",
-"price": 108.76,
+"price": 109.92,
 "low": 105.44,
 "high": 110.8,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ALAB",
-"price": 188.11,
+"price": 193.39,
 "low": 187.21,
 "high": 197.2,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ALB",
-"price": 77.82,
-"low": 77.78,
+"price": 77.8,
+"low": 77.49,
 "high": 79.5,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ALGM",
-"price": 28.78,
+"price": 29.01,
 "low": 28.53,
 "high": 29.19,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ALGN",
-"price": 142.02,
-"low": 141.74,
+"price": 141.92,
+"low": 141.41,
 "high": 144.73,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ALK",
-"price": 38.09,
+"price": 38.31,
 "low": 38.03,
 "high": 38.83,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ALL",
-"price": 248.32,
-"low": 247.59,
+"price": 246.47,
+"low": 246.31,
 "high": 250.27,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ALLE",
-"price": 180.53,
+"price": 180.77,
 "low": 179.9,
 "high": 182.64,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ALLY",
-"price": 35.22,
-"low": 35.19,
+"price": 35.13,
+"low": 35.06,
 "high": 36.12,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ALM",
-"price": 7.31,
+"price": 7.42,
 "low": 7.21,
 "high": 7.61,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ALNY",
-"price": 163.43,
+"price": 165.68,
 "low": 162.0,
 "high": 169.4,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ALSN",
-"price": 122.06,
+"price": 122.78,
 "low": 122.06,
 "high": 126.07,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AM",
-"price": 20.33,
+"price": 20.18,
 "low": 20.16,
 "high": 20.43,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AMAT",
-"price": 291.95,
+"price": 294.43,
 "low": 289.95,
 "high": 305.0,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AMCR",
-"price": 41.31,
-"low": 41.23,
+"price": 41.38,
+"low": 41.09,
 "high": 42.44,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AMD",
-"price": 407.86,
+"price": 413.07,
 "low": 403.69,
 "high": 420.47,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AME",
-"price": 227.9,
+"price": 228.02,
 "low": 226.65,
 "high": 230.62,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AMG",
-"price": 371.0,
-"low": 370.71,
+"price": 369.47,
+"low": 368.95,
 "high": 382.79,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AMGN",
-"price": 469.19,
-"low": 468.2,
+"price": 468.64,
+"low": 466.24,
 "high": 475.73,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AMH",
-"price": 33.24,
+"price": 33.17,
 "low": 33.1,
 "high": 33.47,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AMKR",
-"price": 29.59,
+"price": 29.7,
 "low": 29.26,
 "high": 30.5,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AMP",
-"price": 458.57,
-"low": 457.85,
+"price": 456.3,
+"low": 455.92,
 "high": 464.12,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AMPX",
-"price": 6.89,
+"price": 7.02,
 "low": 6.82,
 "high": 7.17,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AMSC",
-"price": 23.81,
+"price": 24.17,
 "low": 23.63,
 "high": 24.31,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AMT",
-"price": 190.79,
+"price": 190.13,
 "low": 189.99,
 "high": 192.58,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AMTM",
-"price": 25.08,
+"price": 25.17,
 "low": 24.92,
 "high": 25.24,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AMZN",
-"price": 255.07,
+"price": 254.99,
 "low": 253.53,
 "high": 259.52,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AN",
-"price": 176.03,
-"low": 176.03,
+"price": 175.73,
+"low": 175.69,
 "high": 182.23,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ANET",
-"price": 190.83,
+"price": 194.83,
 "low": 187.54,
-"high": 194.18,
-"asof": "2026-12-15 15:37 UTC"
+"high": 194.84,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ANGX",
-"price": 4.7,
+"price": 4.71,
 "low": 4.61,
 "high": 4.78,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AON",
-"price": 316.18,
-"low": 315.74,
+"price": 314.46,
+"low": 314.02,
 "high": 318.15,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AOS",
-"price": 61.98,
-"low": 61.88,
+"price": 62.15,
+"low": 61.8,
 "high": 63.43,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AOSL",
-"price": 23.18,
+"price": 23.35,
 "low": 22.92,
 "high": 23.89,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "APA",
-"price": 39.05,
-"low": 38.81,
+"price": 38.79,
+"low": 38.67,
 "high": 39.74,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "APD",
-"price": 289.12,
-"low": 288.77,
+"price": 289.3,
+"low": 288.69,
 "high": 293.32,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "APG",
-"price": 43.6,
-"low": 43.49,
+"price": 43.53,
+"low": 43.43,
 "high": 44.32,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "APH",
-"price": 71.82,
-"low": 71.54,
+"price": 71.54,
+"low": 71.0,
 "high": 73.39,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "APLM",
 "price": 18.63,
 "low": null,
 "high": null,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "APO",
-"price": 107.31,
+"price": 107.6,
 "low": 106.26,
 "high": 108.5,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "APP",
-"price": 431.62,
+"price": 436.35,
 "low": 426.13,
 "high": 439.49,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "APPF",
-"price": 196.06,
-"low": 195.92,
+"price": 196.81,
+"low": 195.09,
 "high": 203.0,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "APTV",
-"price": 34.69,
+"price": 34.79,
 "low": 34.61,
 "high": 35.88,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AR",
-"price": 33.1,
+"price": 32.78,
 "low": 32.63,
 "high": 33.25,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ARDT",
-"price": 17.38,
+"price": 17.5,
 "low": 16.9,
 "high": 17.73,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ARE",
-"price": 38.58,
+"price": 39.43,
 "low": 38.31,
-"high": 38.99,
-"asof": "2026-12-15 15:37 UTC"
+"high": 39.49,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ARES",
-"price": 123.44,
+"price": 124.07,
 "low": 123.32,
 "high": 125.54,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ARM",
-"price": 159.29,
+"price": 162.05,
 "low": 154.16,
 "high": 162.83,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ARMK",
-"price": 57.92,
-"low": 57.78,
+"price": 57.72,
+"low": 57.72,
 "high": 58.86,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ARW",
-"price": 166.58,
-"low": 166.46,
+"price": 166.75,
+"low": 166.02,
 "high": 169.65,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AS",
-"price": 29.56,
-"low": 29.54,
+"price": 29.49,
+"low": 29.41,
 "high": 30.49,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ASH",
-"price": 71.56,
+"price": 71.65,
 "low": 71.53,
-"high": 71.68,
-"asof": "2026-12-15 15:37 UTC"
+"high": 71.69,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ASML",
-"price": 1288.09,
+"price": 1295.55,
 "low": 1280.51,
 "high": 1298.3,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ASTS",
-"price": 22.89,
+"price": 23.32,
 "low": 22.63,
 "high": 23.9,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ATI",
-"price": 208.02,
+"price": 208.9,
 "low": 206.07,
-"high": 209.04,
-"asof": "2026-12-15 15:37 UTC"
+"high": 209.29,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ATO",
-"price": 165.38,
-"low": 164.9,
+"price": 164.26,
+"low": 164.18,
 "high": 166.97,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ATR",
-"price": 137.42,
-"low": 137.16,
+"price": 137.12,
+"low": 136.95,
 "high": 140.29,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AU",
-"price": 75.22,
+"price": 75.36,
 "low": 74.89,
 "high": 76.32,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AUR",
-"price": 3.42,
+"price": 3.52,
 "low": 3.39,
-"high": 3.51,
-"asof": "2026-12-15 15:37 UTC"
+"high": 3.52,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AVB",
@@ -729,619 +729,619 @@
 },
 {
 "symbol": "AVBC",
-"price": 19.83,
-"low": 19.8,
+"price": 19.81,
+"low": 19.77,
 "high": 20.07,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AVGO",
-"price": 352.14,
+"price": 353.99,
 "low": 350.05,
 "high": 359.22,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AVT",
-"price": 72.61,
+"price": 72.85,
 "low": 72.28,
 "high": 73.6,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AVTR",
-"price": 13.02,
+"price": 13.15,
 "low": 12.96,
 "high": 13.15,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AVY",
-"price": 175.43,
-"low": 175.31,
+"price": 175.52,
+"low": 174.8,
 "high": 178.24,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AWI",
-"price": 173.88,
-"low": 173.67,
+"price": 174.0,
+"low": 173.21,
 "high": 175.84,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AWK",
-"price": 155.88,
+"price": 156.07,
 "low": 155.53,
 "high": 158.55,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AXON",
-"price": 388.44,
+"price": 397.86,
 "low": 387.37,
-"high": 397.99,
-"asof": "2026-12-15 15:37 UTC"
+"high": 398.81,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AXP",
-"price": 294.98,
-"low": 293.31,
+"price": 293.98,
+"low": 293.12,
 "high": 300.66,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AXS",
-"price": 96.04,
+"price": 95.81,
 "low": 95.63,
 "high": 96.36,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AXTA",
-"price": 37.66,
+"price": 37.69,
 "low": 37.45,
-"high": 37.72,
-"asof": "2026-12-15 15:37 UTC"
+"high": 37.79,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AYI",
-"price": 307.48,
-"low": 306.52,
+"price": 306.31,
+"low": 305.16,
 "high": 313.0,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "AZO",
-"price": 3017.89,
-"low": 3011.18,
+"price": 3013.0,
+"low": 2988.91,
 "high": 3128.65,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BA",
-"price": 152.35,
+"price": 151.57,
 "low": 151.08,
 "high": 153.39,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BAC",
-"price": 44.03,
-"low": 43.95,
+"price": 43.69,
+"low": 43.69,
 "high": 44.37,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BAER",
 "price": 0.25,
 "low": 0.24,
 "high": 0.26,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BAH",
 "price": 106.34,
 "low": 105.36,
 "high": 107.78,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BALL",
-"price": 63.9,
-"low": 63.7,
+"price": 63.72,
+"low": 63.58,
 "high": 64.75,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BAM",
-"price": 49.65,
-"low": 49.54,
+"price": 49.54,
+"low": 49.43,
 "high": 50.06,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BAX",
-"price": 25.5,
-"low": 25.34,
+"price": 25.42,
+"low": 25.33,
 "high": 25.73,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BBBY",
 "price": 1.11,
 "low": null,
 "high": null,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BBWI",
-"price": 15.32,
-"low": 15.28,
+"price": 15.38,
+"low": 15.27,
 "high": 15.86,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BBY",
-"price": 92.63,
-"low": 92.23,
+"price": 92.19,
+"low": 91.69,
 "high": 94.1,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BC",
-"price": 66.38,
-"low": 66.28,
+"price": 66.09,
+"low": 65.98,
 "high": 67.73,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BCML",
-"price": 26.98,
+"price": 27.06,
 "low": 26.67,
 "high": 27.43,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BDX",
-"price": 205.41,
-"low": 205.37,
+"price": 205.04,
+"low": 204.6,
 "high": 210.0,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BE",
-"price": 179.69,
+"price": 183.64,
 "low": 177.22,
 "high": 184.55,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BEN",
-"price": 30.23,
-"low": 30.17,
+"price": 30.17,
+"low": 30.11,
 "high": 30.61,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BEPC",
-"price": 35.57,
+"price": 35.85,
 "low": 35.22,
-"high": 35.78,
-"asof": "2026-12-15 15:37 UTC"
+"high": 35.94,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BETR",
-"price": 9.98,
-"low": 9.91,
+"price": 9.93,
+"low": 9.83,
 "high": 11.03,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BFAM",
-"price": 46.63,
-"low": 46.35,
+"price": 45.74,
+"low": 45.7,
 "high": 47.61,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BFB",
 "price": 28.33,
-"low": 28.22,
+"low": 28.21,
 "high": 28.75,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BFLY",
-"price": 5.78,
+"price": 5.84,
 "low": 5.74,
 "high": 5.9,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BG",
-"price": 87.25,
+"price": 87.41,
 "low": 86.88,
 "high": 87.9,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BHF",
-"price": 30.17,
+"price": 29.84,
 "low": 29.04,
 "high": 30.2,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BIDU",
-"price": 63.29,
+"price": 63.08,
 "low": 62.84,
 "high": 64.11,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BIIB",
-"price": 296.94,
+"price": 296.73,
 "low": 293.99,
 "high": 304.44,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BILL",
-"price": 61.72,
-"low": 61.7,
+"price": 61.78,
+"low": 61.69,
 "high": 61.84,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BIO",
-"price": 343.11,
+"price": 342.18,
 "low": 335.07,
 "high": 348.25,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BIRK",
-"price": 24.15,
-"low": 24.11,
+"price": 24.09,
+"low": 23.98,
 "high": 25.04,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BJ",
-"price": 96.03,
-"low": 95.91,
+"price": 95.7,
+"low": 95.64,
 "high": 98.06,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BKNG",
-"price": 147.29,
-"low": 147.29,
+"price": 147.6,
+"low": 146.83,
 "high": 157.0,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BKR",
-"price": 44.5,
+"price": 44.43,
 "low": 44.33,
 "high": 45.08,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BLDR",
-"price": 49.0,
-"low": 48.93,
+"price": 49.27,
+"low": 48.83,
 "high": 51.81,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BLK",
-"price": 1069.83,
-"low": 1064.61,
+"price": 1064.4,
+"low": 1061.41,
 "high": 1082.08,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BLSM",
-"price": 10.7,
-"low": 10.36,
+"price": 10.32,
+"low": 10.31,
 "high": 10.77,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BLX",
-"price": 47.1,
+"price": 47.23,
 "low": 47.1,
 "high": 48.46,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BMRN",
-"price": 67.6,
-"low": 67.44,
+"price": 67.43,
+"low": 67.36,
 "high": 68.6,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BMY",
-"price": 53.85,
-"low": 53.53,
+"price": 53.42,
+"low": 53.28,
 "high": 54.55,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BNY",
-"price": 134.27,
-"low": 133.98,
+"price": 133.6,
+"low": 133.6,
 "high": 136.48,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BOKF",
-"price": 107.58,
-"low": 107.33,
+"price": 107.28,
+"low": 107.14,
 "high": 108.98,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BPOP",
-"price": 130.76,
-"low": 130.46,
+"price": 130.42,
+"low": 130.11,
 "high": 131.65,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BR",
-"price": 191.79,
+"price": 191.69,
 "low": 190.19,
 "high": 193.76,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BRBR",
-"price": 17.06,
+"price": 17.16,
 "low": 16.95,
 "high": 17.69,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BRCB",
-"price": 9.78,
+"price": 9.9,
 "low": 9.78,
 "high": 10.15,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BRKB",
-"price": 556.6,
-"low": 554.99,
+"price": 553.68,
+"low": 553.3,
 "high": 562.02,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BRKR",
-"price": 53.96,
+"price": 54.43,
 "low": 52.5,
 "high": 55.47,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BRO",
-"price": 72.35,
+"price": 71.97,
 "low": 71.85,
 "high": 72.66,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BROS",
-"price": 32.12,
+"price": 32.45,
 "low": 32.02,
 "high": 33.31,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BRVE",
-"price": 34.24,
+"price": 34.65,
 "low": 33.3,
-"high": 35.29,
-"asof": "2026-12-15 15:37 UTC"
+"high": 35.49,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BRX",
-"price": 29.78,
-"low": 29.74,
+"price": 29.7,
+"low": 29.68,
 "high": 30.12,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BSOL",
 "price": 7.68,
 "low": 7.62,
 "high": 7.8,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BSX",
-"price": 45.31,
+"price": 45.1,
 "low": 44.79,
 "high": 45.44,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BSY",
-"price": 39.45,
+"price": 39.62,
 "low": 39.28,
 "high": 39.95,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BTDR",
-"price": 2.79,
+"price": 2.84,
 "low": 2.67,
 "high": 2.91,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BURL",
-"price": 222.62,
-"low": 221.29,
+"price": 221.64,
+"low": 220.74,
 "high": 224.62,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BWA",
-"price": 46.65,
-"low": 46.64,
+"price": 46.9,
+"low": 46.54,
 "high": 48.05,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BWXT",
-"price": 128.34,
+"price": 129.5,
 "low": 127.43,
-"high": 129.29,
-"asof": "2026-12-15 15:37 UTC"
+"high": 129.76,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BX",
-"price": 109.91,
-"low": 109.44,
+"price": 109.71,
+"low": 109.4,
 "high": 110.99,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BXP",
-"price": 62.23,
-"low": 62.19,
+"price": 62.42,
+"low": 62.04,
 "high": 63.03,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BYD",
-"price": 76.21,
+"price": 76.25,
 "low": 75.96,
 "high": 77.19,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "BYRN",
 "price": 2.46,
 "low": 2.43,
 "high": 2.5,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "C",
-"price": 105.18,
-"low": 105.1,
+"price": 104.54,
+"low": 104.54,
 "high": 106.39,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CACI",
-"price": 720.26,
+"price": 725.08,
 "low": 716.18,
 "high": 726.17,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CAG",
-"price": 13.26,
+"price": 13.23,
 "low": 13.16,
 "high": 13.51,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CAH",
-"price": 265.17,
+"price": 264.1,
 "low": 261.39,
 "high": 265.58,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CAI",
-"price": 16.04,
+"price": 16.24,
 "low": 15.8,
-"high": 16.19,
-"asof": "2026-12-15 15:37 UTC"
+"high": 16.26,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CAR",
-"price": 133.92,
+"price": 137.17,
 "low": 133.86,
 "high": 138.51,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CARR",
-"price": 49.89,
-"low": 49.76,
+"price": 49.77,
+"low": 49.36,
 "high": 50.57,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CART",
-"price": 56.1,
-"low": 56.06,
+"price": 56.17,
+"low": 56.05,
 "high": 56.52,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CASY",
-"price": 752.54,
-"low": 751.87,
+"price": 751.99,
+"low": 751.0,
 "high": 760.23,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CAT",
-"price": 534.73,
+"price": 534.8,
 "low": 533.16,
 "high": 544.65,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CAVA",
-"price": 56.46,
-"low": 56.36,
+"price": 56.49,
+"low": 56.31,
 "high": 58.54,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CB",
-"price": 351.39,
-"low": 350.96,
+"price": 349.56,
+"low": 349.17,
 "high": 353.95,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CBOE",
-"price": 369.25,
+"price": 369.19,
 "low": 362.69,
 "high": 370.16,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CBRE",
-"price": 131.36,
+"price": 131.49,
 "low": 131.03,
 "high": 133.01,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CBRS",
-"price": 107.14,
+"price": 110.79,
 "low": 103.85,
 "high": 111.87,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CBSH",
-"price": 45.35,
-"low": 45.28,
+"price": 45.25,
+"low": 45.19,
 "high": 45.88,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CBZ",
@@ -1352,521 +1352,521 @@
 },
 {
 "symbol": "CCB",
-"price": 34.2,
+"price": 34.51,
 "low": 34.18,
 "high": 34.65,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CCI",
-"price": 85.35,
+"price": 85.19,
 "low": 84.55,
 "high": 86.23,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CCK",
-"price": 121.93,
-"low": 121.4,
+"price": 121.17,
+"low": 121.04,
 "high": 123.04,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CCL",
-"price": 28.32,
+"price": 28.34,
 "low": 28.29,
 "high": 29.0,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CDNL",
-"price": 4.89,
+"price": 4.97,
 "low": 4.85,
 "high": 5.22,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CDNS",
-"price": 304.99,
+"price": 307.23,
 "low": 302.51,
 "high": 307.99,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CDW",
-"price": 167.76,
+"price": 169.12,
 "low": 165.0,
-"high": 168.18,
-"asof": "2026-12-15 15:37 UTC"
+"high": 169.18,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CE",
-"price": 41.17,
-"low": 41.05,
+"price": 41.74,
+"low": 41.02,
 "high": 41.93,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CEG",
-"price": 242.66,
+"price": 242.21,
 "low": 236.84,
 "high": 245.99,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CELH",
-"price": 34.4,
+"price": 34.58,
 "low": 33.65,
-"high": 34.77,
-"asof": "2026-12-15 15:37 UTC"
+"high": 34.88,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CENX",
-"price": 25.9,
-"low": 25.85,
+"price": 25.87,
+"low": 25.8,
 "high": 26.95,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CF",
-"price": 107.81,
+"price": 107.22,
 "low": 106.43,
 "high": 108.83,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CFG",
-"price": 53.17,
-"low": 53.15,
+"price": 52.86,
+"low": 52.85,
 "high": 53.94,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CFR",
-"price": 125.47,
-"low": 125.27,
+"price": 125.97,
+"low": 125.25,
 "high": 128.85,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CG",
-"price": 35.85,
+"price": 35.72,
 "low": 35.6,
 "high": 35.99,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CGNX",
-"price": 45.75,
-"low": 45.65,
+"price": 46.09,
+"low": 45.64,
 "high": 46.84,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CGON",
-"price": 77.0,
-"low": 77.0,
+"price": 76.79,
+"low": 76.42,
 "high": 78.93,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CHCT",
-"price": 15.42,
+"price": 15.43,
 "low": 15.42,
 "high": 15.6,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CHD",
-"price": 110.02,
+"price": 110.25,
 "low": 109.8,
 "high": 110.98,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CHDN",
-"price": 91.3,
+"price": 91.6,
 "low": 90.72,
 "high": 92.01,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CHE",
-"price": 512.56,
-"low": 512.03,
+"price": 510.5,
+"low": 510.18,
 "high": 516.12,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CHRD",
-"price": 115.39,
-"low": 115.38,
+"price": 114.45,
+"low": 114.45,
 "high": 117.44,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CHRW",
-"price": 140.96,
-"low": 140.94,
+"price": 141.7,
+"low": 140.24,
 "high": 144.74,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CHTR",
-"price": 173.88,
+"price": 174.85,
 "low": 173.52,
 "high": 177.73,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CHWY",
-"price": 27.36,
-"low": 27.1,
+"price": 27.34,
+"low": 27.07,
 "high": 28.13,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CI",
-"price": 253.09,
-"low": 252.74,
+"price": 251.93,
+"low": 251.52,
 "high": 255.74,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CIA",
-"price": 3.1,
+"price": 3.11,
 "low": 3.03,
 "high": 3.3,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CIEN",
-"price": 253.62,
+"price": 258.6,
 "low": 244.97,
-"high": 259.5,
-"asof": "2026-12-15 15:37 UTC"
+"high": 259.81,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CINF",
-"price": 175.16,
-"low": 174.63,
+"price": 174.09,
+"low": 174.09,
 "high": 176.14,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CL",
-"price": 95.73,
+"price": 95.68,
 "low": 95.38,
 "high": 96.19,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CLBK",
-"price": 9.94,
-"low": 9.94,
+"price": 9.93,
+"low": 9.93,
 "high": 10.07,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CLF",
-"price": 10.03,
-"low": 10.01,
+"price": 10.05,
+"low": 9.95,
 "high": 10.36,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CLH",
-"price": 281.39,
+"price": 281.05,
 "low": 279.05,
-"high": 281.75,
-"asof": "2026-12-15 15:37 UTC"
+"high": 282.1,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CLPR",
-"price": 2.87,
+"price": 2.89,
 "low": 2.72,
-"high": 2.87,
-"asof": "2026-12-15 15:37 UTC"
+"high": 2.9,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CLPT",
-"price": 6.88,
+"price": 6.89,
 "low": 6.84,
 "high": 7.16,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CLS",
-"price": 203.11,
+"price": 204.96,
 "low": 201.55,
 "high": 208.7,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CLX",
-"price": 111.31,
+"price": 111.61,
 "low": 110.74,
 "high": 111.94,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CMCO",
-"price": 18.25,
-"low": 18.25,
+"price": 18.22,
+"low": 18.03,
 "high": 18.8,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CMCSA",
-"price": 26.21,
-"low": 26.1,
+"price": 26.03,
+"low": 25.98,
 "high": 26.88,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CME",
-"price": 312.52,
+"price": 311.75,
 "low": 310.86,
 "high": 315.51,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CMG",
-"price": 37.26,
-"low": 37.24,
+"price": 37.19,
+"low": 37.15,
 "high": 38.46,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CMI",
-"price": 426.4,
+"price": 427.49,
 "low": 425.62,
 "high": 435.0,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CMS",
-"price": 69.19,
-"low": 69.11,
+"price": 69.09,
+"low": 69.05,
 "high": 70.17,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CNA",
-"price": 44.99,
-"low": 44.94,
+"price": 44.81,
+"low": 44.76,
 "high": 45.51,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CNC",
-"price": 59.49,
-"low": 58.98,
+"price": 58.97,
+"low": 58.78,
 "high": 60.46,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CNH",
-"price": 11.55,
-"low": 11.51,
+"price": 11.56,
+"low": 11.49,
 "high": 11.97,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CNM",
-"price": 38.28,
-"low": 38.15,
+"price": 38.31,
+"low": 38.09,
 "high": 39.78,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CNP",
-"price": 39.51,
-"low": 39.41,
+"price": 39.38,
+"low": 39.38,
 "high": 40.08,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CNXC",
-"price": 26.9,
+"price": 27.18,
 "low": 26.75,
 "high": 28.34,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "COF",
-"price": 164.91,
-"low": 164.74,
+"price": 164.85,
+"low": 164.39,
 "high": 168.39,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "COHR",
-"price": 251.27,
+"price": 252.65,
 "low": 248.02,
 "high": 263.99,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "COIN",
-"price": 91.06,
-"low": 90.61,
+"price": 90.76,
+"low": 90.42,
 "high": 94.4,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "COKE",
-"price": 207.35,
+"price": 207.75,
 "low": 206.79,
 "high": 211.22,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "COLB",
-"price": 25.21,
-"low": 25.17,
+"price": 25.14,
+"low": 25.14,
 "high": 25.68,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "COLD",
-"price": 15.4,
-"low": 15.29,
+"price": 15.31,
+"low": 15.25,
 "high": 15.5,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "COLM",
-"price": 68.18,
+"price": 68.19,
 "low": 67.47,
 "high": 68.54,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "COO",
-"price": 59.02,
-"low": 58.85,
+"price": 58.92,
+"low": 58.54,
 "high": 60.45,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "COP",
-"price": 125.15,
+"price": 124.73,
 "low": 123.39,
 "high": 125.82,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "COR",
-"price": 355.27,
-"low": 355.15,
+"price": 353.98,
+"low": 353.01,
 "high": 358.61,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CORT",
-"price": 76.5,
+"price": 77.28,
 "low": 75.1,
-"high": 76.81,
-"asof": "2026-12-15 15:37 UTC"
+"high": 78.5,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "COST",
-"price": 1025.5,
-"low": 1024.84,
+"price": 1021.73,
+"low": 1021.0,
 "high": 1038.69,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "COTY",
-"price": 3.67,
+"price": 3.69,
 "low": 3.64,
 "high": 3.84,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CPAY",
-"price": 432.02,
-"low": 430.89,
+"price": 431.34,
+"low": 429.74,
 "high": 436.3,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CPB",
 "price": 20.54,
 "low": 20.49,
 "high": 21.18,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CPNG",
-"price": 17.42,
+"price": 17.48,
 "low": 17.23,
-"high": 17.52,
-"asof": "2026-12-15 15:37 UTC"
+"high": 17.55,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CPRT",
-"price": 32.78,
-"low": 32.67,
+"price": 32.71,
+"low": 32.57,
 "high": 33.09,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CPT",
-"price": 98.02,
-"low": 97.63,
+"price": 97.62,
+"low": 97.47,
 "high": 99.26,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CR",
-"price": 218.0,
-"low": 217.47,
+"price": 216.46,
+"low": 215.7,
 "high": 220.12,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CRBG",
-"price": 30.31,
+"price": 30.29,
 "low": 29.94,
 "high": 30.45,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CRCL",
-"price": 41.0,
+"price": 41.23,
 "low": 40.78,
 "high": 43.27,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CREX",
 "price": 1.69,
 "low": 1.69,
 "high": 1.77,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CRH",
-"price": 87.16,
-"low": 87.03,
+"price": 86.89,
+"low": 86.8,
 "high": 89.4,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CRL",
-"price": 321.76,
+"price": 324.21,
 "low": 317.78,
 "high": 326.58,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CRM",
-"price": 161.92,
-"low": 161.31,
+"price": 162.01,
+"low": 160.91,
 "high": 165.7,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CRNX",
@@ -1877,472 +1877,472 @@
 },
 {
 "symbol": "CROX",
-"price": 146.76,
+"price": 145.99,
 "low": 145.21,
 "high": 147.61,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CRS",
-"price": 321.11,
+"price": 321.86,
 "low": 317.82,
 "high": 325.8,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CRSR",
-"price": 10.69,
+"price": 10.84,
 "low": 10.53,
-"high": 10.77,
-"asof": "2026-12-15 15:37 UTC"
+"high": 10.85,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CRUS",
-"price": 106.03,
+"price": 106.44,
 "low": 105.69,
 "high": 107.34,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CRWD",
-"price": 229.78,
-"low": 222.16,
-"high": 231.74,
-"asof": "2026-12-15 15:37 UTC"
+"price": 232.28,
+"low": 222.05,
+"high": 232.83,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CSCO",
-"price": 117.68,
+"price": 119.6,
 "low": 115.98,
 "high": 121.05,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CSGP",
-"price": 30.94,
+"price": 30.89,
 "low": 30.5,
 "high": 31.16,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CSL",
-"price": 401.49,
-"low": 400.83,
+"price": 400.57,
+"low": 399.2,
 "high": 410.77,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CSX",
-"price": 47.61,
-"low": 47.57,
+"price": 47.56,
+"low": 47.46,
 "high": 48.27,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CTAS",
-"price": 219.13,
-"low": 218.12,
+"price": 218.63,
+"low": 218.11,
 "high": 221.62,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CTBI",
-"price": 60.85,
-"low": 60.85,
+"price": 61.12,
+"low": 60.8,
 "high": 61.75,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CTEV",
-"price": 19.52,
+"price": 20.01,
 "low": 19.52,
 "high": 20.27,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CTGO",
-"price": 9.57,
+"price": 9.62,
 "low": 9.52,
 "high": 9.8,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CTSH",
-"price": 59.21,
-"low": 59.13,
+"price": 59.58,
+"low": 58.97,
 "high": 60.95,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CTVA",
 "price": 7.74,
 "low": 7.71,
 "high": 7.84,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CUBE",
-"price": 42.46,
+"price": 42.58,
 "low": 42.42,
 "high": 43.08,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CUZ",
-"price": 29.23,
-"low": 29.21,
+"price": 29.38,
+"low": 29.2,
 "high": 29.51,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CVNA",
-"price": 78.03,
-"low": 77.83,
+"price": 77.42,
+"low": 76.88,
 "high": 79.24,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CVS",
-"price": 79.53,
-"low": 79.45,
+"price": 78.91,
+"low": 78.77,
 "high": 80.3,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CVX",
-"price": 194.81,
+"price": 193.87,
 "low": 193.17,
 "high": 196.31,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CW",
-"price": 484.56,
-"low": 483.58,
+"price": 483.72,
+"low": 482.92,
 "high": 490.2,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CWEN",
-"price": 31.9,
+"price": 32.26,
 "low": 31.53,
-"high": 31.99,
-"asof": "2026-12-15 15:37 UTC"
+"high": 32.29,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "CZR",
-"price": 29.49,
+"price": 29.55,
 "low": 29.41,
-"high": 29.53,
-"asof": "2026-12-15 15:37 UTC"
+"high": 29.57,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "D",
-"price": 63.45,
-"low": 63.41,
+"price": 63.29,
+"low": 63.28,
 "high": 64.04,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DAL",
-"price": 80.65,
-"low": 80.58,
+"price": 80.9,
+"low": 80.52,
 "high": 83.61,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DAR",
-"price": 46.35,
-"low": 46.34,
+"price": 46.48,
+"low": 46.21,
 "high": 47.28,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DASH",
-"price": 167.88,
-"low": 167.56,
+"price": 169.07,
+"low": 166.9,
 "high": 174.78,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DBD",
-"price": 47.33,
-"low": 47.33,
+"price": 47.39,
+"low": 47.28,
 "high": 49.12,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DBX",
-"price": 36.38,
-"low": 36.35,
+"price": 36.48,
+"low": 36.13,
 "high": 37.18,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DCI",
-"price": 85.68,
+"price": 85.96,
 "low": 85.35,
 "high": 86.68,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DD",
-"price": 150.46,
-"low": 150.24,
+"price": 150.64,
+"low": 150.07,
 "high": 153.1,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DDOG",
-"price": 177.86,
+"price": 183.16,
 "low": 172.58,
-"high": 179.75,
-"asof": "2026-12-15 15:37 UTC"
+"high": 183.79,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DDS",
-"price": 448.1,
+"price": 447.98,
 "low": 438.98,
 "high": 450.02,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DE",
-"price": 612.3,
-"low": 611.0,
+"price": 613.29,
+"low": 610.2,
 "high": 628.42,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DECK",
-"price": 73.9,
-"low": 73.73,
+"price": 73.8,
+"low": 73.46,
 "high": 76.54,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DELL",
-"price": 302.21,
+"price": 303.09,
 "low": 298.61,
 "high": 310.68,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DFDV",
-"price": 1.86,
+"price": 1.85,
 "low": 1.82,
 "high": 1.93,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DG",
-"price": 138.59,
-"low": 138.13,
+"price": 138.6,
+"low": 138.0,
 "high": 141.45,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DGX",
-"price": 265.0,
+"price": 265.46,
 "low": 263.2,
 "high": 266.03,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DHI",
-"price": 136.42,
-"low": 136.41,
+"price": 136.06,
+"low": 135.94,
 "high": 139.1,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DHR",
-"price": 221.46,
+"price": 222.1,
 "low": 220.2,
 "high": 223.93,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DINO",
-"price": 81.53,
-"low": 81.0,
+"price": 80.56,
+"low": 80.55,
 "high": 83.51,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DIS",
-"price": 132.07,
-"low": 131.74,
+"price": 130.7,
+"low": 130.62,
 "high": 134.33,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DJT",
-"price": 2.85,
+"price": 2.97,
 "low": 2.77,
 "high": 3.14,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DKL",
-"price": 50.51,
+"price": 50.39,
 "low": 50.13,
 "high": 50.75,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DKNG",
-"price": 15.88,
+"price": 15.91,
 "low": 15.57,
 "high": 16.16,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DKS",
-"price": 129.66,
+"price": 129.85,
 "low": 129.14,
 "high": 132.78,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DLB",
-"price": 53.23,
-"low": 53.14,
+"price": 53.42,
+"low": 52.92,
 "high": 54.37,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DLR",
-"price": 164.92,
+"price": 165.7,
 "low": 162.88,
 "high": 166.3,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DLTR",
-"price": 145.3,
-"low": 144.93,
+"price": 144.98,
+"low": 144.5,
 "high": 147.91,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DMC",
-"price": 25.84,
-"low": 25.75,
+"price": 25.58,
+"low": 25.53,
 "high": 26.22,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DMLP",
-"price": 24.85,
+"price": 24.8,
 "low": 24.6,
 "high": 25.22,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DOC",
-"price": 19.94,
-"low": 19.91,
+"price": 19.86,
+"low": 19.85,
 "high": 20.23,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DOCS",
-"price": 28.36,
+"price": 28.52,
 "low": 28.07,
 "high": 28.65,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DOCU",
-"price": 79.08,
+"price": 80.28,
 "low": 78.5,
 "high": 81.47,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DOV",
-"price": 189.88,
-"low": 189.44,
+"price": 189.48,
+"low": 188.92,
 "high": 192.22,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DOW",
-"price": 25.3,
-"low": 25.24,
+"price": 25.36,
+"low": 25.22,
 "high": 25.61,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DOX",
-"price": 43.69,
+"price": 43.99,
 "low": 42.72,
-"high": 43.86,
-"asof": "2026-12-15 15:37 UTC"
+"high": 44.03,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DPC",
-"price": 34.9,
-"low": 34.85,
+"price": 34.29,
+"low": 34.24,
 "high": 35.76,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DPZ",
-"price": 362.35,
-"low": 361.81,
+"price": 362.65,
+"low": 361.57,
 "high": 367.8,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DRI",
-"price": 231.08,
-"low": 230.75,
+"price": 230.98,
+"low": 230.17,
 "high": 234.62,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DRS",
-"price": 36.85,
+"price": 36.91,
 "low": 36.44,
-"high": 36.87,
-"asof": "2026-12-15 15:37 UTC"
+"high": 37.08,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DT",
-"price": 48.23,
+"price": 48.52,
 "low": 46.7,
 "high": 48.62,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DTE",
-"price": 133.71,
-"low": 133.55,
+"price": 133.65,
+"low": 133.52,
 "high": 135.02,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DTM",
-"price": 117.96,
+"price": 117.32,
 "low": 114.52,
 "high": 118.96,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DUK",
-"price": 126.5,
-"low": 126.29,
+"price": 126.07,
+"low": 126.07,
 "high": 127.49,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DUOL",
-"price": 160.88,
+"price": 161.87,
 "low": 159.01,
 "high": 162.49,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DV",
@@ -2353,1823 +2353,1823 @@
 },
 {
 "symbol": "DVA",
-"price": 160.68,
-"low": 160.48,
+"price": 160.4,
+"low": 160.3,
 "high": 161.62,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DVN",
-"price": 40.08,
+"price": 40.0,
 "low": 39.74,
 "high": 40.46,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DXC",
-"price": 14.26,
+"price": 14.35,
 "low": 14.15,
 "high": 14.58,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "DXCM",
-"price": 76.67,
+"price": 76.98,
 "low": 76.1,
 "high": 77.82,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "EAT",
-"price": 211.29,
+"price": 212.36,
 "low": 211.19,
 "high": 219.0,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "EBAY",
-"price": 102.43,
-"low": 102.43,
+"price": 102.53,
+"low": 101.97,
 "high": 104.71,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ECG",
-"price": 82.65,
+"price": 83.33,
 "low": 81.35,
-"high": 83.69,
-"asof": "2026-12-15 15:37 UTC"
+"high": 83.82,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ECL",
-"price": 298.52,
-"low": 298.1,
+"price": 297.86,
+"low": 297.08,
 "high": 302.91,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ED",
-"price": 115.4,
-"low": 115.24,
+"price": 114.92,
+"low": 114.81,
 "high": 116.25,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "EEFT",
-"price": 65.58,
-"low": 65.58,
+"price": 65.96,
+"low": 65.56,
 "high": 68.66,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "EFX",
-"price": 167.55,
-"low": 167.45,
+"price": 168.41,
+"low": 166.62,
 "high": 171.95,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "EG",
-"price": 386.7,
-"low": 385.51,
+"price": 383.78,
+"low": 383.71,
 "high": 390.2,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "EGP",
-"price": 196.1,
-"low": 195.78,
+"price": 195.47,
+"low": 195.17,
 "high": 198.45,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "EHC",
-"price": 127.54,
+"price": 127.9,
 "low": 126.32,
 "high": 129.33,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "EIX",
-"price": 64.08,
+"price": 63.57,
 "low": 62.55,
 "high": 64.65,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "EL",
-"price": 107.79,
+"price": 108.02,
 "low": 106.48,
 "high": 109.31,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ELAN",
-"price": 27.71,
+"price": 27.67,
 "low": 27.59,
 "high": 28.41,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ELF",
 "price": 112.41,
 "low": 111.54,
 "high": 114.7,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ELS",
-"price": 62.38,
-"low": 62.38,
+"price": 62.24,
+"low": 62.21,
 "high": 63.1,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ELV",
-"price": 363.69,
-"low": 363.45,
+"price": 360.86,
+"low": 360.71,
 "high": 366.86,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "EMBC",
-"price": 7.53,
+"price": 7.61,
 "low": 7.46,
 "high": 7.67,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "EME",
-"price": 640.37,
+"price": 640.95,
 "low": 639.74,
 "high": 649.0,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "EMN",
-"price": 54.47,
+"price": 54.74,
 "low": 54.41,
 "high": 55.11,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "EMR",
-"price": 152.98,
+"price": 153.7,
 "low": 152.83,
 "high": 154.68,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ENOV",
-"price": 26.94,
-"low": 26.9,
+"price": 26.93,
+"low": 26.77,
 "high": 28.04,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ENPH",
-"price": 19.89,
+"price": 20.06,
 "low": 19.81,
 "high": 20.55,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ENS",
-"price": 129.9,
+"price": 130.57,
 "low": 129.72,
 "high": 130.94,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ENTG",
-"price": 134.84,
+"price": 136.3,
 "low": 133.19,
 "high": 137.91,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "EOG",
-"price": 138.15,
+"price": 137.23,
 "low": 136.0,
 "high": 138.71,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "EPAM",
-"price": 150.03,
-"low": 149.85,
+"price": 150.87,
+"low": 149.19,
 "high": 153.15,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "EPR",
-"price": 59.06,
+"price": 58.97,
 "low": 58.86,
 "high": 60.06,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "EQH",
 "price": 46.78,
 "low": 46.21,
 "high": 46.92,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "EQIX",
-"price": 1007.51,
+"price": 1013.41,
 "low": 992.04,
 "high": 1017.64,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "EQT",
-"price": 47.92,
-"low": 47.75,
+"price": 47.26,
+"low": 47.25,
 "high": 48.29,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ERO",
-"price": 19.5,
-"low": 19.47,
+"price": 19.51,
+"low": 19.43,
 "high": 20.06,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ES",
-"price": 69.04,
-"low": 68.64,
+"price": 68.58,
+"low": 68.58,
 "high": 69.75,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ESAB",
-"price": 70.37,
+"price": 71.41,
 "low": 70.33,
 "high": 72.88,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ESEA",
-"price": 58.54,
+"price": 59.25,
 "low": 58.54,
-"high": 59.11,
-"asof": "2026-12-15 15:37 UTC"
+"high": 59.25,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ESI",
-"price": 29.86,
+"price": 29.95,
 "low": 29.67,
 "high": 30.65,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ESS",
-"price": 273.47,
-"low": 273.21,
+"price": 272.98,
+"low": 272.6,
 "high": 276.86,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ESTC",
-"price": 77.04,
+"price": 77.53,
 "low": 75.29,
-"high": 77.48,
-"asof": "2026-12-15 15:37 UTC"
+"high": 77.69,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ETHA",
-"price": 31.2,
+"price": 31.24,
 "low": 30.98,
 "high": 31.62,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ETN",
-"price": 310.26,
+"price": 312.32,
 "low": 309.11,
 "high": 320.95,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ETR",
-"price": 100.62,
+"price": 100.86,
 "low": 100.38,
 "high": 101.74,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ETSY",
-"price": 74.0,
-"low": 73.76,
+"price": 73.86,
+"low": 73.48,
 "high": 75.59,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "EVR",
-"price": 267.51,
-"low": 267.08,
+"price": 266.81,
+"low": 266.58,
 "high": 272.7,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "EVRG",
-"price": 81.4,
-"low": 81.26,
+"price": 81.2,
+"low": 81.15,
 "high": 82.3,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "EVTC",
-"price": 28.61,
-"low": 28.52,
+"price": 28.43,
+"low": 28.35,
 "high": 29.32,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "EW",
-"price": 105.63,
-"low": 105.26,
+"price": 105.24,
+"low": 104.05,
 "high": 107.06,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "EWBC",
-"price": 109.67,
-"low": 109.61,
+"price": 109.18,
+"low": 109.12,
 "high": 111.21,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "EWT",
-"price": 71.16,
+"price": 71.64,
 "low": 70.93,
 "high": 72.48,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "EWY",
-"price": 119.57,
+"price": 120.58,
 "low": 119.29,
 "high": 121.2,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "EXC",
-"price": 43.13,
-"low": 43.04,
+"price": 42.94,
+"low": 42.94,
 "high": 43.51,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "EXE",
-"price": 81.71,
-"low": 81.1,
+"price": 81.04,
+"low": 80.98,
 "high": 82.2,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "EXEL",
-"price": 66.56,
+"price": 66.66,
 "low": 65.98,
 "high": 66.95,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "EXLS",
-"price": 43.39,
-"low": 43.3,
+"price": 43.33,
+"low": 43.17,
 "high": 44.01,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "EXP",
-"price": 172.2,
-"low": 171.62,
+"price": 171.17,
+"low": 170.71,
 "high": 177.43,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "EXPD",
-"price": 196.24,
-"low": 196.05,
+"price": 196.27,
+"low": 195.38,
 "high": 199.77,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "EXPE",
-"price": 233.39,
-"low": 233.2,
+"price": 232.78,
+"low": 232.21,
 "high": 246.3,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "EXR",
-"price": 153.15,
+"price": 153.57,
 "low": 153.0,
 "high": 154.96,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "EYE",
-"price": 18.38,
-"low": 18.34,
+"price": 18.12,
+"low": 18.03,
 "high": 19.2,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "F",
-"price": 11.46,
+"price": 11.45,
 "low": 11.44,
 "high": 11.65,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FAF",
-"price": 58.07,
+"price": 57.85,
 "low": 57.67,
 "high": 58.69,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FANG",
-"price": 166.16,
+"price": 165.44,
 "low": 164.15,
 "high": 168.16,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FAST",
 "price": 51.45,
 "low": 51.34,
 "high": 52.03,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FBIN",
-"price": 46.01,
-"low": 45.97,
+"price": 46.03,
+"low": 45.84,
 "high": 47.56,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FCBM",
-"price": 12.24,
-"low": 12.22,
+"price": 12.2,
+"low": 12.19,
 "high": 12.35,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FCN",
-"price": 209.12,
+"price": 209.26,
 "low": 208.59,
 "high": 210.64,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FCNCA",
-"price": 1893.88,
-"low": 1893.88,
+"price": 1882.95,
+"low": 1882.95,
 "high": 1930.47,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FCX",
-"price": 48.17,
-"low": 48.14,
+"price": 48.18,
+"low": 48.12,
 "high": 49.4,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FDS",
-"price": 294.72,
-"low": 293.79,
+"price": 294.84,
+"low": 293.14,
 "high": 298.9,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FDX",
-"price": 292.2,
-"low": 291.85,
+"price": 291.8,
+"low": 291.52,
 "high": 296.3,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FE",
-"price": 44.13,
-"low": 44.06,
+"price": 44.04,
+"low": 44.04,
 "high": 44.58,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FEMY",
-"price": 1.1,
+"price": 1.09,
 "low": 1.09,
 "high": 1.34,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FERG",
-"price": 240.11,
+"price": 240.38,
 "low": 238.58,
 "high": 245.21,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FFIV",
-"price": 397.45,
+"price": 401.36,
 "low": 385.71,
-"high": 400.18,
-"asof": "2026-12-15 15:37 UTC"
+"high": 402.05,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FHB",
-"price": 21.04,
-"low": 21.04,
+"price": 21.13,
+"low": 21.02,
 "high": 21.51,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FHN",
-"price": 19.89,
-"low": 19.88,
+"price": 19.82,
+"low": 19.82,
 "high": 20.09,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FICO",
-"price": 614.22,
-"low": 610.67,
+"price": 621.43,
+"low": 610.52,
 "high": 625.0,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FIGS",
-"price": 21.27,
+"price": 21.73,
 "low": 21.25,
 "high": 22.0,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FIS",
-"price": 22.9,
+"price": 23.02,
 "low": 22.67,
 "high": 23.15,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FISV",
-"price": 46.89,
+"price": 47.02,
 "low": 46.72,
 "high": 48.45,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FITB",
-"price": 45.1,
-"low": 45.09,
+"price": 45.01,
+"low": 45.01,
 "high": 46.09,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FIVE",
-"price": 190.09,
-"low": 189.61,
+"price": 189.87,
+"low": 189.58,
 "high": 193.84,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FIX",
-"price": 1109.3,
+"price": 1113.33,
 "low": 1100.91,
 "high": 1124.98,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FLEX",
-"price": 74.37,
+"price": 74.79,
 "low": 72.1,
-"high": 75.13,
-"asof": "2026-12-15 15:37 UTC"
+"high": 75.29,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FLO",
-"price": 4.05,
+"price": 4.03,
 "low": 3.94,
 "high": 4.05,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FLS",
-"price": 78.43,
+"price": 78.46,
 "low": 77.19,
 "high": 79.05,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FLUT",
-"price": 68.91,
+"price": 69.57,
 "low": 67.49,
-"high": 68.95,
-"asof": "2026-12-15 15:37 UTC"
+"high": 69.8,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FMC",
-"price": 3.62,
+"price": 3.69,
 "low": 3.56,
 "high": 3.7,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FNB",
-"price": 14.92,
-"low": 14.91,
+"price": 14.88,
+"low": 14.88,
 "high": 15.42,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FND",
-"price": 44.22,
+"price": 44.47,
 "low": 44.13,
 "high": 46.49,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FNF",
-"price": 42.0,
+"price": 41.87,
 "low": 41.52,
 "high": 42.06,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FNV",
-"price": 250.09,
+"price": 249.31,
 "low": 245.93,
 "high": 252.78,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FOUR",
-"price": 38.61,
-"low": 38.43,
+"price": 38.29,
+"low": 38.21,
 "high": 39.76,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FOX",
-"price": 62.78,
+"price": 62.87,
 "low": 62.28,
 "high": 63.93,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FOXA",
-"price": 70.09,
+"price": 70.18,
 "low": 69.73,
 "high": 71.38,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FPS",
-"price": 21.3,
+"price": 21.51,
 "low": 20.98,
 "high": 21.99,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FR",
-"price": 55.72,
+"price": 55.5,
 "low": 55.38,
 "high": 56.26,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FRHC",
-"price": 178.61,
-"low": 177.43,
-"high": 185.0,
-"asof": "2026-12-15 15:37 UTC"
+"price": 186.57,
+"low": 177.0,
+"high": 187.34,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FRPT",
-"price": 58.93,
+"price": 59.19,
 "low": 58.65,
 "high": 59.49,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FRT",
-"price": 109.29,
-"low": 109.27,
+"price": 109.14,
+"low": 109.03,
 "high": 110.92,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FSLR",
-"price": 142.65,
-"low": 142.0,
+"price": 142.36,
+"low": 141.75,
 "high": 147.66,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FTAI",
-"price": 181.96,
+"price": 182.95,
 "low": 181.6,
 "high": 186.28,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FTI",
-"price": 56.48,
+"price": 56.87,
 "low": 55.85,
 "high": 57.6,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FTNT",
-"price": 171.16,
+"price": 171.69,
 "low": 165.5,
-"high": 171.73,
-"asof": "2026-12-15 15:37 UTC"
+"high": 172.17,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FTV",
-"price": 62.46,
-"low": 62.35,
+"price": 62.35,
+"low": 62.27,
 "high": 63.49,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FUN",
-"price": 9.1,
+"price": 9.3,
 "low": 9.05,
 "high": 9.61,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FWDI",
-"price": 2.47,
+"price": 2.5,
 "low": 2.45,
 "high": 2.56,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FWONK",
-"price": 110.51,
+"price": 110.15,
 "low": 110.02,
 "high": 111.19,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "FWRD",
-"price": 20.98,
+"price": 20.99,
 "low": 20.83,
 "high": 21.9,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "G",
-"price": 42.57,
-"low": 42.46,
+"price": 42.53,
+"low": 42.31,
 "high": 43.42,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GAP",
-"price": 19.68,
-"low": 19.67,
+"price": 19.63,
+"low": 19.58,
 "high": 20.07,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GBFH",
 "price": 13.72,
 "low": 13.4,
-"high": 13.72,
-"asof": "2026-12-15 15:37 UTC"
+"high": 13.73,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GD",
-"price": 369.75,
-"low": 368.64,
+"price": 368.54,
+"low": 368.54,
 "high": 374.73,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GDDY",
-"price": 102.13,
+"price": 102.53,
 "low": 101.34,
 "high": 103.08,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GE",
-"price": 334.06,
+"price": 333.42,
 "low": 331.4,
 "high": 338.45,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GEHC",
-"price": 75.95,
+"price": 76.15,
 "low": 75.8,
 "high": 77.15,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GEN",
-"price": 30.38,
+"price": 30.63,
 "low": 30.16,
 "high": 31.15,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GEV",
-"price": 720.67,
+"price": 721.52,
 "low": 712.0,
 "high": 730.61,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GFS",
-"price": 35.97,
+"price": 36.13,
 "low": 35.79,
 "high": 36.7,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GGG",
-"price": 69.74,
+"price": 69.88,
 "low": 69.69,
 "high": 70.64,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GILD",
-"price": 156.89,
+"price": 156.19,
 "low": 155.64,
 "high": 160.01,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GIS",
-"price": 31.18,
+"price": 31.22,
 "low": 31.03,
 "high": 31.46,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GKOS",
-"price": 266.84,
+"price": 267.58,
 "low": 263.92,
 "high": 268.63,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GL",
-"price": 143.57,
-"low": 143.04,
+"price": 143.0,
+"low": 142.85,
 "high": 144.66,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GLD",
-"price": 337.67,
+"price": 338.45,
 "low": 336.89,
 "high": 339.3,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GLIBK",
-"price": 26.25,
+"price": 26.18,
 "low": 25.99,
 "high": 26.83,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GLOB",
-"price": 40.86,
+"price": 41.37,
 "low": 40.72,
 "high": 42.4,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GLOO",
-"price": 1.98,
+"price": 2.0,
 "low": 1.89,
 "high": 2.08,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GLPI",
-"price": 37.11,
-"low": 37.1,
+"price": 37.06,
+"low": 37.06,
 "high": 37.66,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GLW",
-"price": 100.2,
+"price": 101.11,
 "low": 99.59,
 "high": 101.64,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GM",
-"price": 81.64,
+"price": 82.05,
 "low": 80.94,
 "high": 83.2,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GME",
-"price": 20.98,
+"price": 20.94,
 "low": 20.1,
 "high": 21.25,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GMED",
-"price": 77.15,
+"price": 77.46,
 "low": 77.15,
 "high": 78.99,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GNRC",
-"price": 208.04,
+"price": 209.51,
 "low": 206.05,
 "high": 211.2,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GNTX",
-"price": 19.31,
+"price": 19.34,
 "low": 19.27,
 "high": 19.72,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GO",
-"price": 10.87,
+"price": 11.09,
 "low": 10.77,
-"high": 10.98,
-"asof": "2026-12-15 15:37 UTC"
+"high": 11.1,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GOGO",
-"price": 2.41,
+"price": 2.45,
 "low": 2.41,
 "high": 2.47,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GOLD",
-"price": 38.0,
+"price": 37.73,
 "low": 37.58,
 "high": 38.74,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GOOG",
-"price": 262.8,
-"low": 262.27,
+"price": 262.51,
+"low": 261.67,
 "high": 266.59,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GOOGL",
-"price": 266.3,
-"low": 265.81,
+"price": 265.96,
+"low": 265.15,
 "high": 270.32,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GPC",
-"price": 117.14,
+"price": 117.35,
 "low": 116.86,
 "high": 119.95,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GPGI",
-"price": 16.59,
+"price": 16.62,
 "low": 16.33,
-"high": 16.62,
-"asof": "2026-12-15 15:37 UTC"
+"high": 16.67,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GPK",
-"price": 10.55,
+"price": 10.6,
 "low": 10.52,
 "high": 10.85,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GPN",
-"price": 85.46,
-"low": 85.19,
+"price": 85.28,
+"low": 84.83,
 "high": 86.81,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GRMN",
-"price": 276.04,
+"price": 278.28,
 "low": 273.3,
-"high": 278.46,
-"asof": "2026-12-15 15:37 UTC"
+"high": 279.18,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GRNT",
-"price": 4.82,
+"price": 4.8,
 "low": 4.79,
 "high": 4.88,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GS",
-"price": 773.35,
-"low": 771.64,
+"price": 771.41,
+"low": 770.88,
 "high": 784.48,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GSHD",
-"price": 39.69,
-"low": 39.51,
+"price": 39.51,
+"low": 39.38,
 "high": 40.66,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GSUI",
-"price": 7.77,
+"price": 7.8,
 "low": 7.76,
 "high": 7.84,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GTES",
-"price": 22.42,
-"low": 22.27,
+"price": 22.38,
+"low": 22.26,
 "high": 22.97,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GTLB",
-"price": 46.46,
+"price": 46.8,
 "low": 46.11,
 "high": 47.62,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GWRE",
-"price": 131.35,
-"low": 131.26,
+"price": 132.82,
+"low": 130.05,
 "high": 135.68,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GWRS",
-"price": 6.55,
+"price": 6.52,
 "low": 6.45,
 "high": 6.63,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GWW",
-"price": 1405.46,
-"low": 1401.0,
+"price": 1403.98,
+"low": 1400.05,
 "high": 1423.32,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "GXO",
-"price": 55.53,
-"low": 55.41,
+"price": 55.41,
+"low": 55.29,
 "high": 55.86,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "H",
-"price": 187.04,
-"low": 186.52,
+"price": 186.34,
+"low": 185.42,
 "high": 191.88,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "HAL",
-"price": 26.78,
+"price": 26.91,
 "low": 26.36,
 "high": 27.2,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "HALO",
-"price": 100.97,
+"price": 100.42,
 "low": 100.14,
 "high": 101.89,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "HAS",
-"price": 118.08,
+"price": 118.2,
 "low": 117.68,
 "high": 119.0,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "HBAN",
-"price": 12.73,
-"low": 12.7,
+"price": 12.65,
+"low": 12.64,
 "high": 12.95,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "HCA",
-"price": 472.65,
-"low": 470.96,
+"price": 471.8,
+"low": 470.3,
 "high": 478.52,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "HD",
-"price": 335.17,
-"low": 334.9,
+"price": 334.62,
+"low": 333.94,
 "high": 339.93,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "HEI",
-"price": 361.48,
+"price": 362.14,
 "low": 360.23,
 "high": 365.5,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "HELP",
-"price": 8.02,
+"price": 8.16,
 "low": 7.98,
 "high": 8.29,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "HHH",
-"price": 70.04,
+"price": 70.08,
 "low": 69.74,
 "high": 71.2,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "HIG",
-"price": 124.08,
-"low": 123.74,
+"price": 123.21,
+"low": 123.0,
 "high": 124.46,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "HII",
-"price": 303.83,
+"price": 305.05,
 "low": 302.64,
 "high": 310.14,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "HIMX",
-"price": 7.16,
+"price": 7.2,
 "low": 7.16,
 "high": 7.41,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "HLI",
-"price": 129.68,
-"low": 129.3,
+"price": 129.08,
+"low": 129.08,
 "high": 131.83,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "HLT",
-"price": 358.19,
-"low": 357.44,
+"price": 356.57,
+"low": 356.26,
 "high": 364.57,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "HOG",
-"price": 28.5,
+"price": 28.42,
 "low": 28.16,
 "high": 28.63,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "HON",
-"price": 221.57,
-"low": 221.01,
+"price": 221.07,
+"low": 220.19,
 "high": 224.88,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "HOOD",
-"price": 65.2,
-"low": 65.06,
+"price": 65.0,
+"low": 64.58,
 "high": 67.86,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "HPE",
-"price": 42.5,
+"price": 42.83,
 "low": 41.76,
-"high": 42.8,
-"asof": "2026-12-15 15:37 UTC"
+"high": 43.02,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "HPQ",
-"price": 26.75,
-"low": 26.71,
+"price": 27.08,
+"low": 26.7,
 "high": 27.73,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "HR",
-"price": 20.24,
+"price": 20.32,
 "low": 20.24,
 "high": 20.43,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "HRB",
-"price": 47.23,
-"low": 47.07,
+"price": 47.4,
+"low": 47.01,
 "high": 48.23,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "HRL",
-"price": 19.0,
+"price": 18.9,
 "low": 18.78,
-"high": 19.0,
-"asof": "2026-12-15 15:37 UTC"
+"high": 19.02,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "HSDT",
-"price": 1.17,
+"price": 1.18,
 "low": 1.17,
 "high": 1.21,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "HSIC",
-"price": 84.23,
+"price": 84.18,
 "low": 84.12,
 "high": 86.19,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "HST",
-"price": 24.2,
-"low": 24.16,
+"price": 24.1,
+"low": 24.1,
 "high": 24.65,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "HSY",
-"price": 176.54,
+"price": 176.02,
 "low": 175.3,
 "high": 179.27,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "HUBB",
-"price": 419.97,
-"low": 418.51,
+"price": 418.89,
+"low": 418.5,
 "high": 427.0,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "HUBS",
-"price": 163.61,
-"low": 162.65,
+"price": 163.59,
+"low": 162.38,
 "high": 172.0,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "HUM",
-"price": 410.38,
+"price": 410.9,
 "low": 408.83,
 "high": 415.68,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "HUN",
-"price": 7.47,
-"low": 7.45,
+"price": 7.55,
+"low": 7.44,
 "high": 7.58,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "HURN",
-"price": 181.2,
+"price": 180.17,
 "low": 173.93,
 "high": 181.68,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "HWM",
-"price": 240.39,
+"price": 239.23,
 "low": 238.27,
-"high": 241.16,
-"asof": "2026-12-15 15:37 UTC"
+"high": 241.25,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "HXL",
-"price": 77.58,
-"low": 77.17,
+"price": 77.33,
+"low": 77.16,
 "high": 78.32,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "IBIT",
-"price": 25.41,
+"price": 25.4,
 "low": 25.22,
 "high": 25.67,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "IBKR",
-"price": 77.42,
+"price": 77.11,
 "low": 76.59,
 "high": 77.97,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "IBM",
-"price": 263.68,
+"price": 265.14,
 "low": 262.31,
 "high": 271.09,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ICE",
-"price": 176.14,
-"low": 175.6,
+"price": 175.37,
+"low": 175.18,
 "high": 177.1,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ICFI",
-"price": 78.5,
+"price": 78.67,
 "low": 78.5,
 "high": 79.82,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ICHR",
-"price": 25.51,
+"price": 25.58,
 "low": 25.36,
 "high": 26.71,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "IDA",
-"price": 133.74,
-"low": 133.6,
+"price": 133.45,
+"low": 133.45,
 "high": 135.49,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "IDXX",
-"price": 692.04,
+"price": 695.49,
 "low": 685.74,
-"high": 695.0,
-"asof": "2026-12-15 15:37 UTC"
+"high": 695.76,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "IEX",
-"price": 224.75,
-"low": 224.55,
+"price": 224.36,
+"low": 223.7,
 "high": 226.85,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "IFF",
-"price": 80.53,
-"low": 80.36,
+"price": 80.61,
+"low": 80.32,
 "high": 81.27,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ILMN",
-"price": 209.65,
+"price": 210.93,
 "low": 200.69,
 "high": 211.94,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ILPT",
-"price": 6.2,
-"low": 6.15,
+"price": 6.15,
+"low": 6.13,
 "high": 6.32,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "IMVT",
-"price": 35.19,
-"low": 35.19,
+"price": 35.02,
+"low": 34.96,
 "high": 35.87,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "INCY",
-"price": 119.91,
-"low": 119.26,
+"price": 118.87,
+"low": 118.7,
 "high": 122.99,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "INGR",
-"price": 85.2,
-"low": 85.06,
+"price": 85.22,
+"low": 85.05,
 "high": 85.96,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "INSM",
-"price": 170.43,
+"price": 170.38,
 "low": 170.32,
 "high": 170.51,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "INSP",
-"price": 56.15,
+"price": 57.39,
 "low": 55.92,
 "high": 57.77,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "INTC",
-"price": 51.75,
+"price": 52.48,
 "low": 51.59,
 "high": 53.5,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "INTU",
-"price": 268.92,
-"low": 268.37,
+"price": 273.51,
+"low": 267.79,
 "high": 279.23,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "INVH",
-"price": 27.47,
-"low": 27.44,
+"price": 27.37,
+"low": 27.35,
 "high": 27.78,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "IONS",
-"price": 27.11,
-"low": 27.01,
+"price": 27.09,
+"low": 26.95,
 "high": 27.84,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "IOT",
-"price": 41.42,
+"price": 41.74,
 "low": 40.5,
-"high": 41.85,
-"asof": "2026-12-15 15:37 UTC"
+"high": 41.87,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "IP",
-"price": 29.66,
+"price": 29.99,
 "low": 29.59,
 "high": 30.86,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "IPGP",
-"price": 67.48,
+"price": 67.94,
 "low": 66.85,
-"high": 68.04,
-"asof": "2026-12-15 15:37 UTC"
+"high": 68.12,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "IPX",
-"price": 10.87,
+"price": 11.27,
 "low": 10.73,
 "high": 11.48,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "IQV",
-"price": 256.52,
+"price": 258.47,
 "low": 253.45,
 "high": 258.94,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "IR",
-"price": 82.14,
+"price": 82.29,
 "low": 81.87,
 "high": 83.68,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "IRDM",
-"price": 46.63,
+"price": 47.1,
 "low": 45.81,
-"high": 46.79,
-"asof": "2026-12-15 15:37 UTC"
+"high": 47.18,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "IRM",
-"price": 104.4,
+"price": 105.03,
 "low": 102.07,
-"high": 104.56,
-"asof": "2026-12-15 15:37 UTC"
+"high": 105.26,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ISRG",
-"price": 408.74,
+"price": 406.89,
 "low": 405.55,
 "high": 414.34,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ISTR",
-"price": 24.02,
-"low": 23.95,
+"price": 23.95,
+"low": 23.91,
 "high": 24.22,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "IT",
-"price": 171.01,
-"low": 170.11,
+"price": 172.12,
+"low": 169.96,
 "high": 177.4,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ITT",
-"price": 219.84,
+"price": 220.55,
 "low": 219.32,
 "high": 221.99,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ITW",
-"price": 267.6,
-"low": 266.89,
+"price": 267.34,
+"low": 266.68,
 "high": 272.52,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "IVZ",
-"price": 26.27,
-"low": 26.27,
+"price": 26.3,
+"low": 26.26,
 "high": 26.77,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "IWM",
-"price": 258.66,
-"low": 258.56,
+"price": 259.17,
+"low": 258.51,
 "high": 261.59,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "J",
-"price": 146.33,
-"low": 146.32,
+"price": 146.51,
+"low": 146.15,
 "high": 148.14,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "JAZZ",
-"price": 240.78,
+"price": 241.32,
 "low": 240.01,
 "high": 243.72,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "JBHT",
-"price": 214.32,
-"low": 214.18,
+"price": 213.8,
+"low": 213.45,
 "high": 218.92,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "JBL",
-"price": 237.88,
+"price": 238.63,
 "low": 234.3,
 "high": 241.04,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "JCI",
-"price": 133.48,
+"price": 133.41,
 "low": 132.84,
 "high": 135.1,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "JEF",
-"price": 38.96,
-"low": 38.89,
+"price": 38.71,
+"low": 38.71,
 "high": 39.42,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "JHX",
-"price": 24.97,
+"price": 25.28,
 "low": 24.91,
 "high": 25.53,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "JKHY",
-"price": 147.0,
-"low": 147.0,
+"price": 147.27,
+"low": 146.22,
 "high": 152.7,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "JLL",
-"price": 340.97,
+"price": 341.15,
 "low": 339.66,
 "high": 347.4,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "JNJ",
-"price": 256.12,
-"low": 255.65,
+"price": 254.78,
+"low": 254.6,
 "high": 260.0,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "JPM",
-"price": 291.16,
-"low": 290.39,
+"price": 289.85,
+"low": 289.81,
 "high": 293.98,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "KBR",
-"price": 36.1,
+"price": 36.06,
 "low": 35.81,
 "high": 36.29,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "KD",
-"price": 15.71,
+"price": 15.72,
 "low": 15.3,
 "high": 15.78,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "KDP",
-"price": 32.55,
-"low": 32.47,
+"price": 32.47,
+"low": 32.4,
 "high": 33.23,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "KEEL",
-"price": 1.26,
+"price": 1.31,
 "low": 1.21,
-"high": 1.31,
-"asof": "2026-12-15 15:37 UTC"
+"high": 1.32,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "KEX",
-"price": 122.4,
+"price": 123.41,
 "low": 121.79,
-"high": 122.94,
-"asof": "2026-12-15 15:37 UTC"
+"high": 123.41,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "KEY",
-"price": 17.41,
-"low": 17.38,
+"price": 17.33,
+"low": 17.33,
 "high": 17.72,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "KEYS",
-"price": 305.57,
-"low": 303.94,
+"price": 305.42,
+"low": 303.57,
 "high": 309.5,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "KHC",
-"price": 23.95,
+"price": 23.85,
 "low": 23.83,
 "high": 24.5,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "KIM",
-"price": 24.68,
-"low": 24.67,
+"price": 24.61,
+"low": 24.58,
 "high": 25.05,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "KKR",
-"price": 86.43,
-"low": 86.28,
+"price": 86.32,
+"low": 86.26,
 "high": 87.82,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "KLAC",
-"price": 134.63,
+"price": 135.41,
 "low": 134.15,
 "high": 139.68,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "KMB",
-"price": 104.76,
+"price": 104.67,
 "low": 104.37,
 "high": 105.61,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "KMI",
-"price": 31.26,
+"price": 31.15,
 "low": 30.75,
 "high": 31.37,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "KMPR",
-"price": 27.25,
-"low": 27.18,
+"price": 27.08,
+"low": 27.08,
 "high": 27.6,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "KMX",
-"price": 49.58,
-"low": 49.5,
+"price": 49.35,
+"low": 49.19,
 "high": 50.68,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "KNSL",
-"price": 396.05,
-"low": 395.57,
+"price": 395.13,
+"low": 395.13,
 "high": 398.86,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "KNX",
-"price": 57.43,
-"low": 57.35,
+"price": 57.21,
+"low": 57.12,
 "high": 58.22,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "KO",
-"price": 93.61,
-"low": 93.3,
+"price": 93.24,
+"low": 93.2,
 "high": 93.88,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "KR",
-"price": 66.33,
-"low": 66.26,
+"price": 66.07,
+"low": 66.06,
 "high": 68.17,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "KRC",
-"price": 33.51,
+"price": 33.59,
 "low": 33.3,
 "high": 33.9,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "KRMN",
-"price": 36.36,
+"price": 36.99,
 "low": 35.62,
-"high": 36.97,
-"asof": "2026-12-15 15:37 UTC"
+"high": 37.24,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "KTOS",
-"price": 33.48,
+"price": 33.78,
 "low": 32.75,
 "high": 34.15,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "KVUE",
@@ -4180,1823 +4180,1823 @@
 },
 {
 "symbol": "L",
-"price": 103.1,
+"price": 102.65,
 "low": 102.25,
 "high": 103.45,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LAD",
-"price": 285.81,
-"low": 284.77,
+"price": 282.17,
+"low": 281.36,
 "high": 297.02,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LAMR",
-"price": 150.46,
-"low": 150.41,
+"price": 150.1,
+"low": 150.09,
 "high": 152.9,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LAW",
-"price": 5.67,
-"low": 5.63,
+"price": 5.63,
+"low": 5.59,
 "high": 5.82,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LAZ",
-"price": 34.54,
-"low": 34.5,
+"price": 34.2,
+"low": 34.2,
 "high": 35.27,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LBGJ",
-"price": 2.68,
+"price": 2.62,
 "low": 2.56,
 "high": 2.69,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LCID",
-"price": 2.7,
+"price": 2.78,
 "low": 2.7,
 "high": 2.8,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LDOS",
-"price": 139.01,
+"price": 138.9,
 "low": 138.12,
 "high": 140.53,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LEA",
-"price": 94.69,
-"low": 94.46,
+"price": 94.37,
+"low": 94.25,
 "high": 96.48,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LECO",
-"price": 250.71,
-"low": 249.8,
+"price": 249.7,
+"low": 249.43,
 "high": 256.16,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LEN",
-"price": 71.38,
-"low": 71.36,
+"price": 71.41,
+"low": 71.16,
 "high": 73.12,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LEU",
-"price": 69.22,
+"price": 71.67,
 "low": 68.75,
-"high": 71.39,
-"asof": "2026-12-15 15:37 UTC"
+"high": 72.12,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LFUS",
-"price": 362.98,
+"price": 362.92,
 "low": 359.49,
 "high": 366.12,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LH",
-"price": 375.16,
+"price": 375.66,
 "low": 373.48,
 "high": 378.44,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LHX",
-"price": 266.16,
+"price": 265.61,
 "low": 265.0,
 "high": 269.27,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LIEN",
-"price": 8.49,
+"price": 8.48,
 "low": 8.45,
 "high": 8.54,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LII",
-"price": 359.46,
-"low": 357.9,
+"price": 358.56,
+"low": 355.98,
 "high": 366.15,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LILA",
-"price": 9.81,
+"price": 9.86,
 "low": 9.72,
 "high": 9.94,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LIN",
-"price": 497.05,
-"low": 496.65,
+"price": 494.98,
+"low": 494.45,
 "high": 502.81,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LITE",
-"price": 591.58,
+"price": 600.91,
 "low": 584.53,
 "high": 606.61,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LKQ",
-"price": 18.49,
+"price": 18.59,
 "low": 18.44,
 "high": 18.93,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LLY",
-"price": 1358.72,
+"price": 1351.61,
 "low": 1347.82,
 "high": 1371.0,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LMT",
-"price": 605.22,
-"low": 604.49,
+"price": 602.96,
+"low": 601.64,
 "high": 613.09,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LNC",
-"price": 36.06,
-"low": 36.06,
+"price": 36.17,
+"low": 36.0,
 "high": 37.09,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LNG",
-"price": 311.55,
+"price": 309.84,
 "low": 307.0,
 "high": 312.49,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LNT",
-"price": 69.77,
-"low": 69.65,
+"price": 69.55,
+"low": 69.51,
 "high": 70.42,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LODE",
-"price": 1.04,
+"price": 1.09,
 "low": 1.03,
 "high": 1.13,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LOGC",
-"price": 14.7,
+"price": 14.74,
 "low": 14.59,
 "high": 15.2,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LOPE",
-"price": 108.4,
-"low": 108.13,
+"price": 107.4,
+"low": 107.23,
 "high": 111.3,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LOVE",
-"price": 5.47,
+"price": 5.51,
 "low": 5.41,
 "high": 5.99,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LOW",
-"price": 221.27,
-"low": 221.03,
+"price": 220.97,
+"low": 220.47,
 "high": 226.08,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LPLA",
-"price": 241.04,
-"low": 241.04,
+"price": 240.13,
+"low": 239.81,
 "high": 246.91,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LPX",
-"price": 72.66,
+"price": 73.45,
 "low": 72.57,
 "high": 74.88,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LRCX",
-"price": 173.51,
+"price": 174.29,
 "low": 171.66,
 "high": 179.8,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LSCC",
-"price": 156.95,
+"price": 158.77,
 "low": 155.27,
 "high": 160.63,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LSTR",
-"price": 147.85,
+"price": 147.71,
 "low": 147.42,
 "high": 150.17,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LTC",
-"price": 43.55,
+"price": 43.52,
 "low": 43.44,
 "high": 44.21,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LTRX",
-"price": 3.64,
+"price": 3.74,
 "low": 3.57,
 "high": 3.75,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LULU",
-"price": 91.04,
-"low": 90.75,
+"price": 90.5,
+"low": 90.37,
 "high": 94.26,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LUV",
-"price": 41.74,
-"low": 41.69,
+"price": 41.63,
+"low": 41.61,
 "high": 43.0,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LVS",
-"price": 37.17,
-"low": 37.05,
+"price": 37.15,
+"low": 37.01,
 "high": 37.57,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LW",
-"price": 50.66,
-"low": 50.47,
+"price": 50.58,
+"low": 50.45,
 "high": 51.17,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LYB",
 "price": 46.45,
 "low": 46.16,
 "high": 47.47,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LYFT",
-"price": 14.28,
-"low": 14.23,
+"price": 14.2,
+"low": 14.06,
 "high": 14.9,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "LYV",
-"price": 193.38,
+"price": 194.5,
 "low": 192.44,
-"high": 194.35,
-"asof": "2026-12-15 15:37 UTC"
+"high": 194.62,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "M",
-"price": 17.95,
-"low": 17.93,
+"price": 17.91,
+"low": 17.77,
 "high": 18.48,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MA",
-"price": 650.26,
-"low": 647.61,
+"price": 647.1,
+"low": 646.15,
 "high": 656.85,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MAA",
-"price": 117.62,
-"low": 117.6,
+"price": 117.14,
+"low": 117.05,
 "high": 118.77,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MAN",
-"price": 43.7,
+"price": 43.98,
 "low": 43.39,
 "high": 44.89,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MANH",
-"price": 239.13,
+"price": 240.11,
 "low": 238.26,
 "high": 241.77,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MAR",
-"price": 405.65,
-"low": 405.23,
+"price": 404.43,
+"low": 403.68,
 "high": 413.15,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MAS",
-"price": 79.21,
-"low": 78.93,
+"price": 78.95,
+"low": 78.9,
 "high": 80.94,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MAT",
-"price": 14.16,
+"price": 14.2,
 "low": 14.13,
 "high": 14.3,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MBC",
-"price": 5.21,
-"low": 5.19,
+"price": 5.2,
+"low": 5.18,
 "high": 5.51,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MBX",
-"price": 81.76,
+"price": 82.4,
 "low": 79.95,
 "high": 82.96,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MCD",
-"price": 285.14,
+"price": 285.04,
 "low": 284.36,
 "high": 288.78,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MCHP",
-"price": 57.2,
+"price": 57.58,
 "low": 57.07,
 "high": 58.06,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MCK",
-"price": 1055.52,
+"price": 1050.82,
 "low": 1046.01,
 "high": 1056.05,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MCO",
-"price": 463.2,
-"low": 462.31,
+"price": 459.9,
+"low": 459.25,
 "high": 468.55,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MDB",
-"price": 260.87,
+"price": 265.4,
 "low": 254.05,
-"high": 264.19,
-"asof": "2026-12-15 15:37 UTC"
+"high": 265.65,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MDLN",
-"price": 40.1,
+"price": 40.42,
 "low": 39.73,
 "high": 41.07,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MDLZ",
-"price": 62.98,
+"price": 62.99,
 "low": 62.78,
 "high": 63.62,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MDT",
-"price": 93.31,
-"low": 93.11,
+"price": 93.15,
+"low": 92.85,
 "high": 94.21,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MDU",
 "price": 17.8,
 "low": 17.7,
 "high": 18.09,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MEDP",
-"price": 610.41,
+"price": 614.14,
 "low": 602.62,
-"high": 613.35,
-"asof": "2026-12-15 15:37 UTC"
+"high": 614.87,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MELI",
-"price": 1423.96,
+"price": 1419.81,
 "low": 1416.66,
 "high": 1434.95,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MET",
-"price": 86.6,
-"low": 86.34,
+"price": 86.16,
+"low": 86.0,
 "high": 87.99,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "META",
-"price": 669.16,
+"price": 672.19,
 "low": 664.64,
 "high": 678.41,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MFP",
-"price": 44.35,
+"price": 44.72,
 "low": 44.12,
 "high": 45.45,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MGM",
-"price": 32.89,
+"price": 33.09,
 "low": 32.76,
 "high": 33.32,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MHK",
-"price": 135.05,
+"price": 135.26,
 "low": 134.85,
 "high": 137.99,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MIDD",
-"price": 127.35,
-"low": 127.35,
+"price": 127.29,
+"low": 127.14,
 "high": 130.82,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MIR",
-"price": 18.31,
+"price": 18.44,
 "low": 18.28,
 "high": 18.99,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MITK",
-"price": 16.93,
+"price": 17.33,
 "low": 16.38,
-"high": 17.26,
-"asof": "2026-12-15 15:37 UTC"
+"high": 17.41,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MKC",
-"price": 47.88,
+"price": 47.92,
 "low": 47.68,
 "high": 48.9,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MKL",
-"price": 1822.02,
-"low": 1819.58,
+"price": 1814.29,
+"low": 1813.84,
 "high": 1836.05,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MKSI",
-"price": 194.54,
-"low": 193.83,
+"price": 194.05,
+"low": 193.6,
 "high": 202.29,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MKTX",
 "price": 165.89,
 "low": 165.73,
 "high": 165.97,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MLAB",
-"price": 150.92,
-"low": 150.12,
+"price": 150.13,
+"low": 149.29,
 "high": 152.85,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MLI",
-"price": 51.38,
+"price": 51.22,
 "low": 50.65,
 "high": 51.65,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MLM",
-"price": 553.77,
+"price": 553.31,
 "low": 552.23,
 "high": 563.36,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MMM",
-"price": 178.61,
+"price": 179.34,
 "low": 178.37,
 "high": 182.69,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MNST",
-"price": 43.36,
+"price": 43.37,
 "low": 42.74,
 "high": 43.64,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MO",
-"price": 75.58,
+"price": 75.55,
 "low": 75.44,
 "high": 76.02,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MOBI",
-"price": 18.24,
-"low": 18.16,
+"price": 17.5,
+"low": 17.5,
 "high": 18.49,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MOH",
-"price": 205.77,
+"price": 206.24,
 "low": 203.99,
-"high": 206.4,
-"asof": "2026-12-15 15:37 UTC"
+"high": 207.5,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MORN",
-"price": 226.05,
-"low": 226.02,
+"price": 224.11,
+"low": 224.11,
 "high": 229.56,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MOS",
-"price": 20.98,
+"price": 21.07,
 "low": 20.75,
 "high": 21.22,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MP",
-"price": 32.76,
+"price": 33.8,
 "low": 32.52,
 "high": 34.08,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MPC",
-"price": 338.86,
-"low": 337.41,
+"price": 335.49,
+"low": 334.26,
 "high": 349.14,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MPT",
-"price": 1.86,
+"price": 1.88,
 "low": 1.81,
 "high": 1.91,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MPWR",
-"price": 1303.27,
+"price": 1306.83,
 "low": 1298.5,
 "high": 1325.28,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MRK",
-"price": 135.62,
+"price": 135.78,
 "low": 135.15,
 "high": 137.76,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MRNA",
-"price": 222.12,
+"price": 224.01,
 "low": 219.4,
 "high": 233.43,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MRP",
-"price": 24.4,
+"price": 24.04,
 "low": 24.01,
 "high": 24.45,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MRSH",
-"price": 206.63,
-"low": 206.01,
+"price": 205.4,
+"low": 205.21,
 "high": 208.42,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MRVL",
-"price": 151.41,
+"price": 152.96,
 "low": 150.12,
 "high": 154.77,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MS",
-"price": 159.27,
-"low": 159.05,
+"price": 158.5,
+"low": 158.41,
 "high": 161.52,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MSA",
-"price": 184.26,
+"price": 184.85,
 "low": 183.36,
 "high": 186.58,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MSCI",
-"price": 630.79,
-"low": 628.39,
+"price": 627.89,
+"low": 626.25,
 "high": 635.71,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MSFT",
-"price": 429.16,
-"low": 428.96,
+"price": 428.38,
+"low": 427.12,
 "high": 436.3,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MSGS",
 "price": 323.05,
 "low": null,
 "high": null,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MSI",
-"price": 547.91,
+"price": 548.53,
 "low": 545.54,
 "high": 554.05,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MSM",
-"price": 112.21,
-"low": 111.84,
+"price": 111.9,
+"low": 111.67,
 "high": 114.13,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MSTR",
-"price": 57.21,
+"price": 57.34,
 "low": 56.59,
 "high": 58.85,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MTB",
-"price": 186.03,
-"low": 186.03,
+"price": 185.45,
+"low": 185.29,
 "high": 188.56,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MTCH",
-"price": 41.54,
-"low": 41.33,
+"price": 41.93,
+"low": 41.15,
 "high": 42.57,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MTD",
-"price": 1617.31,
+"price": 1626.44,
 "low": 1603.96,
 "high": 1640.0,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MTDR",
-"price": 42.52,
+"price": 42.57,
 "low": 42.0,
 "high": 43.0,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MTG",
-"price": 25.49,
-"low": 25.42,
+"price": 25.3,
+"low": 25.3,
 "high": 25.58,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MTN",
-"price": 129.98,
-"low": 129.98,
+"price": 130.26,
+"low": 129.54,
 "high": 132.85,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MTSI",
-"price": 239.18,
+"price": 240.68,
 "low": 235.12,
 "high": 243.06,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MTZ",
-"price": 167.75,
+"price": 168.7,
 "low": 166.99,
 "high": 171.19,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MU",
-"price": 757.47,
+"price": 770.48,
 "low": 754.0,
-"high": 775.4,
-"asof": "2026-12-15 15:37 UTC"
+"high": 776.59,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MUSA",
-"price": 487.47,
-"low": 486.58,
+"price": 483.92,
+"low": 483.47,
 "high": 497.26,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "MXL",
-"price": 43.23,
+"price": 43.89,
 "low": 42.66,
 "high": 44.76,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NBBK",
-"price": 19.65,
-"low": 19.64,
+"price": 19.61,
+"low": 19.6,
 "high": 20.88,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NBIS",
-"price": 84.94,
+"price": 86.83,
 "low": 84.1,
 "high": 91.29,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NBIX",
-"price": 165.85,
+"price": 166.27,
 "low": 164.33,
 "high": 169.87,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NCLH",
-"price": 18.06,
+"price": 18.0,
 "low": 17.92,
 "high": 18.52,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NCNO",
-"price": 17.22,
+"price": 17.52,
 "low": 17.18,
 "high": 17.69,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NDAQ",
-"price": 109.84,
+"price": 109.48,
 "low": 108.96,
 "high": 110.1,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NDSN",
-"price": 321.18,
+"price": 322.57,
 "low": 320.23,
 "high": 328.29,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NEE",
 "price": 79.85,
 "low": 79.81,
 "high": 80.86,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NEM",
-"price": 103.32,
+"price": 103.41,
 "low": 103.16,
 "high": 105.02,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NET",
-"price": 333.03,
+"price": 332.93,
 "low": 313.37,
 "high": 336.66,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NEU",
-"price": 694.62,
+"price": 694.49,
 "low": 690.29,
 "high": 695.76,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NFG",
-"price": 68.73,
-"low": 68.54,
+"price": 67.93,
+"low": 67.92,
 "high": 70.09,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NFLX",
-"price": 58.12,
+"price": 58.42,
 "low": 57.95,
 "high": 59.58,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NI",
-"price": 42.19,
+"price": 42.24,
 "low": 42.15,
 "high": 42.6,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NKE",
-"price": 33.99,
-"low": 33.98,
+"price": 33.81,
+"low": 33.75,
 "high": 34.74,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NLY",
-"price": 17.72,
+"price": 17.73,
 "low": 17.7,
 "high": 17.97,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NNN",
-"price": 40.7,
-"low": 40.66,
+"price": 40.63,
+"low": 40.61,
 "high": 41.0,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NOC",
-"price": 571.51,
+"price": 570.91,
 "low": 568.81,
 "high": 578.16,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NOMD",
-"price": 11.64,
+"price": 11.65,
 "low": 11.62,
-"high": 11.68,
-"asof": "2026-12-15 15:37 UTC"
+"high": 11.69,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NOV",
-"price": 16.58,
+"price": 16.57,
 "low": 16.29,
 "high": 16.86,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NOW",
-"price": 77.04,
-"low": 76.83,
+"price": 77.57,
+"low": 76.73,
 "high": 79.27,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NPB",
-"price": 13.4,
-"low": 13.4,
+"price": 13.35,
+"low": 13.35,
 "high": 13.62,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NRG",
-"price": 103.64,
+"price": 103.27,
 "low": 100.26,
 "high": 104.29,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NSC",
-"price": 317.13,
-"low": 316.33,
+"price": 316.27,
+"low": 316.09,
 "high": 319.05,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NTAP",
-"price": 167.04,
+"price": 168.57,
 "low": 165.45,
-"high": 167.91,
-"asof": "2026-12-15 15:37 UTC"
+"high": 168.88,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NTNX",
-"price": 45.18,
+"price": 45.21,
 "low": 44.44,
 "high": 45.5,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NTR",
-"price": 65.46,
+"price": 65.32,
 "low": 64.35,
 "high": 65.84,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NTRA",
-"price": 292.7,
+"price": 295.4,
 "low": 288.37,
-"high": 295.47,
-"asof": "2026-12-15 15:37 UTC"
+"high": 296.06,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NTRS",
-"price": 150.96,
-"low": 150.8,
+"price": 150.21,
+"low": 150.2,
 "high": 153.18,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NU",
 "price": 12.7,
 "low": 12.45,
 "high": 12.78,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NUE",
-"price": 244.49,
-"low": 243.22,
+"price": 243.46,
+"low": 242.6,
 "high": 247.71,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NVCR",
-"price": 12.22,
+"price": 12.39,
 "low": 12.22,
 "high": 12.58,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NVDA",
-"price": 120.64,
+"price": 121.65,
 "low": 119.78,
 "high": 123.57,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NVR",
-"price": 5075.53,
-"low": 5075.53,
+"price": 5077.03,
+"low": 5074.78,
 "high": 5187.68,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NVRI",
-"price": 23.41,
-"low": 23.4,
+"price": 23.49,
+"low": 23.38,
 "high": 23.8,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NVST",
-"price": 22.47,
+"price": 22.51,
 "low": 22.38,
 "high": 22.88,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NVT",
-"price": 110.93,
+"price": 111.8,
 "low": 110.21,
 "high": 114.78,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NWBI",
-"price": 12.79,
-"low": 12.78,
+"price": 12.76,
+"low": 12.76,
 "high": 12.95,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NWL",
-"price": 5.01,
-"low": 5.01,
+"price": 5.08,
+"low": 5.0,
 "high": 5.25,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NWS",
-"price": 29.21,
+"price": 29.24,
 "low": 29.11,
 "high": 29.53,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NWSA",
-"price": 25.92,
-"low": 25.89,
+"price": 25.95,
+"low": 25.84,
 "high": 26.2,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NXST",
-"price": 200.12,
+"price": 202.35,
 "low": 198.12,
 "high": 206.07,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "NYT",
-"price": 73.71,
+"price": 73.82,
 "low": 73.54,
 "high": 75.22,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "O",
-"price": 59.24,
-"low": 59.11,
+"price": 59.11,
+"low": 59.08,
 "high": 59.59,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "OC",
-"price": 126.43,
+"price": 126.83,
 "low": 125.67,
 "high": 130.26,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ODFL",
-"price": 166.12,
-"low": 165.98,
+"price": 166.33,
+"low": 165.9,
 "high": 168.38,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "OGE",
-"price": 49.89,
-"low": 49.8,
+"price": 49.74,
+"low": 49.72,
 "high": 50.27,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "OGN",
 "price": 13.94,
 "low": null,
 "high": null,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "OHI",
-"price": 48.9,
-"low": 48.78,
+"price": 48.73,
+"low": 48.65,
 "high": 49.41,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "OI",
-"price": 3.76,
-"low": 3.74,
+"price": 3.73,
+"low": 3.72,
 "high": 3.89,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "OKE",
-"price": 88.22,
+"price": 87.64,
 "low": 86.7,
 "high": 89.24,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "OKTA",
-"price": 200.18,
+"price": 201.4,
 "low": 194.05,
 "high": 202.0,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "OLED",
-"price": 71.81,
-"low": 71.52,
+"price": 72.22,
+"low": 71.51,
 "high": 75.41,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "OLLI",
-"price": 98.51,
+"price": 98.99,
 "low": 98.04,
 "high": 101.0,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "OLN",
-"price": 13.67,
-"low": 13.67,
+"price": 13.82,
+"low": 13.63,
 "high": 13.92,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "OMC",
-"price": 88.06,
+"price": 88.82,
 "low": 87.77,
 "high": 90.02,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "OMDA",
-"price": 10.9,
+"price": 10.84,
 "low": 10.52,
-"high": 10.91,
-"asof": "2026-12-15 15:37 UTC"
+"high": 10.95,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "OMF",
-"price": 52.26,
-"low": 52.16,
+"price": 51.96,
+"low": 51.92,
 "high": 53.12,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ON",
-"price": 61.34,
+"price": 61.39,
 "low": 61.16,
 "high": 62.86,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ONON",
-"price": 28.38,
-"low": 28.35,
+"price": 28.31,
+"low": 28.24,
 "high": 29.21,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ONT",
-"price": 22.03,
+"price": 22.32,
 "low": 21.78,
 "high": 22.53,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ONTO",
-"price": 167.47,
+"price": 167.53,
 "low": 165.61,
 "high": 171.48,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ORCL",
-"price": 107.52,
+"price": 107.81,
 "low": 101.58,
 "high": 109.42,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ORI",
-"price": 37.9,
-"low": 37.76,
+"price": 37.69,
+"low": 37.69,
 "high": 38.08,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ORN",
-"price": 6.57,
+"price": 6.61,
 "low": 6.53,
 "high": 6.75,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "OSK",
-"price": 129.3,
+"price": 129.34,
 "low": 128.97,
 "high": 132.06,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "OSS",
-"price": 5.95,
+"price": 6.12,
 "low": 5.25,
-"high": 6.0,
-"asof": "2026-12-15 15:37 UTC"
+"high": 6.2,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "OTIS",
-"price": 68.89,
-"low": 68.75,
+"price": 68.7,
+"low": 68.5,
 "high": 69.72,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "OVV",
-"price": 53.47,
-"low": 53.12,
+"price": 53.12,
+"low": 53.07,
 "high": 54.16,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "OWL",
-"price": 8.55,
-"low": 8.52,
+"price": 8.48,
+"low": 8.47,
 "high": 8.66,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "OXY",
-"price": 48.79,
+"price": 48.4,
 "low": 48.25,
 "high": 49.07,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "OZK",
-"price": 42.82,
-"low": 42.76,
+"price": 42.6,
+"low": 42.58,
 "high": 43.53,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "P",
-"price": 108.58,
+"price": 109.32,
 "low": 106.13,
 "high": 110.0,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PAG",
-"price": 212.72,
+"price": 212.74,
 "low": 212.7,
 "high": 213.24,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PAM",
-"price": 66.47,
+"price": 66.72,
 "low": 65.22,
 "high": 66.93,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PANW",
-"price": 438.5,
+"price": 441.84,
 "low": 420.49,
-"high": 440.67,
-"asof": "2026-12-15 15:37 UTC"
+"high": 442.81,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PATH",
-"price": 9.03,
+"price": 9.06,
 "low": 8.96,
 "high": 9.32,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PAY",
-"price": 33.4,
+"price": 33.56,
 "low": 33.11,
 "high": 34.53,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PAYC",
-"price": 239.03,
+"price": 240.62,
 "low": 236.49,
-"high": 239.81,
-"asof": "2026-12-15 15:37 UTC"
+"high": 241.51,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PAYX",
-"price": 106.8,
-"low": 106.67,
+"price": 106.93,
+"low": 106.46,
 "high": 109.21,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PB",
-"price": 62.2,
-"low": 62.17,
+"price": 62.24,
+"low": 62.02,
 "high": 62.6,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PCAR",
-"price": 105.2,
-"low": 105.08,
+"price": 104.89,
+"low": 104.62,
 "high": 107.51,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PCG",
-"price": 14.76,
+"price": 14.72,
 "low": 14.44,
 "high": 14.82,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PCOR",
-"price": 73.62,
+"price": 74.33,
 "low": 73.22,
 "high": 74.83,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PCTY",
-"price": 175.01,
+"price": 174.93,
 "low": 172.28,
 "high": 178.1,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PCVX",
-"price": 47.85,
-"low": 47.85,
+"price": 47.97,
+"low": 47.65,
 "high": 48.94,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PEB",
-"price": 20.61,
-"low": 20.59,
+"price": 20.6,
+"low": 20.52,
 "high": 21.01,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PEG",
-"price": 72.51,
+"price": 72.24,
 "low": 72.08,
 "high": 73.06,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PEGA",
-"price": 27.68,
+"price": 27.64,
 "low": 27.05,
 "high": 27.88,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PEN",
-"price": 325.22,
-"low": 325.22,
+"price": 325.33,
+"low": 325.21,
 "high": 326.13,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PENN",
-"price": 18.62,
+"price": 18.89,
 "low": 18.58,
 "high": 19.04,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PEP",
-"price": 138.08,
-"low": 137.74,
+"price": 137.24,
+"low": 137.03,
 "high": 139.35,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PFBX",
 "price": 24.0,
 "low": null,
 "high": null,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PFE",
-"price": 26.73,
+"price": 26.76,
 "low": 26.68,
 "high": 27.77,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PFG",
-"price": 94.84,
+"price": 94.53,
 "low": 94.07,
 "high": 96.59,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PFGC",
-"price": 111.95,
+"price": 112.13,
 "low": 111.68,
 "high": 113.5,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PG",
-"price": 172.45,
+"price": 172.8,
 "low": 172.09,
 "high": 173.04,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PGR",
-"price": 220.74,
-"low": 219.26,
-"high": 220.95,
-"asof": "2026-12-15 15:37 UTC"
+"price": 218.84,
+"low": 218.68,
+"high": 221.14,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PH",
-"price": 919.58,
-"low": 917.21,
+"price": 917.71,
+"low": 915.79,
 "high": 937.98,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PHM",
-"price": 118.08,
-"low": 118.06,
+"price": 117.6,
+"low": 117.45,
 "high": 120.19,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PICS",
-"price": 4.79,
+"price": 4.84,
 "low": 4.67,
 "high": 4.95,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PINS",
-"price": 18.93,
+"price": 19.27,
 "low": 18.72,
 "high": 19.47,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PKG",
-"price": 235.29,
-"low": 235.29,
+"price": 236.0,
+"low": 234.04,
 "high": 239.65,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PL",
-"price": 11.93,
+"price": 12.12,
 "low": 11.52,
-"high": 12.12,
-"asof": "2026-12-15 15:37 UTC"
+"high": 12.17,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PLD",
-"price": 129.54,
+"price": 128.73,
 "low": 127.25,
 "high": 130.46,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PLNT",
-"price": 52.97,
+"price": 52.88,
 "low": 52.63,
 "high": 53.23,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PLPC",
-"price": 260.63,
+"price": 258.64,
 "low": 257.71,
 "high": 269.5,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PLSE",
-"price": 49.42,
+"price": 50.14,
 "low": 49.13,
 "high": 50.31,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PLTR",
-"price": 178.91,
+"price": 179.67,
 "low": 175.5,
 "high": 180.39,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PM",
-"price": 184.01,
+"price": 183.67,
 "low": 182.35,
 "high": 184.52,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PNC",
-"price": 191.35,
-"low": 191.11,
+"price": 190.44,
+"low": 190.35,
 "high": 193.8,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PNFP",
-"price": 82.49,
-"low": 82.49,
+"price": 81.89,
+"low": 81.89,
 "high": 83.17,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PNR",
-"price": 66.57,
-"low": 66.5,
+"price": 66.51,
+"low": 66.39,
 "high": 67.88,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PNW",
-"price": 98.2,
+"price": 97.82,
 "low": 97.4,
 "high": 98.86,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PODD",
-"price": 139.05,
+"price": 141.35,
 "low": 137.51,
-"high": 139.86,
-"asof": "2026-12-15 15:37 UTC"
+"high": 141.43,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "POOL",
-"price": 205.82,
+"price": 206.37,
 "low": 205.6,
 "high": 207.79,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "POST",
-"price": 76.06,
-"low": 75.81,
+"price": 75.6,
+"low": 75.6,
 "high": 77.1,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "POWI",
-"price": 40.1,
+"price": 40.23,
 "low": 39.97,
 "high": 40.92,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "POWL",
-"price": 151.29,
+"price": 152.01,
 "low": 150.0,
 "high": 153.7,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PPC",
-"price": 29.53,
+"price": 29.64,
 "low": 28.83,
-"high": 29.65,
-"asof": "2026-12-15 15:37 UTC"
+"high": 29.83,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PPG",
-"price": 116.13,
-"low": 116.08,
+"price": 116.03,
+"low": 115.85,
 "high": 118.47,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PPL",
-"price": 32.48,
-"low": 32.44,
+"price": 32.41,
+"low": 32.4,
 "high": 32.85,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PPTA",
-"price": 16.07,
+"price": 16.21,
 "low": 16.06,
 "high": 16.6,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PR",
-"price": 19.01,
+"price": 18.92,
 "low": 18.77,
 "high": 19.28,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PRE",
-"price": 8.85,
+"price": 8.82,
 "low": 8.7,
 "high": 9.18,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PRGO",
-"price": 15.09,
+"price": 15.1,
 "low": 15.01,
 "high": 15.36,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PRHI",
 "price": 4.69,
 "low": 4.6,
 "high": 4.69,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PRI",
-"price": 260.86,
-"low": 258.81,
+"price": 258.73,
+"low": 258.26,
 "high": 263.15,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PRMB",
-"price": 22.74,
+"price": 22.58,
 "low": 22.33,
-"high": 22.75,
-"asof": "2026-12-15 15:37 UTC"
+"high": 22.8,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PRTS",
-"price": 6.09,
+"price": 6.01,
 "low": 5.99,
 "high": 6.15,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PRU",
-"price": 104.85,
-"low": 104.52,
+"price": 104.55,
+"low": 104.19,
 "high": 106.09,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PSA",
-"price": 319.94,
+"price": 320.11,
 "low": 319.42,
 "high": 323.91,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PSN",
-"price": 59.92,
+"price": 59.83,
 "low": 59.42,
 "high": 60.22,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PSX",
-"price": 230.65,
-"low": 229.67,
+"price": 229.25,
+"low": 228.54,
 "high": 236.76,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PTC",
-"price": 196.54,
+"price": 196.45,
 "low": 196.36,
-"high": 196.58,
-"asof": "2026-12-15 15:37 UTC"
+"high": 196.61,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PUBM",
-"price": 21.9,
+"price": 22.28,
 "low": 21.77,
 "high": 22.55,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PVH",
-"price": 91.5,
+"price": 91.56,
 "low": 91.39,
 "high": 93.82,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PWR",
-"price": 592.46,
+"price": 590.85,
 "low": 583.08,
 "high": 601.67,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "PYPL",
-"price": 53.61,
+"price": 53.83,
 "low": 53.54,
 "high": 54.99,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "Q",
-"price": 102.62,
+"price": 103.47,
 "low": 102.09,
 "high": 105.02,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "QCOM",
-"price": 147.72,
-"low": 147.49,
+"price": 148.12,
+"low": 147.27,
 "high": 151.91,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "QGEN",
-"price": 48.62,
+"price": 48.72,
 "low": 48.58,
-"high": 48.69,
-"asof": "2026-12-15 15:37 UTC"
+"high": 48.72,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "QNST",
-"price": 20.65,
+"price": 20.73,
 "low": 20.23,
 "high": 20.99,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "QNT",
-"price": 54.37,
+"price": 57.61,
 "low": 50.85,
-"high": 54.5,
-"asof": "2026-12-15 15:37 UTC"
+"high": 58.73,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "QRVO",
@@ -6007,283 +6007,283 @@
 },
 {
 "symbol": "QS",
-"price": 2.61,
-"low": 2.61,
+"price": 2.66,
+"low": 2.59,
 "high": 2.71,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "QSR",
-"price": 79.46,
-"low": 79.29,
+"price": 79.31,
+"low": 79.23,
 "high": 80.09,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "QURE",
 "price": 20.63,
-"low": 20.6,
+"low": 20.45,
 "high": 21.4,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "QXO",
-"price": 11.02,
-"low": 11.01,
+"price": 10.98,
+"low": 10.97,
 "high": 11.52,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "R",
-"price": 275.73,
-"low": 275.56,
+"price": 275.3,
+"low": 273.71,
 "high": 280.54,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RAL",
-"price": 70.69,
+"price": 71.14,
 "low": 69.85,
-"high": 70.86,
-"asof": "2026-12-15 15:37 UTC"
+"high": 71.32,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RARE",
-"price": 18.35,
-"low": 18.34,
+"price": 18.47,
+"low": 18.24,
 "high": 18.73,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RBA",
-"price": 92.01,
+"price": 91.89,
 "low": 91.5,
 "high": 92.39,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RBC",
-"price": 516.31,
+"price": 514.78,
 "low": 513.84,
 "high": 521.59,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RBKB",
-"price": 12.21,
+"price": 12.24,
 "low": 12.21,
 "high": 12.4,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RBLX",
-"price": 70.01,
+"price": 71.43,
 "low": 67.75,
-"high": 70.8,
-"asof": "2026-12-15 15:37 UTC"
+"high": 71.69,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RBRK",
-"price": 104.94,
+"price": 105.98,
 "low": 98.54,
-"high": 106.01,
-"asof": "2026-12-15 15:37 UTC"
+"high": 106.36,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RCL",
-"price": 312.42,
-"low": 311.56,
+"price": 311.7,
+"low": 311.26,
 "high": 320.89,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RDDT",
-"price": 92.6,
+"price": 94.16,
 "low": 88.45,
-"high": 93.57,
-"asof": "2026-12-15 15:37 UTC"
+"high": 94.52,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "REFI",
-"price": 8.69,
+"price": 8.74,
 "low": 8.69,
 "high": 8.9,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "REG",
-"price": 73.57,
+"price": 73.45,
 "low": 73.36,
 "high": 74.53,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "REGN",
-"price": 1027.18,
+"price": 1026.66,
 "low": 1022.06,
 "high": 1044.37,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "REXR",
-"price": 35.94,
-"low": 35.88,
+"price": 35.57,
+"low": 35.56,
 "high": 36.35,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "REYN",
-"price": 23.99,
+"price": 24.2,
 "low": 23.95,
 "high": 24.34,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RF",
-"price": 23.64,
-"low": 23.63,
+"price": 23.51,
+"low": 23.51,
 "high": 23.93,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RGA",
-"price": 242.77,
-"low": 241.22,
+"price": 241.24,
+"low": 240.87,
 "high": 246.5,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RGEN",
-"price": 168.38,
+"price": 169.18,
 "low": 165.11,
-"high": 169.56,
-"asof": "2026-12-15 15:37 UTC"
+"high": 169.72,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RGLD",
-"price": 255.54,
+"price": 255.49,
 "low": 254.3,
 "high": 257.72,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RGR",
-"price": 54.21,
+"price": 54.49,
 "low": 53.21,
-"high": 54.58,
-"asof": "2026-12-15 15:37 UTC"
+"high": 54.59,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RH",
-"price": 58.74,
+"price": 59.99,
 "low": 58.53,
 "high": 61.4,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RHI",
-"price": 34.13,
+"price": 33.96,
 "low": 33.8,
 "high": 34.72,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RHLD",
-"price": 166.65,
+"price": 167.69,
 "low": 165.0,
 "high": 170.02,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RITM",
-"price": 8.18,
-"low": 8.18,
+"price": 8.15,
+"low": 8.14,
 "high": 8.39,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RIVN",
-"price": 11.89,
+"price": 12.07,
 "low": 11.83,
 "high": 12.11,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RJF",
-"price": 147.85,
-"low": 147.54,
+"price": 146.85,
+"low": 146.83,
 "high": 151.29,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RKLB",
-"price": 58.69,
+"price": 60.32,
 "low": 56.85,
-"high": 59.2,
-"asof": "2026-12-15 15:37 UTC"
+"high": 60.72,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RKT",
-"price": 15.41,
-"low": 15.41,
+"price": 15.56,
+"low": 15.39,
 "high": 15.81,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RL",
-"price": 381.33,
-"low": 380.85,
+"price": 380.24,
+"low": 379.21,
 "high": 388.58,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RLI",
-"price": 62.89,
-"low": 62.66,
+"price": 62.47,
+"low": 62.43,
 "high": 63.47,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RMD",
-"price": 239.18,
+"price": 239.05,
 "low": 238.48,
 "high": 242.45,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RNG",
-"price": 68.42,
+"price": 68.64,
 "low": 66.95,
 "high": 68.88,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RNR",
-"price": 319.39,
-"low": 318.11,
+"price": 316.16,
+"low": 316.08,
 "high": 320.73,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ROCK",
-"price": 25.25,
-"low": 25.16,
+"price": 25.18,
+"low": 24.92,
 "high": 26.6,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ROIV",
-"price": 43.89,
+"price": 43.55,
 "low": 43.34,
 "high": 44.33,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ROK",
-"price": 375.35,
-"low": 375.35,
+"price": 376.39,
+"low": 375.2,
 "high": 387.74,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ROKU",
@@ -6294,710 +6294,710 @@
 },
 {
 "symbol": "ROL",
-"price": 37.05,
-"low": 36.94,
+"price": 36.98,
+"low": 36.92,
 "high": 37.83,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ROP",
-"price": 452.58,
-"low": 451.88,
+"price": 452.14,
+"low": 451.31,
 "high": 457.2,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ROST",
-"price": 193.34,
-"low": 193.29,
+"price": 192.81,
+"low": 192.39,
 "high": 195.77,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RPM",
-"price": 102.22,
+"price": 102.28,
 "low": 102.06,
 "high": 103.62,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RPRX",
-"price": 67.53,
+"price": 67.04,
 "low": 66.73,
 "high": 68.7,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RRC",
-"price": 47.02,
-"low": 46.39,
+"price": 46.3,
+"low": 46.3,
 "high": 47.31,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RRX",
-"price": 163.64,
-"low": 163.03,
+"price": 162.98,
+"low": 162.58,
 "high": 167.88,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RS",
-"price": 384.47,
-"low": 383.75,
+"price": 383.35,
+"low": 382.72,
 "high": 389.99,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RSG",
-"price": 243.56,
-"low": 243.0,
+"price": 242.29,
+"low": 242.16,
 "high": 245.96,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RTX",
-"price": 204.99,
-"low": 204.07,
+"price": 203.74,
+"low": 203.74,
 "high": 206.41,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RVMD",
-"price": 175.99,
-"low": 175.51,
+"price": 176.01,
+"low": 175.5,
 "high": 179.4,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RVTY",
-"price": 147.0,
+"price": 147.86,
 "low": 145.48,
 "high": 149.28,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RYAN",
-"price": 45.24,
+"price": 45.49,
 "low": 45.0,
 "high": 46.21,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "RYN",
-"price": 19.22,
-"low": 19.18,
+"price": 19.12,
+"low": 19.12,
 "high": 19.58,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "S",
-"price": 30.71,
+"price": 30.95,
 "low": 29.69,
 "high": 31.1,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SAIA",
-"price": 305.43,
-"low": 304.76,
+"price": 304.1,
+"low": 303.92,
 "high": 315.89,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SAIC",
-"price": 155.01,
-"low": 154.05,
+"price": 154.86,
+"low": 153.94,
 "high": 156.96,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SAM",
-"price": 218.76,
+"price": 218.16,
 "low": 217.54,
 "high": 220.11,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SARO",
-"price": 29.37,
+"price": 29.4,
 "low": 29.3,
 "high": 29.86,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SBAC",
-"price": 180.79,
+"price": 180.72,
 "low": 177.56,
-"high": 181.11,
-"asof": "2026-12-15 15:37 UTC"
+"high": 181.49,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SBMT",
-"price": 5.32,
+"price": 5.4,
 "low": 5.1,
-"high": 5.35,
-"asof": "2026-12-15 15:37 UTC"
+"high": 5.39,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SBUX",
-"price": 103.65,
-"low": 103.51,
+"price": 103.66,
+"low": 102.71,
 "high": 104.92,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SCCO",
-"price": 135.61,
+"price": 135.42,
 "low": 135.06,
 "high": 138.08,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SCHW",
-"price": 90.04,
-"low": 90.04,
+"price": 89.28,
+"low": 89.27,
 "high": 91.56,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SCI",
-"price": 71.81,
-"low": 71.72,
+"price": 71.93,
+"low": 71.58,
 "high": 73.11,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SCOR",
 "price": 3.06,
 "low": 3.06,
 "high": 3.06,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SCTX",
-"price": 11.17,
+"price": 11.27,
 "low": 11.02,
 "high": 12.27,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SEIC",
-"price": 97.76,
-"low": 97.49,
+"price": 97.32,
+"low": 97.3,
 "high": 99.45,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SF",
-"price": 62.56,
+"price": 62.36,
 "low": 62.28,
 "high": 62.97,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SFD",
-"price": 18.47,
-"low": 18.41,
+"price": 18.37,
+"low": 18.37,
 "high": 18.73,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SFM",
-"price": 48.6,
+"price": 48.37,
 "low": 47.9,
 "high": 48.75,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SGI",
-"price": 60.39,
+"price": 60.74,
 "low": 60.22,
 "high": 62.16,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SHC",
-"price": 16.34,
+"price": 16.42,
 "low": 16.12,
-"high": 16.39,
-"asof": "2026-12-15 15:37 UTC"
+"high": 16.42,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SHW",
-"price": 340.77,
-"low": 340.26,
+"price": 339.98,
+"low": 339.98,
 "high": 351.85,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SIDU",
-"price": 0.99,
+"price": 1.04,
 "low": 0.92,
-"high": 1.0,
-"asof": "2026-12-15 15:37 UTC"
+"high": 1.1,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SIRI",
-"price": 31.55,
+"price": 31.65,
 "low": 31.5,
 "high": 32.46,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SITE",
-"price": 113.47,
-"low": 113.21,
+"price": 113.35,
+"low": 113.01,
 "high": 115.85,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SJM",
-"price": 128.32,
+"price": 127.36,
 "low": 126.92,
 "high": 128.35,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SLB",
-"price": 42.19,
+"price": 42.29,
 "low": 42.0,
 "high": 42.88,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SLGN",
-"price": 37.97,
-"low": 37.86,
+"price": 37.83,
+"low": 37.78,
 "high": 38.6,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SLM",
-"price": 14.52,
+"price": 14.6,
 "low": 14.52,
 "high": 14.94,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SM",
-"price": 26.77,
+"price": 26.72,
 "low": 26.26,
 "high": 27.08,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SMCI",
-"price": 21.21,
+"price": 21.35,
 "low": 21.06,
 "high": 21.82,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SMG",
-"price": 53.38,
+"price": 53.56,
 "low": 52.79,
 "high": 54.09,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SMH",
-"price": 413.36,
+"price": 415.88,
 "low": 411.61,
 "high": 422.65,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SMID",
-"price": 28.0,
+"price": 28.7,
 "low": 27.92,
-"high": 28.0,
-"asof": "2026-12-15 15:37 UTC"
+"high": 28.7,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SMMT",
-"price": 22.78,
+"price": 22.81,
 "low": 22.51,
 "high": 23.08,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SMWB",
-"price": 7.38,
+"price": 7.39,
 "low": 7.28,
 "high": 7.49,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SN",
-"price": 245.07,
+"price": 244.83,
 "low": 241.36,
 "high": 248.27,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SNA",
-"price": 336.9,
-"low": 336.16,
+"price": 336.0,
+"low": 335.72,
 "high": 343.73,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SNDK",
-"price": 83.78,
+"price": 84.6,
 "low": 83.11,
 "high": 89.78,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SNDR",
-"price": 27.03,
-"low": 27.02,
+"price": 27.0,
+"low": 26.95,
 "high": 27.4,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SNOW",
-"price": 277.02,
+"price": 280.46,
 "low": 275.03,
 "high": 286.66,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SNPS",
-"price": 442.89,
+"price": 445.38,
 "low": 439.81,
 "high": 455.1,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SNX",
-"price": 220.81,
+"price": 220.41,
 "low": 218.33,
-"high": 221.36,
-"asof": "2026-12-15 15:37 UTC"
+"high": 221.41,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SO",
-"price": 92.07,
-"low": 91.95,
+"price": 91.89,
+"low": 91.85,
 "high": 92.91,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SOFI",
-"price": 12.24,
+"price": 12.23,
 "low": 12.19,
 "high": 12.59,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SOLS",
-"price": 70.15,
+"price": 70.13,
 "low": 69.43,
 "high": 70.75,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SOLV",
-"price": 86.13,
+"price": 86.75,
 "low": 85.57,
-"high": 86.42,
-"asof": "2026-12-15 15:37 UTC"
+"high": 87.11,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SON",
-"price": 45.45,
-"low": 45.3,
+"price": 45.49,
+"low": 45.26,
 "high": 46.35,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SPCX",
-"price": 148.21,
+"price": 148.02,
 "low": 145.81,
 "high": 149.8,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SPG",
-"price": 223.56,
+"price": 223.49,
 "low": 222.87,
 "high": 226.73,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SPGI",
-"price": 444.26,
-"low": 440.86,
+"price": 442.07,
+"low": 440.8,
 "high": 446.75,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SPOK",
-"price": 10.56,
-"low": 10.56,
+"price": 10.51,
+"low": 10.49,
 "high": 10.74,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SPOT",
-"price": 610.31,
+"price": 615.19,
 "low": 595.02,
 "high": 617.22,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SPY",
-"price": 694.91,
-"low": 694.04,
+"price": 694.85,
+"low": 693.31,
 "high": 701.88,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SRE",
-"price": 78.17,
+"price": 78.15,
 "low": 77.85,
 "high": 78.87,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SRI",
-"price": 3.36,
-"low": 3.36,
+"price": 3.35,
+"low": 3.33,
 "high": 3.59,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SRPT",
-"price": 13.27,
-"low": 13.15,
+"price": 13.09,
+"low": 13.05,
 "high": 13.59,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SRTS",
-"price": 2.01,
+"price": 2.05,
 "low": 2.0,
 "high": 2.11,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SSB",
-"price": 86.02,
-"low": 85.93,
+"price": 85.6,
+"low": 85.6,
 "high": 86.75,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SSD",
-"price": 185.02,
-"low": 184.55,
+"price": 184.34,
+"low": 184.14,
 "high": 190.34,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SSMR",
-"price": 12.5,
-"low": 12.5,
+"price": 12.59,
+"low": 12.4,
 "high": 12.78,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SSNC",
-"price": 73.43,
-"low": 73.35,
+"price": 73.64,
+"low": 73.03,
 "high": 75.3,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ST",
-"price": 35.46,
+"price": 35.72,
 "low": 35.45,
 "high": 36.51,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "STAG",
-"price": 36.77,
-"low": 36.65,
+"price": 36.6,
+"low": 36.58,
 "high": 37.16,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "STE",
-"price": 246.64,
-"low": 246.4,
+"price": 246.07,
+"low": 245.89,
 "high": 249.8,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "STKE",
-"price": 0.59,
-"low": 0.59,
+"price": 0.56,
+"low": 0.56,
 "high": 0.62,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "STLD",
-"price": 206.85,
+"price": 205.56,
 "low": 204.07,
 "high": 209.71,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "STRZ",
 "price": 25.0,
 "low": 24.35,
 "high": 25.44,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "STT",
-"price": 151.47,
-"low": 151.4,
+"price": 150.74,
+"low": 150.67,
 "high": 153.58,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "STWD",
-"price": 11.04,
+"price": 11.03,
 "low": 10.99,
 "high": 11.16,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "STX",
-"price": 530.06,
+"price": 531.08,
 "low": 520.88,
 "high": 538.8,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "STZ",
-"price": 141.7,
+"price": 141.56,
 "low": 140.56,
 "high": 142.43,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SUI",
-"price": 120.08,
-"low": 119.6,
+"price": 119.61,
+"low": 119.45,
 "high": 120.99,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SVC",
-"price": 5.15,
+"price": 5.19,
 "low": 5.13,
 "high": 5.38,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SVCO",
-"price": 6.67,
+"price": 6.88,
 "low": 6.47,
-"high": 6.69,
-"asof": "2026-12-15 15:37 UTC"
+"high": 6.89,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SW",
-"price": 38.23,
+"price": 38.38,
 "low": 38.01,
 "high": 39.09,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SWIM",
-"price": 8.96,
+"price": 9.08,
 "low": 8.94,
 "high": 9.29,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SWK",
-"price": 96.25,
-"low": 96.08,
+"price": 96.27,
+"low": 95.98,
 "high": 98.6,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SWKS",
-"price": 77.76,
+"price": 77.86,
 "low": 76.67,
 "high": 78.2,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SYF",
-"price": 60.05,
-"low": 60.03,
+"price": 59.78,
+"low": 59.76,
 "high": 61.55,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SYK",
-"price": 292.32,
-"low": 291.5,
+"price": 291.72,
+"low": 291.16,
 "high": 296.73,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SYNA",
-"price": 116.57,
+"price": 116.61,
 "low": 116.1,
-"high": 116.68,
-"asof": "2026-12-15 15:37 UTC"
+"high": 116.7,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "SYY",
-"price": 77.68,
-"low": 77.5,
+"price": 77.38,
+"low": 77.36,
 "high": 78.71,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "T",
-"price": 22.4,
-"low": 22.37,
+"price": 22.34,
+"low": 22.3,
 "high": 22.69,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TAP",
-"price": 37.56,
+"price": 37.33,
 "low": 37.29,
 "high": 37.79,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TDC",
-"price": 30.77,
-"low": 30.76,
+"price": 30.91,
+"low": 30.71,
 "high": 31.5,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TDG",
-"price": 1254.61,
+"price": 1257.32,
 "low": 1250.92,
 "high": 1269.66,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TDY",
-"price": 649.13,
+"price": 650.11,
 "low": 643.52,
 "high": 652.68,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TEAM",
-"price": 122.24,
+"price": 122.89,
 "low": 121.39,
 "high": 125.8,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TECH",
@@ -7008,787 +7008,787 @@
 },
 {
 "symbol": "TEM",
-"price": 55.34,
+"price": 55.76,
 "low": 54.28,
 "high": 55.92,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TER",
-"price": 223.54,
+"price": 224.42,
 "low": 220.65,
 "high": 228.66,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TFC",
-"price": 40.68,
-"low": 40.66,
+"price": 40.42,
+"low": 40.41,
 "high": 41.22,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TFSL",
 "price": 14.01,
 "low": 14.0,
 "high": 14.25,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TFX",
-"price": 163.86,
+"price": 164.23,
 "low": 163.29,
 "high": 165.5,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TGT",
-"price": 162.16,
-"low": 161.87,
+"price": 161.41,
+"low": 161.37,
 "high": 164.73,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "THC",
-"price": 285.43,
-"low": 284.8,
+"price": 285.4,
+"low": 284.37,
 "high": 288.56,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "THG",
-"price": 223.18,
-"low": 222.76,
+"price": 221.69,
+"low": 221.69,
 "high": 224.79,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "THO",
 "price": 62.37,
-"low": 62.22,
+"low": 62.04,
 "high": 65.0,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TIGO",
-"price": 83.45,
+"price": 83.52,
 "low": 83.34,
 "high": 86.35,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TISI",
-"price": 27.53,
+"price": 27.5,
 "low": 27.53,
 "high": 27.53,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TJX",
-"price": 137.21,
-"low": 136.98,
+"price": 136.86,
+"low": 136.49,
 "high": 138.29,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TKO",
-"price": 219.7,
+"price": 221.56,
 "low": 216.97,
-"high": 219.82,
-"asof": "2026-12-15 15:37 UTC"
+"high": 221.8,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TKR",
-"price": 103.9,
+"price": 104.14,
 "low": 103.44,
 "high": 107.32,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TLN",
-"price": 374.08,
+"price": 376.99,
 "low": 370.94,
 "high": 380.45,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TMO",
-"price": 663.86,
+"price": 666.38,
 "low": 659.57,
 "high": 676.45,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TMUS",
-"price": 157.22,
-"low": 157.01,
+"price": 157.18,
+"low": 156.83,
 "high": 159.52,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TNL",
 "price": 79.62,
-"low": 79.56,
+"low": 79.17,
 "high": 81.42,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TNXP",
-"price": 2.51,
+"price": 2.57,
 "low": 2.48,
-"high": 2.55,
-"asof": "2026-12-15 15:37 UTC"
+"high": 2.57,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TOL",
-"price": 131.35,
-"low": 131.1,
+"price": 131.11,
+"low": 130.99,
 "high": 135.06,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TOST",
-"price": 31.19,
+"price": 31.59,
 "low": 31.04,
 "high": 32.5,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TPG",
-"price": 43.47,
-"low": 43.21,
+"price": 43.16,
+"low": 43.1,
 "high": 44.04,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TPL",
-"price": 258.37,
-"low": 257.75,
+"price": 256.37,
+"low": 255.4,
 "high": 265.74,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TPR",
-"price": 119.94,
-"low": 119.75,
+"price": 119.54,
+"low": 119.54,
 "high": 122.17,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TRAX",
-"price": 47.24,
+"price": 47.68,
 "low": 46.66,
 "high": 48.75,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TREX",
-"price": 50.35,
-"low": 50.23,
+"price": 50.4,
+"low": 50.01,
 "high": 51.51,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TRGP",
-"price": 296.35,
-"low": 293.7,
+"price": 294.13,
+"low": 293.36,
 "high": 299.42,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TRMB",
-"price": 52.6,
+"price": 52.64,
 "low": 52.38,
 "high": 53.37,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TROW",
-"price": 93.51,
-"low": 93.47,
+"price": 93.42,
+"low": 93.32,
 "high": 95.37,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TRU",
 "price": 70.89,
-"low": 70.79,
+"low": 70.43,
 "high": 72.93,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TRV",
-"price": 374.55,
-"low": 373.48,
+"price": 372.9,
+"low": 372.49,
 "high": 376.75,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TSCO",
-"price": 34.41,
-"low": 34.35,
+"price": 34.44,
+"low": 34.12,
 "high": 35.23,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TSEM",
-"price": 124.81,
+"price": 125.34,
 "low": 123.72,
 "high": 130.57,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TSLA",
-"price": 369.84,
-"low": 369.31,
+"price": 368.55,
+"low": 367.19,
 "high": 379.02,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TSM",
-"price": 318.81,
-"low": 318.63,
+"price": 319.83,
+"low": 318.13,
 "high": 325.76,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TSN",
-"price": 63.26,
+"price": 63.21,
 "low": 62.83,
 "high": 63.38,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TT",
-"price": 393.55,
-"low": 392.68,
+"price": 393.71,
+"low": 392.67,
 "high": 399.76,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TTC",
-"price": 98.64,
-"low": 98.53,
+"price": 98.75,
+"low": 98.46,
 "high": 101.58,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TTD",
-"price": 14.52,
+"price": 14.66,
 "low": 14.35,
-"high": 14.66,
-"asof": "2026-12-15 15:37 UTC"
+"high": 14.73,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TTEK",
-"price": 35.17,
+"price": 35.31,
 "low": 35.08,
 "high": 36.48,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TTI",
-"price": 4.92,
+"price": 4.95,
 "low": 4.75,
 "high": 5.01,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TTWO",
-"price": 207.21,
-"low": 206.68,
+"price": 207.05,
+"low": 206.18,
 "high": 210.6,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TVTX",
-"price": 58.19,
-"low": 58.04,
+"price": 58.04,
+"low": 57.71,
 "high": 58.89,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TW",
-"price": 124.6,
-"low": 124.25,
+"price": 124.11,
+"low": 124.08,
 "high": 125.72,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TWLO",
-"price": 173.59,
+"price": 174.94,
 "low": 169.7,
-"high": 174.89,
-"asof": "2026-12-15 15:37 UTC"
+"high": 175.26,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TWST",
-"price": 101.82,
+"price": 102.23,
 "low": 99.03,
-"high": 102.5,
-"asof": "2026-12-15 15:37 UTC"
+"high": 103.16,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TXG",
-"price": 62.55,
+"price": 63.23,
 "low": 60.44,
-"high": 63.14,
-"asof": "2026-12-15 15:37 UTC"
+"high": 63.52,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TXN",
-"price": 263.29,
-"low": 262.67,
+"price": 262.48,
+"low": 261.64,
 "high": 268.11,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TXRH",
-"price": 184.46,
-"low": 184.05,
+"price": 183.81,
+"low": 183.26,
 "high": 190.88,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TXT",
-"price": 79.96,
+"price": 80.32,
 "low": 79.51,
 "high": 81.08,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "TYL",
-"price": 404.54,
+"price": 405.17,
 "low": 403.01,
 "high": 412.33,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "U",
-"price": 48.1,
+"price": 48.5,
 "low": 46.63,
 "high": 49.38,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "UAA",
-"price": 3.92,
-"low": 3.91,
+"price": 3.9,
+"low": 3.89,
 "high": 4.04,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "UAL",
-"price": 108.81,
+"price": 109.32,
 "low": 108.79,
 "high": 112.0,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "UAMY",
-"price": 1.9,
+"price": 1.94,
 "low": 1.87,
 "high": 1.96,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "UBCP",
-"price": 13.99,
+"price": 14.35,
 "low": 13.85,
-"high": 13.99,
-"asof": "2026-12-15 15:37 UTC"
+"high": 14.35,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "UBER",
-"price": 58.63,
-"low": 58.47,
+"price": 58.61,
+"low": 58.33,
 "high": 60.75,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "UCTT",
-"price": 34.29,
+"price": 34.7,
 "low": 34.21,
 "high": 35.79,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "UDR",
-"price": 36.94,
-"low": 36.9,
+"price": 36.83,
+"low": 36.81,
 "high": 37.37,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "UGI",
-"price": 31.32,
-"low": 31.29,
+"price": 31.19,
+"low": 31.1,
 "high": 31.67,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "UHS",
-"price": 181.82,
+"price": 181.16,
 "low": 176.84,
 "high": 185.02,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "UI",
-"price": 716.91,
-"low": 715.98,
+"price": 728.94,
+"low": 714.73,
 "high": 739.85,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ULTA",
-"price": 617.56,
-"low": 614.61,
+"price": 615.94,
+"low": 612.56,
 "high": 630.92,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "UMAC",
-"price": 9.84,
+"price": 10.07,
 "low": 9.7,
 "high": 10.36,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "UNH",
-"price": 338.65,
-"low": 338.39,
+"price": 337.2,
+"low": 336.95,
 "high": 342.5,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "UNM",
-"price": 70.01,
+"price": 70.24,
 "low": 69.89,
 "high": 71.16,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "UNP",
-"price": 282.85,
-"low": 282.64,
+"price": 282.2,
+"low": 281.76,
 "high": 285.86,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "UPS",
-"price": 107.93,
-"low": 107.83,
+"price": 108.1,
+"low": 107.74,
 "high": 109.69,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "UPXI",
 "price": 0.3,
 "low": 0.3,
 "high": 0.33,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "URI",
-"price": 1017.41,
+"price": 1027.22,
 "low": 1016.55,
 "high": 1034.43,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "UROY",
-"price": 2.18,
+"price": 2.17,
 "low": 2.1,
 "high": 2.2,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "USB",
-"price": 50.85,
-"low": 50.79,
+"price": 50.65,
+"low": 50.62,
 "high": 51.44,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "USFD",
-"price": 111.43,
+"price": 111.29,
 "low": 111.17,
 "high": 113.24,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "UTHR",
-"price": 556.15,
+"price": 558.39,
 "low": 555.84,
 "high": 570.75,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "UUUU",
-"price": 5.34,
+"price": 5.42,
 "low": 5.28,
 "high": 5.55,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "V",
-"price": 424.39,
-"low": 422.44,
+"price": 422.68,
+"low": 421.45,
 "high": 428.99,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "VALU",
 "price": 37.78,
 "low": 37.78,
 "high": 37.78,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "VECO",
-"price": 37.94,
+"price": 38.03,
 "low": 37.74,
 "high": 38.89,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "VEEV",
-"price": 264.34,
+"price": 267.02,
 "low": 261.03,
-"high": 266.18,
-"asof": "2026-12-15 15:37 UTC"
+"high": 267.08,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "VFC",
-"price": 17.99,
+"price": 18.07,
 "low": 17.81,
 "high": 18.16,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "VIAV",
-"price": 31.67,
+"price": 32.31,
 "low": 31.1,
-"high": 32.24,
-"asof": "2026-12-15 15:37 UTC"
+"high": 32.52,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "VICI",
-"price": 24.01,
-"low": 23.96,
+"price": 23.95,
+"low": 23.94,
 "high": 24.21,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "VICR",
-"price": 126.36,
+"price": 128.15,
 "low": 124.6,
-"high": 128.79,
-"asof": "2026-12-15 15:37 UTC"
+"high": 128.83,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "VIK",
-"price": 95.75,
-"low": 95.5,
+"price": 95.33,
+"low": 95.25,
 "high": 96.76,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "VIRC",
-"price": 5.07,
-"low": 5.06,
+"price": 5.05,
+"low": 5.05,
 "high": 5.15,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "VIRT",
-"price": 52.4,
+"price": 51.68,
 "low": 51.07,
 "high": 56.03,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "VITL",
-"price": 8.78,
+"price": 8.89,
 "low": 8.53,
-"high": 8.94,
-"asof": "2026-12-15 15:37 UTC"
+"high": 8.96,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "VKTX",
-"price": 39.11,
-"low": 39.1,
-"high": 40.87,
-"asof": "2026-12-15 15:37 UTC"
+"price": 40.6,
+"low": 38.97,
+"high": 40.88,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "VLO",
-"price": 328.71,
-"low": 327.0,
+"price": 325.9,
+"low": 324.52,
 "high": 336.53,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "VLTO",
-"price": 115.05,
+"price": 115.04,
 "low": 114.8,
 "high": 115.96,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "VMC",
-"price": 279.97,
-"low": 279.7,
+"price": 279.72,
+"low": 279.38,
 "high": 285.53,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "VMI",
-"price": 396.36,
-"low": 394.67,
+"price": 395.12,
+"low": 394.15,
 "high": 402.05,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "VNO",
-"price": 36.33,
-"low": 36.24,
+"price": 36.53,
+"low": 36.21,
 "high": 36.65,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "VNOM",
-"price": 38.81,
+"price": 38.54,
 "low": 38.14,
 "high": 39.01,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "VOYA",
 "price": 85.0,
 "low": 84.78,
 "high": 86.42,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "VRA",
-"price": 5.83,
+"price": 5.91,
 "low": 5.49,
 "high": 6.14,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "VRCA",
-"price": 3.19,
+"price": 3.12,
 "low": 3.04,
 "high": 3.19,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "VRSK",
-"price": 209.93,
-"low": 209.22,
+"price": 209.46,
+"low": 208.97,
 "high": 212.13,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "VRSN",
-"price": 327.47,
+"price": 327.29,
 "low": 324.13,
 "high": 329.26,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "VRT",
-"price": 172.35,
+"price": 172.5,
 "low": 170.31,
 "high": 175.76,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "VRTX",
-"price": 527.1,
+"price": 527.0,
 "low": 523.02,
 "high": 532.04,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "VSNT",
-"price": 36.87,
+"price": 36.69,
 "low": 36.5,
 "high": 37.25,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "VST",
-"price": 130.47,
+"price": 130.57,
 "low": 128.14,
 "high": 132.0,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "VTR",
-"price": 89.53,
-"low": 89.27,
+"price": 89.11,
+"low": 88.76,
 "high": 90.48,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "VTRS",
-"price": 19.5,
+"price": 19.47,
 "low": 19.38,
 "high": 19.71,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "VVV",
-"price": 36.8,
+"price": 36.84,
 "low": 36.53,
 "high": 37.73,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "VVX",
-"price": 74.73,
+"price": 75.48,
 "low": 74.32,
 "high": 76.42,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "VZ",
-"price": 48.19,
+"price": 47.98,
 "low": 47.84,
 "high": 48.51,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "W",
-"price": 91.78,
-"low": 91.09,
+"price": 91.93,
+"low": 90.99,
 "high": 93.22,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "WAB",
-"price": 278.0,
-"low": 277.49,
+"price": 278.21,
+"low": 277.39,
 "high": 283.07,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "WAL",
-"price": 60.67,
-"low": 60.38,
+"price": 60.23,
+"low": 60.21,
 "high": 61.05,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "WAT",
-"price": 458.68,
+"price": 461.61,
 "low": 454.74,
 "high": 462.08,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "WBD",
@@ -7799,436 +7799,436 @@
 },
 {
 "symbol": "WCC",
-"price": 292.77,
+"price": 291.49,
 "low": 290.01,
 "high": 297.29,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "WDAY",
-"price": 160.51,
+"price": 161.12,
 "low": 159.65,
 "high": 163.92,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "WDC",
-"price": 326.0,
+"price": 330.0,
 "low": 316.5,
-"high": 329.76,
-"asof": "2026-12-15 15:37 UTC"
+"high": 331.89,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "WEC",
-"price": 115.04,
-"low": 114.9,
+"price": 114.59,
+"low": 114.53,
 "high": 115.96,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "WELL",
-"price": 255.54,
-"low": 255.04,
+"price": 254.12,
+"low": 254.03,
 "high": 258.24,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "WEN",
 "price": 9.68,
 "low": 9.59,
 "high": 9.74,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "WEX",
-"price": 166.12,
-"low": 165.64,
+"price": 163.44,
+"low": 163.1,
 "high": 168.29,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "WFC",
-"price": 73.17,
-"low": 72.93,
+"price": 72.61,
+"low": 72.52,
 "high": 73.84,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "WFRD",
-"price": 75.53,
+"price": 76.02,
 "low": 73.4,
 "high": 76.49,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "WH",
-"price": 75.24,
-"low": 75.0,
+"price": 75.09,
+"low": 74.96,
 "high": 76.6,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "WHR",
-"price": 20.53,
+"price": 20.56,
 "low": 20.36,
 "high": 20.95,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "WING",
-"price": 150.37,
-"low": 150.01,
+"price": 150.68,
+"low": 149.76,
 "high": 155.86,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "WLK",
-"price": 57.48,
+"price": 58.01,
 "low": 57.05,
 "high": 58.43,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "WM",
-"price": 239.79,
-"low": 238.15,
+"price": 238.07,
+"low": 237.99,
 "high": 240.91,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "WMB",
-"price": 70.08,
+"price": 69.43,
 "low": 69.0,
 "high": 70.44,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "WMS",
-"price": 114.49,
+"price": 115.04,
 "low": 114.44,
 "high": 117.04,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "WMT",
-"price": 122.09,
-"low": 121.97,
+"price": 121.57,
+"low": 121.46,
 "high": 123.15,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "WPC",
-"price": 65.82,
-"low": 65.69,
+"price": 65.71,
+"low": 65.64,
 "high": 66.46,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "WPM",
-"price": 131.18,
+"price": 130.95,
 "low": 130.15,
 "high": 132.69,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "WRB",
-"price": 72.81,
+"price": 72.63,
 "low": 72.53,
 "high": 73.1,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "WSC",
-"price": 16.67,
+"price": 16.9,
 "low": 16.61,
 "high": 17.1,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "WSM",
-"price": 179.46,
-"low": 178.71,
+"price": 178.99,
+"low": 178.07,
 "high": 183.58,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "WSO",
-"price": 302.18,
+"price": 304.6,
 "low": 299.55,
 "high": 305.45,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "WST",
-"price": 368.21,
+"price": 369.16,
 "low": 362.12,
 "high": 372.28,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "WTFC",
-"price": 129.05,
-"low": 128.85,
+"price": 128.54,
+"low": 128.54,
 "high": 129.82,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "WTM",
-"price": 2002.86,
-"low": 1997.56,
+"price": 1990.0,
+"low": 1985.57,
 "high": 2045.61,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "WTRG",
-"price": 47.29,
+"price": 47.3,
 "low": 47.12,
 "high": 47.95,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "WTW",
-"price": 337.25,
+"price": 335.31,
 "low": 334.74,
 "high": 338.73,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "WU",
-"price": 6.01,
-"low": 6.01,
+"price": 5.99,
+"low": 5.96,
 "high": 6.25,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "WWD",
-"price": 364.52,
-"low": 362.34,
+"price": 362.64,
+"low": 362.29,
 "high": 369.1,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "WY",
-"price": 19.97,
-"low": 19.96,
+"price": 19.93,
+"low": 19.93,
 "high": 20.3,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "WYNN",
-"price": 82.1,
+"price": 82.42,
 "low": 81.92,
 "high": 83.86,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "XEL",
-"price": 77.68,
+"price": 77.43,
 "low": 77.2,
 "high": 78.39,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "XLB",
-"price": 48.67,
-"low": 48.65,
+"price": 48.62,
+"low": 48.56,
 "high": 49.34,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "XLC",
-"price": 108.96,
+"price": 109.12,
 "low": 108.75,
 "high": 109.88,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "XLE",
-"price": 57.88,
+"price": 57.6,
 "low": 57.46,
 "high": 58.43,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "XLF",
-"price": 53.22,
-"low": 53.13,
+"price": 52.96,
+"low": 52.94,
 "high": 53.67,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "XLI",
-"price": 161.2,
-"low": 161.09,
+"price": 161.13,
+"low": 161.05,
 "high": 163.25,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "XLK",
-"price": 152.89,
+"price": 153.71,
 "low": 152.44,
 "high": 155.2,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "XLP",
-"price": 88.79,
-"low": 88.69,
+"price": 88.64,
+"low": 88.58,
 "high": 89.36,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "XLRE",
-"price": 43.78,
-"low": 43.72,
+"price": 43.71,
+"low": 43.7,
 "high": 44.16,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "XLU",
-"price": 42.23,
-"low": 42.19,
+"price": 42.13,
+"low": 42.12,
 "high": 42.58,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "XLV",
-"price": 176.82,
-"low": 176.56,
+"price": 176.55,
+"low": 176.26,
 "high": 179.14,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "XLY",
-"price": 115.09,
-"low": 115.09,
+"price": 114.93,
+"low": 114.6,
 "high": 117.08,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "XOM",
-"price": 149.2,
+"price": 148.82,
 "low": 148.24,
 "high": 150.41,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "XP",
-"price": 14.67,
+"price": 14.65,
 "low": 14.55,
 "high": 14.82,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "XPO",
-"price": 186.16,
+"price": 186.91,
 "low": 185.77,
 "high": 189.82,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "XRAY",
-"price": 7.39,
-"low": 7.36,
+"price": 7.4,
+"low": 7.34,
 "high": 7.67,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "XRN",
-"price": 37.45,
+"price": 37.67,
 "low": 37.28,
 "high": 38.06,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "XYL",
-"price": 92.95,
-"low": 92.79,
+"price": 92.86,
+"low": 92.59,
 "high": 95.11,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "XYZ",
-"price": 73.01,
+"price": 73.21,
 "low": 72.64,
 "high": 74.25,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "YETI",
-"price": 32.61,
-"low": 32.5,
+"price": 32.49,
+"low": 32.4,
 "high": 33.73,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "YUM",
-"price": 170.28,
+"price": 170.19,
 "low": 169.4,
 "high": 171.2,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "Z",
-"price": 28.17,
-"low": 28.14,
+"price": 28.27,
+"low": 28.0,
 "high": 28.87,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ZBH",
-"price": 106.4,
-"low": 106.23,
+"price": 105.81,
+"low": 105.51,
 "high": 108.6,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ZBRA",
-"price": 304.08,
+"price": 304.36,
 "low": 302.28,
 "high": 307.12,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ZG",
-"price": 28.63,
-"low": 28.58,
+"price": 28.7,
+"low": 28.46,
 "high": 29.31,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ZION",
-"price": 54.32,
-"low": 54.22,
+"price": 53.88,
+"low": 53.88,
 "high": 54.86,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ZM",
-"price": 87.59,
+"price": 87.73,
 "low": 86.42,
-"high": 87.85,
-"asof": "2026-12-15 15:37 UTC"
+"high": 87.97,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ZS",
-"price": 256.11,
+"price": 259.37,
 "low": 247.71,
-"high": 258.26,
-"asof": "2026-12-15 15:37 UTC"
+"high": 259.98,
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "ZTS",
-"price": 79.24,
-"low": 79.12,
+"price": 78.84,
+"low": 77.72,
 "high": 81.0,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 },
 {
 "symbol": "^VIX",
-"price": 24.83,
+"price": 25.45,
 "low": 22.82,
 "high": 25.57,
-"asof": "2026-12-15 15:37 UTC"
+"asof": "2026-12-15 16:14 UTC"
 }
 ]
