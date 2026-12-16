@@ -8,6 +8,7 @@
   short    FINRA's short interest, twice a month since December 2017: shares short and average daily volume.
   lev      dollars traded each day in the funds that hold a ticker with 1x to 3x leverage, long and short (TSLL, NVDL, TQQQ and about 400 more),
            each times its leverage, in thousands: [day, long, short]. Funds are found by name in Nasdaq's own symbol list; bars from Yahoo.
+  svol     FINRA's daily short sale volume off the exchanges since August 2018: shorted shares per 1,000 traded, {"d": days, "s": {ticker: [...]}}.
 
 Funding is kept per UTC day and venue as percent a year: [day, above neutral, as charged]. Neutral is the rate a venue charges when nobody is
 leaning (Hyperliquid builds in about 5.5% a year, the others 0 on stocks): the most common rate of that market that month.
@@ -316,10 +317,60 @@ def short_interest(full):
     return out
 
 
+def short_volume(have, full):
+    """{day: {ticker: shorted shares per 1,000}} for the weekdays not in `have`"""
+    from concurrent.futures import ThreadPoolExecutor
+    d, days = dt.date(2018, 8, 1) if full else NOW.date() - dt.timedelta(days=12), []
+    while d <= NOW.date():
+        if d.weekday() < 5 and d.strftime("%Y%m%d") not in have:
+            days.append(d.strftime("%Y%m%d"))
+        d += dt.timedelta(days=1)
+
+    def one(k):
+        for a in range(4):
+            try:
+                r = requests.get("https://cdn.finra.org/equity/regsho/daily/CNMSshvol%s.txt" % k, headers=UA, timeout=60)
+            except requests.RequestException:
+                time.sleep(3 + 5 * a); continue
+            if r.status_code in (403, 404):
+                return k, None                                                         # a holiday, or not posted yet
+            if r.status_code == 200 and "|" in r.text[:200]:
+                break
+            time.sleep(3 + 5 * a)
+        else:
+            return k, "failed"
+        L = r.text.splitlines(); h = [x.strip().lower() for x in L[0].split("|")]; a, b, c = h.index("symbol"), h.index("shortvolume"), h.index("totalvolume"); q = {}
+        for x in L[1:]:
+            p = x.split("|")
+            if len(p) > max(a, b, c):
+                t = ALIAS.get(p[a].replace("/", "."), p[a])
+                try:
+                    if t in PX and float(p[c]) > 0:
+                        q[t] = int(round(1000 * float(p[b]) / float(p[c])))
+                except ValueError:
+                    pass
+        return k, q
+    with ThreadPoolExecutor(4) as ex:
+        got = list(ex.map(one, days))
+    bad = [k for k, q in got if q == "failed"]; out = {k: q for k, q in got if isinstance(q, dict)}
+    if not out and (bad or not have):
+        raise RuntimeError("no file answered (%d days asked)" % len(days))
+    return out, "ok, %d new days%s" % (len(out), ", %d failed" % len(bad) if bad else "")
+
+
+def wide(day_rows, keep=None):
+    d = sorted(day_rows)[-(keep or 10 ** 6):]; T = sorted({t for k in d for t in day_rows[k]})
+    return {"d": d, "s": {t: [day_rows[k].get(t) for k in d] for t in T}}
+
+
 def main():
     rd = lambda p, o: json.load(o(p)) if os.path.exists(p) else {}
     H, R = rd(HIST, lambda p: gzip.open(p, "rt")), rd(RECENT, lambda p: open(p, encoding="utf-8")); full = FULL or not H; st = {}
-    perps = H.get("perps") or {}; fee = H.get("borrow") or {}; si = H.get("short") or {}; lv = H.get("lev") or {}
+    perps = H.get("perps") or {}; fee = H.get("borrow") or {}; si = H.get("short") or {}; lv = H.get("lev") or {}; sv = {}
+    for Q in (H, R):
+        q = Q.get("svol") or {"d": [], "s": {}}
+        for i, k in enumerate(q["d"]):
+            sv.setdefault(k, {}).update({t: a[i] for t, a in q["s"].items() if a[i] is not None})
 
     def lay(dst, src):                                                                # newer rows win
         for t, v in src.items():
@@ -344,15 +395,19 @@ def main():
         lay(lv_ := {t: {"x": v} for t, v in lv.items()}, {t: {"x": v} for t, v in (R.get("lev") or {}).items()}); q, st["lev"] = lev(full or not lv); lay(lv_, {t: {"x": v} for t, v in q.items()}); lv = {t: v["x"] for t, v in lv_.items()}
     except Exception as e:
         st["lev"] = "failed: %s" % str(e)[:160]; traceback.print_exc()
-    print("lev", st["lev"], "| borrow", st["borrow"], "| short", st["short"], "%.0fs" % (time.time() - T0), flush=True)
+    try:
+        q, st["svol"] = short_volume(sv, full or len(sv) < 1000); sv.update(q)
+    except Exception as e:
+        st["svol"] = "failed: %s" % str(e)[:160]; traceback.print_exc()
+    print("svol", st["svol"], "| lev", st["lev"], "| borrow", st["borrow"], "| short", st["short"], "%.0fs" % (time.time() - T0), flush=True)
     if not any(v.startswith("ok") for v in st.values()):
         raise SystemExit("every source failed")
     doc = {"_doc": "Funding, borrow fee and short interest per ticker (relay/fetch_ticker_funding.py). perps: {ticker: {venue: [[day, above neutral %/yr, as charged %/yr]]}}. Public data, display only.", "generated_utc": NOW.strftime("%Y-%m-%dT%H:%MZ"), "status": st}
     cut = (NOW - dt.timedelta(days=KEEP)).strftime("%Y%m%d"); rec = {t: {k: r for k, rows in v.items() if (r := [x for x in rows if x[0] >= cut])} for t, v in perps.items()}
-    json.dump({**doc, "perps": {t: v for t, v in rec.items() if v}, "borrow": {d: v for d, v in fee.items() if d >= cut}, "short": {d: si[d] for d in sorted(si)[-KEEP_SI:]}, "lev": {t: r for t, v in lv.items() if (r := [x for x in v if x[0] >= cut])}}, open(RECENT, "w"), separators=(",", ":"))
+    json.dump({**doc, "perps": {t: v for t, v in rec.items() if v}, "borrow": {d: v for d, v in fee.items() if d >= cut}, "short": {d: si[d] for d in sorted(si)[-KEEP_SI:]}, "lev": {t: r for t, v in lv.items() if (r := [x for x in v if x[0] >= cut])}, "svol": wide(sv, 42)}, open(RECENT, "w"), separators=(",", ":"))
     if full or new or NOW.weekday() == 5:
         with open(HIST, "wb") as f:
-            f.write(gzip.compress(json.dumps({**doc, "perps": perps, "borrow": fee, "short": si, "lev": lv}, separators=(",", ":")).encode(), 9, mtime=0))
+            f.write(gzip.compress(json.dumps({**doc, "perps": perps, "borrow": fee, "short": si, "lev": lv, "svol": wide(sv)}, separators=(",", ":")).encode(), 9, mtime=0))
     print("%d tickers with a perpetual, %d borrow days, %d short interest reports; recent %.2f MB%s" % (len(perps), len(fee), len(si), os.path.getsize(RECENT) / 1e6, ", history %.2f MB" % (os.path.getsize(HIST) / 1e6) if os.path.exists(HIST) else ""))
 
 
