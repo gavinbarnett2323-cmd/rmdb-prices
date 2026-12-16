@@ -1,0 +1,463 @@
+# Filed money universe (2026-12-16): the 462 grouped stocks of the rotation study, one per line: TICKER<TAB>group<TAB>company
+AA	sector: Materials	Alcoa Corp
+AAOI	ai-optical	Applied Optoelectronics, Inc.
+AAPL	ai-software-platforms	Apple Inc
+ABBV	pharma-loe	AbbVie Inc.
+ABNB	travel-experience	Airbnb, Inc.
+ABT	medtech-procedures	Abbott Laboratories
+ACGL	insurance-pricing-cycle	Arch Capital Group Ltd
+ACMR	ai-semicap	ACM Research Inc
+ACN	it-services-genai	Accenture Plc Class A
+ADBE	ai-software-platforms	Adobe Inc
+ADP	sector: Industrials	Automatic Data Processing Inc
+ADSK	ai-software-platforms	Autodesk, Inc.
+AEE	regulated-ratebase	Ameren Corp
+AEIS	ai-semis-compute	AEIS
+AEM	gold-miners	Agnico Eagle Mines Limited
+AEP	regulated-ratebase	American Electric Power Inc
+AES	sector: Utilities	Aes Corp
+AFL	sector: Financials	Aflac Inc
+AFRM	sector: Financials	Affirm Holdings Inc Class A
+AIG	insurance-pricing-cycle	American International Group Inc
+AII	insurance-pricing-cycle	American Integrity Insurance Group, Inc.
+AJG	insurance-brokers	Arthur J Gallagher
+ALAB	ai-semis-compute	Astera Labs Inc
+ALB	sector: Materials	Albemarle Corp
+ALL	insurance-pricing-cycle	Allstate Corp
+ALM	sector: Materials	Almonty Industries Inc.
+ALNY	biotech-catalyst	Alnylam Pharmaceuticals Inc
+AMCR	sector: Materials	Amcor Plc
+AMD	ai-semis-compute	Advanced Micro Devices Inc
+AME	serial-acquirers	Ametek Inc
+AMP	asset-managers-flows	Ameriprise Finance Inc
+AMSC	ai-power-equipment	American Superconductor Corp
+AMT	reit-datacenter	American Tower Reit Corp
+AMZN	ai-software-platforms	Amazon.com Inc
+ANET	ai-optical	Arista Networks Inc
+AON	insurance-brokers	Aon Plc Class A
+APH	ai-optical	Amphenol Corp Class A
+APO	asset-managers-flows	Apollo Global Management, Inc.
+APP	ai-software-platforms	AppLovin Corporation
+ARES	asset-managers-flows	Ares Management Corp Class A
+ARM	ai-semis-compute	Arm Holdings plc
+ATI	aero-aftermarket	Ati Inc
+ATO	regulated-ratebase	Atmos Energy Corp
+AU	gold-miners	AngloGold Ashanti plc
+AVGO	ai-semis-compute	Broadcom Inc.
+AWK	water-infrastructure	American Water Works Inc
+AXP	sector: Financials	American Express Company
+AZO	specialty-retail-traffic	AutoZone, Inc.
+BAC	banks-nim	Bank Of America Corp
+BAM	asset-managers-flows	Brookfield Asset Management
+BCML	banks-nim	BayCom Corp
+BDX	medtech-procedures	Becton Dickinson
+BE	ai-power-merchant	Bloom Energy Corporation
+BEPC	sector: Utilities	Brookfield Renewable Corporation
+BFLY	diagnostics-labs	Butterfly Network, Inc.
+BG	food-distribution	Bunge Global Sa
+BIDU	sector: Communication	Baidu, Inc.
+BIO	life-science-tools	Bio Rad Laboratories Inc Class A
+BKNG	travel-experience	Booking Holdings Inc.
+BKR	oil-services	Baker Hughes Class A
+BLK	asset-managers-flows	Blackrock Inc
+BLX	sector: Financials	Bladex Inc (Banco Latinoamericano de Comercio Exterior)
+BMY	pharma-loe	Bristol-Myers Squibb Company
+BNY	banks-nim	Bank Of New York Mellon Corp
+BR	credit-data-oligopoly	Broadridge Financial Solutions Inc
+BRKB	sector: Financials	Berkshire Hathaway Inc Class B
+BRO	insurance-brokers	Brown & Brown, Inc.
+BSX	medtech-procedures	Boston Scientific Corp
+BURL	specialty-retail-traffic	Burlington Stores Inc
+BWXT	defense-new-tech	Bwx Technologies Inc
+BX	asset-managers-flows	Blackstone Inc
+BYRN	defense-new-tech	Byrna Technologies Inc.
+C	banks-nim	Citigroup Inc
+CAH	sector: Health Care	Cardinal Health Inc
+CARR	ai-power-equipment	Carrier Global Corp
+CASY	food-distribution	Casey's General Stores, Inc.
+CAT	automation-shortcycle	Caterpillar Inc
+CB	insurance-pricing-cycle	Chubb Limited
+CBOE	exchanges-volatility	Cboe Global Markets Inc
+CBRE	sector: Real Estate	Cbre Group Inc Class A
+CCI	reit-datacenter	Crown Castle Inc.
+CCL	travel-experience	Carnival Corporation Ltd
+CDNS	sector: Information Technology	Cadence Design Systems Inc
+CDW	ai-hardware-oem	Cdw Corp
+CEG	ai-power-merchant	Constellation Energy Corp
+CF	ag-inputs	CF Industries Holdings Inc
+CFG	banks-nim	Citizens Financial Group, Inc.
+CHCT	sector: Real Estate	Community Healthcare Trust Inc
+CHD	staples-pricing-power	Church And Dwight Inc
+CHRW	sector: Industrials	Ch Robinson Worldwide Inc
+CI	managed-care	Cigna
+CINF	insurance-pricing-cycle	Cincinnati Financial Corp
+CL	staples-pricing-power	Colgate-Palmolive
+CME	exchanges-volatility	CME Group Inc.
+CMG	restaurants-traffic	Chipotle Mexican Grill Inc
+CMI	automation-shortcycle	Cummins Inc
+CMS	regulated-ratebase	CMS Energy Corporation
+CNC	managed-care	Centene Corp
+CNP	regulated-ratebase	CenterPoint Energy, Inc.
+COF	sector: Financials	Capital One Financial Corp.
+COHR	ai-optical	Coherent Corp
+COIN	crypto-proxies	Coinbase Global Inc Class A
+COP	oil-e-and-p	ConocoPhillips
+COR	sector: Health Care	Cencora Inc
+COST	sector: Consumer Staples	Costco Wholesale Corp
+CPAY	payments-challenged	Corpay, Inc.
+CPNG	specialty-retail-traffic	Coupang Inc Class A
+CPRT	sector: Industrials	Copart Inc
+CRH	aggregates-infra-spend	Crh Public Limited Plc
+CRM	ai-software-platforms	Salesforce Inc
+CRS	aero-aftermarket	Carpenter Technology Corp
+CRSR	sector: Consumer Discretionary	Corsair Gaming, Inc.
+CRWD	cyber-platforms	Crowdstrike Holdings Inc Class A
+CSCO	sector: Information Technology	Cisco Systems Inc
+CTAS	serial-acquirers	Cintas Corp
+CTGO	gold-miners	Contango Silver & Gold Inc.
+CTSH	it-services-genai	Cognizant Technology Solutions Cor
+CTVA	ag-inputs	Corteva Inc
+CVNA	sector: Consumer Discretionary	Carvana Class A
+CVX	oil-e-and-p	Chevron Corp
+CW	defense-primes	Curtiss-Wright Corporation
+CWEN	sector: Utilities	Clearway Energy Inc Class C
+D	sector: Utilities	Dominion Energy Inc
+DASH	restaurants-traffic	Doordash Inc Class A
+DD	sector: Materials	Dupont De Nemours Inc
+DDOG	ai-software-platforms	Datadog Inc Class A
+DE	ag-inputs	Deere
+DECK	travel-experience	Deckers Outdoor Corp
+DELL	ai-hardware-oem	Dell Technologies Inc Class C
+DGX	diagnostics-labs	Quest Diagnostics Incorporated
+DHI	housing-frozen	D.R. Horton, Inc.
+DHR	life-science-tools	Danaher Corp
+DINO	sector: Energy	Hf Sinclair Corp
+DIS	media-streaming	Walt Disney
+DKL	gas-midstream	Delek Logistics Partners, LP
+DLR	reit-datacenter	Digital Realty Trust, Inc.
+DMLP	gas-midstream	DMLP
+DOV	serial-acquirers	Dover Corp
+DPC	aero-aftermarket	DPC Holdings PLC (Doncasters)
+DRI	sector: Consumer Discretionary	Darden Restaurants Inc
+DTE	regulated-ratebase	Dte Energy
+DUK	regulated-ratebase	Duke Energy Corp
+DVN	oil-e-and-p	Devon Energy Corp
+DXCM	sector: Health Care	Dexcom Inc
+EBAY	specialty-retail-traffic	Ebay Inc
+ECL	sector: Materials	Ecolab Inc
+EFX	credit-data-oligopoly	Equifax Inc.
+EIX	sector: Utilities	Edison International
+ELV	managed-care	Elevance Health
+EMR	ai-power-equipment	Emerson Electric
+ENS	sector: Industrials	EnerSys
+ENTG	ai-semicap	Entegris Inc
+EOG	oil-e-and-p	Eog Resources Inc
+EQIX	reit-datacenter	Equinix Reit Inc
+EQR	sector: Real Estate	Equity Residential Reit
+EQT	gas-midstream	Eqt Corp
+ERO	sector: Materials	Ero Copper Corp.
+ES	regulated-ratebase	Eversource Energy
+ESS	sector: Real Estate	Essex Property Trust Reit Inc
+ETN	ai-power-equipment	Eaton Plc
+ETR	sector: Utilities	Entergy Corp
+EVRG	regulated-ratebase	Evergy, Inc.
+EVTC	payments-challenged	EVERTEC, Inc.
+EW	medtech-procedures	Edwards Lifesciences Corp
+EWBC	banks-nim	East West Bancorp, Inc.
+EXC	regulated-ratebase	Exelon Corp
+EXE	sector: Energy	Expand Energy Corp
+EXPE	travel-experience	Expedia Group Inc
+EXR	sector: Real Estate	Extra Space Storage Reit Inc
+FANG	oil-e-and-p	Diamondback Energy Inc
+FCNCA	banks-nim	First Citizens BancShares, Inc.
+FCX	sector: Materials	Freeport Mcmoran Inc
+FE	regulated-ratebase	Firstenergy Corp
+FFIV	ai-optical	F5 Inc
+FICO	credit-data-oligopoly	Fair Isaac Corp
+FITB	banks-nim	Fifth Third Bancorp
+FLEX	ai-hardware-oem	Flex Ltd
+FLUT	sector: Consumer Discretionary	Flutter Entertainment Plc
+FNV	gold-miners	Franco-Nevada Corp.
+FSLR	sector: Information Technology	First Solar Inc
+FTI	oil-services	TechnipFMC plc
+FTNT	sector: Information Technology	Fortinet Inc
+FTV	serial-acquirers	Fortive Corp
+FWONK	media-streaming	Liberty Media Formula One Series C
+GBFH	banks-nim	GBank Financial Holdings Inc.
+GD	defense-primes	General Dynamics Corp
+GE	aero-aftermarket	GE Aerospace
+GEHC	sector: Health Care	Ge Healthcare Technologies Inc
+GEV	ai-power-equipment	Ge Vernova Inc
+GILD	biotech-commercial	Gilead Sciences Inc
+GIS	sector: Consumer Staples	General Mills Inc
+GKOS	biotech-commercial	Glaukos Corp
+GM	sector: Consumer Discretionary	General Motors
+GOLD	gold-miners	Barrick Mining Corporation
+GOOG	sector: Communication	Alphabet Inc Class C
+GOOGL	ai-software-platforms	Alphabet Inc.
+GRMN	sector: Consumer Discretionary	Garmin Ltd
+GWRS	sector: Utilities	Global Water Resources, Inc.
+HAL	oil-services	Halliburton
+HBAN	banks-nim	Huntington Bancshares Inc
+HD	housing-frozen	Home Depot Inc
+HEIA	aero-aftermarket	Heico Corp Class A
+HIG	insurance-pricing-cycle	Hartford Insurance Group Inc
+HII	sector: Industrials	Huntington Ingalls Industries Inc
+HLT	travel-experience	Hilton Worldwide Holdings Inc
+HON	serial-acquirers	Honeywell International Inc
+HOOD	crypto-proxies	Robinhood Markets Inc Class A
+HPQ	ai-hardware-oem	Hp Inc
+HST	reit-retail-net-lease	Host Hotels & Resorts Reit Inc
+HSY	sector: Consumer Staples	Hershey Foods
+HUBB	ai-power-equipment	Hubbell Inc
+HURN	it-services-genai	Huron Consulting Group
+HWM	aero-aftermarket	Howmet Aerospace Inc
+IBKR	banks-nim	Interactive Brokers Group Inc
+IBM	it-services-genai	International Business Machines Co
+ICE	exchanges-volatility	Intercontinental Exchange Inc
+ICFI	sector: Industrials	ICF International, Inc.
+IDA	regulated-ratebase	Idacorp Inc
+IDXX	diagnostics-labs	Idexx Laboratories Inc
+IEX	serial-acquirers	Idex Corp
+ILMN	life-science-tools	Illumina Inc
+INCY	pharma-loe	Incyte Corp
+INTU	ai-software-platforms	Intuit Inc
+INVH	sector: Real Estate	Invitation Homes Inc.
+IQV	sector: Health Care	Iqvia Holdings Inc
+IR	serial-acquirers	Ingersoll Rand Inc
+IRM	sector: Real Estate	Iron Mountain Inc
+ISRG	medtech-procedures	Intuitive Surgical
+ISTR	banks-nim	Investar Holding Corporation
+ITW	serial-acquirers	Illinois Tool Inc
+JBL	ai-hardware-oem	Jabil Inc
+JNJ	pharma-loe	Johnson & Johnson
+JPM	banks-nim	Jpmorgan Chase & Co
+KDP	sector: Consumer Staples	Keurig Dr Pepper Inc
+KEY	banks-nim	Keycorp
+KEYS	sector: Information Technology	Keysight Technologies Inc
+KHC	sector: Consumer Staples	Kraft Heinz
+KIM	reit-retail-net-lease	Kimco Realty Corp
+KKR	asset-managers-flows	KKR & Co. Inc.
+KLAC	ai-semicap	Kla Corp
+KMI	gas-midstream	Kinder Morgan Inc
+KO	staples-pricing-power	Coca-Cola
+KR	food-distribution	Kroger
+KTOS	defense-new-tech	Kratos Defense & Security Solutions Inc
+KVUE	staples-pricing-power	Kenvue Inc
+LEN	housing-frozen	Lennar Corporation
+LH	diagnostics-labs	Labcorp Holdings Inc
+LHX	defense-primes	L3Harris Technologies Inc
+LIN	sector: Materials	Linde plc
+LITE	ai-optical	Lumentum Holdings Inc
+LLY	sector: Health Care	Eli Lilly
+LMT	defense-primes	Lockheed Martin Corp
+LNG	gas-midstream	Cheniere Energy Inc
+LNT	regulated-ratebase	Alliant Energy Corp
+LOW	housing-frozen	Lowes Companies Inc
+LPLA	ibank-capital-markets	Lpl Financial Holdings Inc
+LRCX	ai-semicap	Lam Research Corp
+LSCC	sector: Information Technology	Lattice Semiconductor Corporation
+LTC	sector: Real Estate	LTC Properties, Inc.
+LUV	sector: Industrials	Southwest Airlines
+LYB	sector: Materials	Lyondellbasell Industries Class A
+MA	sector: Financials	Mastercard Inc Class A
+MCD	restaurants-traffic	Mcdonalds Corp
+MCK	sector: Health Care	Mckesson Corp
+MCO	exchanges-volatility	Moodys Corp
+MDB	ai-software-platforms	Mongodb Inc Class A
+MDT	medtech-procedures	Medtronic Plc
+MELI	sector: Consumer Discretionary	MercadoLibre Inc
+MET	sector: Financials	Metlife Inc
+META	ai-software-platforms	Meta Platforms Inc Class A
+MKL	banks-nim	Markel Group Inc
+MLM	aggregates-infra-spend	Martin Marietta Materials Inc
+MNST	staples-pricing-power	Monster Beverage Corp
+MOBI	medtech-procedures	Mobia Medical, Inc.
+MPC	sector: Energy	Marathon Petroleum Corp
+MRNA	biotech-catalyst	Moderna Inc
+MRSH	insurance-pricing-cycle	Marsh & McLennan Companies, Inc.
+MRVL	ai-semis-compute	Marvell Technology Inc
+MS	ibank-capital-markets	Morgan Stanley
+MSCI	exchanges-volatility	Msci Inc
+MSFT	ai-software-platforms	Microsoft Corp
+MSI	sector: Information Technology	Motorola Solutions Inc
+MSTR	crypto-proxies	Strategy Inc Class A
+MTB	banks-nim	M&T Bank Corp
+MTD	diagnostics-labs	Mettler Toledo Inc
+MTSI	ai-optical	Macom Technology Solutions Inc
+MTZ	ai-power-equipment	Mastec Inc
+MU	ai-semis-compute	Micron Technology Inc
+NBBK	banks-nim	NB Bancorp, Inc.
+NBIS	ai-semis-compute	Nebius Group N.V.
+NDAQ	exchanges-volatility	Nasdaq Inc
+NEE	sector: Utilities	Nextera Energy Inc
+NEM	gold-miners	Newmont
+NET	ai-software-platforms	Cloudflare Inc Class A
+NFG	sector: Utilities	National Fuel Gas
+NFLX	media-streaming	Netflix Inc
+NI	regulated-ratebase	Nisource Inc
+NOC	defense-primes	Northrop Grumman Corp
+NOW	ai-software-platforms	Servicenow Inc
+NRG	ai-power-merchant	Nrg Energy Inc
+NSC	sector: Industrials	Norfolk Southern Corp
+NTAP	ai-hardware-oem	Netapp Inc
+NTR	ag-inputs	Nutrien Ltd
+NU	banks-nim	Nu Holdings Class A
+NVCR	biotech-catalyst	NovoCure Limited
+NVDA	ai-semis-compute	Nvidia Corp
+NVR	housing-frozen	Nvr Inc
+NVT	ai-power-equipment	Nvent Electric Plc
+NWBI	banks-nim	Northwest Bancshares, Inc.
+O	reit-retail-net-lease	Realty Income Reit Corp
+OGE	regulated-ratebase	Oge Energy Corp
+OKE	gas-midstream	Oneok Inc
+OKTA	cyber-platforms	Okta, Inc.
+OMDA	biotech-catalyst	Omada Health Inc
+ON	sector: Information Technology	On Semiconductor Corp
+ORCL	ai-software-platforms	Oracle Corp
+OTIS	automation-shortcycle	Otis Worldwide Corporation
+OVV	oil-e-and-p	Ovintiv Inc
+P	ai-hardware-oem	Everpure Inc Class A
+PAM	oil-e-and-p	Pampa Energia S.A.
+PANW	cyber-platforms	Palo Alto Networks Inc
+PAY	payments-challenged	Paymentus Holdings, Inc.
+PAYX	sector: Industrials	Paychex Inc
+PCAR	automation-shortcycle	Paccar Inc
+PEG	ai-power-merchant	Public Service Enterprise Group In
+PEP	staples-pricing-power	Pepsico Inc
+PFG	banks-nim	Principal Financial Group Inc
+PG	staples-pricing-power	Procter & Gamble
+PGR	insurance-pricing-cycle	Progressive Corp
+PHM	housing-frozen	Pultegroup Inc
+PKG	sector: Materials	Packaging Corp Of America
+PL	sector: Information Technology	Planet Labs PBC
+PLD	sector: Real Estate	Prologis Reit Inc
+PLTR	ai-software-platforms	Palantir Technologies Inc Class A
+PNC	banks-nim	Pnc Financial Services Group Inc
+PNW	regulated-ratebase	Pinnacle West Corp
+POWL	ai-power-equipment	Powell Industries
+PPG	sector: Materials	Ppg Industries Inc
+PPL	regulated-ratebase	Ppl Corp
+PRU	sector: Financials	Prudential Financial Inc
+PSA	sector: Real Estate	Public Storage Reit
+PWR	ai-power-equipment	Quanta Services Inc
+PYPL	payments-challenged	Paypal Holdings Inc
+Q	ai-semis-compute	Qnity Electronics, Inc.
+QCOM	sector: Information Technology	Qualcomm Inc
+QNST	sector: Communication	QuinStreet, Inc.
+QSR	restaurants-traffic	Restaurants Brands International
+RBC	serial-acquirers	Rbc Bearings Inc
+RBKB	banks-nim	Rhinebeck Bancorp, Inc.
+RBLX	sector: Communication	Roblox Corp Class A
+RCL	travel-experience	Royal Caribbean Group Ltd
+RDDT	sector: Communication	Reddit Inc Class A
+REGN	biotech-catalyst	Regeneron Pharmaceuticals Inc
+RF	banks-nim	Regions Financial Corp
+RGLD	gold-miners	Royal Gold Inc
+RJF	ibank-capital-markets	Raymond James Inc
+RKLB	sector: Industrials	Rocket Lab Corp
+RMD	sector: Health Care	ResMed Inc.
+ROCK	housing-frozen	Gibraltar Industries, Inc.
+ROK	automation-shortcycle	Rockwell Automation Inc
+ROP	serial-acquirers	Roper Technologies Inc
+RPRX	biotech-commercial	Royalty Pharma Plc Class A
+RS	sector: Materials	Reliance Steel & Aluminum
+RSG	sector: Industrials	Republic Services Inc
+RTX	defense-primes	Rtx Corp
+SBAC	reit-datacenter	Sba Communications Reit Corp
+SCHW	ibank-capital-markets	Charles Schwab Corp
+SLB	oil-services	Slb Nv
+SM	oil-e-and-p	SM Energy Co
+SNA	automation-shortcycle	Snap On Inc
+SNDK	ai-semis-compute	Sandisk Corp
+SNOW	ai-software-platforms	Snowflake Inc
+SNPS	sector: Information Technology	Synopsys Inc
+SNX	ai-hardware-oem	Td Synnex Corp
+SO	regulated-ratebase	Southern
+SOFI	banks-nim	Sofi Technologies Inc
+SPCX	ai-semis-compute	Space Exploration Technologies
+SPG	reit-retail-net-lease	Simon Property Group Reit Inc
+SPGI	exchanges-volatility	S&P Global Inc
+SPOT	media-streaming	Spotify Technology Sa
+SRE	regulated-ratebase	Sempra
+STE	medtech-procedures	Steris
+STX	sector: Information Technology	Seagate Technology Holdings plc
+STZ	sector: Consumer Staples	Constellation Brands Inc Class A
+SW	sector: Materials	Smurfit Westrock Plc
+SYF	sector: Financials	Synchrony Financial
+SYK	medtech-procedures	Stryker Corp
+SYY	food-distribution	Sysco Corp
+T	sector: Communication	At&T Inc
+TDG	aero-aftermarket	Transdigm Group Inc
+TDY	serial-acquirers	Teledyne Technologies Incorporated
+TFC	banks-nim	Truist Financial Corp
+TGT	specialty-retail-traffic	Target Corp
+TJX	specialty-retail-traffic	Tjx Inc
+TLN	ai-power-merchant	Talen Energy Corp
+TMO	life-science-tools	Thermo Fisher Scientific Inc
+TMUS	sector: Communication	T Mobile Us Inc
+TPL	oil-e-and-p	Texas Pacific Land Corp
+TPR	sector: Consumer Discretionary	Tapestry, Inc.
+TRGP	gas-midstream	Targa Resources Corp
+TROW	asset-managers-flows	T Rowe Price Group Inc
+TRV	insurance-pricing-cycle	Travelers Companies Inc
+TSCO	specialty-retail-traffic	Tractor Supply
+TSEM	ai-optical	Tower Semiconductor Ltd
+TSLA	sector: Consumer Discretionary	Tesla Inc
+TSM	ai-semis-compute	Taiwan Semiconductor Mfg (ADR)
+TT	ai-power-equipment	Trane Technologies Plc
+TTI	sector: Energy	TETRA Technologies Inc
+TTWO	sector: Communication	Take Two Interactive Software Inc
+TVTX	biotech-commercial	Travere Therapeutics, Inc.
+TWST	sector: Health Care	Twist Bioscience Corporation
+TXG	diagnostics-labs	10x Genomics, Inc.
+UBCP	banks-nim	United Bancorp, Inc. /OH/
+UBER	sector: Industrials	Uber Technologies Inc
+ULTA	specialty-retail-traffic	Ulta Beauty Inc
+UMAC	defense-new-tech	Unusual Machines, Inc.
+UNH	managed-care	Unitedhealth Group Inc
+UNP	sector: Industrials	Union Pacific Corp
+UPS	sector: Industrials	United Parcel Service Inc Class B
+URI	automation-shortcycle	United Rentals Inc
+USB	banks-nim	Us Bancorp
+USFD	food-distribution	Us Foods Holding Corp
+UTHR	biotech-commercial	United Therapeutics Corp
+UUUU	sector: Materials	Energy Fuels Inc
+V	sector: Financials	Visa Inc Class A
+VECO	ai-semicap	Veeco Instruments Inc.
+VEEV	sector: Health Care	Veeva Systems Inc Class A
+VICI	reit-retail-net-lease	Vici Properties Inc.
+VLTO	water-infrastructure	Veralto Corp
+VMC	aggregates-infra-spend	Vulcan Materials
+VRSK	credit-data-oligopoly	Verisk Analytics Inc
+VRSN	cyber-platforms	Verisign Inc
+VRT	ai-power-equipment	Vertiv Holdings Co
+VRTX	biotech-commercial	Vertex Pharmaceuticals Inc
+VST	ai-power-merchant	Vistra Corp
+VTR	sector: Real Estate	Ventas Reit Inc
+VVX	sector: Industrials	V2X, Inc.
+VZ	sector: Communication	Verizon Communications Inc
+WCC	ai-power-equipment	Wesco International Inc
+WDAY	ai-software-platforms	Workday, Inc.
+WDC	ai-semis-compute	Western Digital Corp
+WEC	regulated-ratebase	Wec Energy Group Inc
+WFC	banks-nim	Wells Fargo & Company
+WMB	gas-midstream	Williams Inc
+WMT	sector: Consumer Staples	Walmart Inc
+WPC	reit-retail-net-lease	W. P. Carey Reit Inc
+WPM	gold-miners	Wheaton Precious Metals Corp
+WSM	specialty-retail-traffic	Williams Sonoma Inc
+WST	life-science-tools	West Pharmaceutical Services Inc
+WTRG	water-infrastructure	Essential Utilities Inc
+WTW	insurance-brokers	Willis Towers Watson Plc
+WWD	aero-aftermarket	Woodward Inc
+WY	aggregates-infra-spend	Weyerhaeuser Reit
+XOM	oil-e-and-p	Exxon Mobil Corp
+XPO	sector: Industrials	Xpo Inc
+XRN	housing-frozen	Chiron Real Estate Inc.
+XYL	water-infrastructure	Xylem Inc
+XYZ	crypto-proxies	Block Inc Class A
+YUM	restaurants-traffic	Yum Brands Inc
+ZBH	medtech-procedures	Zimmer Biomet Holdings Inc
+ZM	ai-software-platforms	Zoom Communications Inc Class A
+ZTS	pharma-loe	Zoetis Inc Class A
