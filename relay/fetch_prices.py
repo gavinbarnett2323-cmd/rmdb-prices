@@ -134,45 +134,15 @@ def _rows(df, n=3):
 
 
 def _diag():
-    """What Yahoo is handing this runner for SPY right now, by four roads (2026-12-16: Tuesday's bar came back with a
-    Low and a High but no Close for 14 hours while Yahoo's own page showed 688.57). Never fatal."""
-    import platform
-    now = datetime.datetime.now(datetime.timezone.utc)
-    _notice("diag0 versions", "yfinance %s pandas %s python %s utc %s session_now %s" % (getattr(yf, "__version__", "?"), pd.__version__, platform.python_version(), now.strftime("%Y-%m-%d %H:%M"), _session_now()))
+    """One standing notice per run: what Yahoo hands this runner for SPY and ^VIX, last three daily bars. On 2026-12-15
+    Tuesday's bar came back with a Low and a High but no Close from the bell until the next morning, while Yahoo's own
+    page showed 688.57; the full four road check that found it is in git (5314116). Never fatal."""
     try:
-        df = yf.download(["SPY", "^VIX", "TSLA"], period="5d", interval="1d", progress=False, threads=True, auto_adjust=False)
-        _notice("diag1 download batch SPY", _rows(df.xs("SPY", axis=1, level=1)) if isinstance(df.columns, pd.MultiIndex) else _rows(df))
-        _notice("diag1 download batch VIX", _rows(df.xs("^VIX", axis=1, level=1)) if isinstance(df.columns, pd.MultiIndex) else "n/a")
+        df = yf.download(["SPY", "^VIX"], period="5d", interval="1d", progress=False, threads=True, auto_adjust=False)
+        _notice("yahoo SPY", "yfinance %s | %s" % (getattr(yf, "__version__", "?"), _rows(df.xs("SPY", axis=1, level=1)[["Close", "High", "Low"]])))
+        _notice("yahoo VIX", _rows(df.xs("^VIX", axis=1, level=1)[["Close", "High", "Low"]]))
     except Exception as e:
-        _notice("diag1 download batch", "ERR %r" % e)
-    try:
-        _notice("diag2 Ticker.history period5d", _rows(yf.Ticker("SPY").history(period="5d", interval="1d", auto_adjust=False)))
-    except Exception as e:
-        _notice("diag2 Ticker.history period5d", "ERR %r" % e)
-    try:
-        st = (now - datetime.timedelta(days=9)).strftime("%Y-%m-%d")
-        _notice("diag3 Ticker.history start", _rows(yf.Ticker("SPY").history(start=st, interval="1d", auto_adjust=False)))
-    except Exception as e:
-        _notice("diag3 Ticker.history start", "ERR %r" % e)
-    try:
-        url = "https://query1.finance.yahoo.com/v8/finance/chart/SPY?range=5d&interval=1d"
-        try:
-            from curl_cffi import requests as _rq
-            js = _rq.get(url, impersonate="chrome", timeout=25).json()
-        except Exception:
-            import urllib.request as _u
-            js = json.loads(_u.urlopen(_u.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=25).read())
-        r0 = js["chart"]["result"][0]; q = r0["indicators"]["quote"][0]; m = r0.get("meta", {})
-        ts = [datetime.datetime.fromtimestamp(t, datetime.timezone.utc).strftime("%m-%d %H:%M") for t in r0.get("timestamp", [])]
-        _notice("diag4 raw chart", "ts %s close %s high %s low %s vol %s | meta regularMarketPrice %s regularMarketTime %s previousClose %s chartPreviousClose %s tradingPeriod %s" % (
-            ts, q.get("close"), q.get("high"), q.get("low"), q.get("volume"), m.get("regularMarketPrice"), m.get("regularMarketTime"), m.get("previousClose"), m.get("chartPreviousClose"), (m.get("currentTradingPeriod") or {}).get("regular")))
-    except Exception as e:
-        _notice("diag4 raw chart", "ERR %r" % e)
-    try:
-        fi = yf.Ticker("SPY").fast_info
-        _notice("diag5 fast_info", {k: fi.get(k) for k in ("lastPrice", "previousClose", "regularMarketPreviousClose", "dayHigh", "dayLow", "open")})
-    except Exception as e:
-        _notice("diag5 fast_info", "ERR %r" % e)
+        _notice("yahoo SPY", "ERR %r" % e)
 
 
 def main():
@@ -238,6 +208,7 @@ def main():
     for f in fresh.values():
         bars[f.get("bar")] = bars.get(f.get("bar"), 0) + 1
     print("  sessions priced this run: %s" % ", ".join("%s x%d" % (b, n) for b, n in sorted(bars.items(), key=lambda kv: str(kv[0]))), flush=True)
+    _notice("sessions priced", ", ".join("%s x%d" % (b, n) for b, n in sorted(bars.items(), key=lambda kv: str(kv[0]))) + " | fresh %d of %d" % (len(fresh), len(tk)))
 
     never = [t for t in tk if t not in fresh and t not in last_good]
     print("relay(yfinance): %d fresh + %d carried = %d/%d published as of %s | never-priced(%d): %s"
