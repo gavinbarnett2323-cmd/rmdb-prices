@@ -1,0 +1,41 @@
+# Ticker funding relay (2026-12-16): the funding rate of stock perpetuals (Hyperliquid, Binance, Bitget, Gate), the broker borrow fee, FINRA short
+# interest and trading in leveraged funds, for every ticker on the Charts page. Once a day after the US close. A push or a run by hand also rewrites the full history
+# file (about an hour the first time, because Hyperliquid limits how fast its history can be read). Writes relay/ticker_funding_recent.json
+# and relay/ticker_funding_history.json.gz. Public data, no keys, display only.
+name: ticker-funding-relay
+on:
+  schedule:
+    - cron: "22 0 * * *"
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - "relay/fetch_ticker_funding.py"
+      - ".github/workflows/ticker_funding.yml"
+permissions:
+  contents: write
+concurrency:
+  group: ticker-funding-relay
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Fetch (public sources, no key)
+        env:
+          FULL: ${{ github.event_name != 'schedule' && '1' || '0' }}
+        run: |
+          pip install --quiet requests yfinance pandas
+          python3 relay/fetch_ticker_funding.py
+      - name: Commit
+        run: |
+          git config user.name  "ticker-funding-relay-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add relay/ticker_funding_recent.json relay/ticker_funding_history.json.gz
+          git diff --staged --quiet && echo "nothing to commit" && exit 0
+          git commit -m "ticker funding $(date -u +%F\ %H:%M)"
+          for i in 1 2 3 4 5; do git pull --rebase --autostash origin main && git push && break || sleep 5; done
