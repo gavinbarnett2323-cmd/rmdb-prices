@@ -118,11 +118,72 @@ def _fetch_batch(ysyms):
     return {}
 
 
+def _notice(title, msg):
+    """One GitHub Actions notice (readable later through the check run's annotations, since the run log's host is
+    not reachable from the vault). Single line, capped."""
+    m = str(msg).replace("%", "%25").replace("\r", " ").replace("\n", " | ")[:3000]
+    print("::notice title=%s::%s" % (title, m), flush=True)
+
+
+def _rows(df, n=3):
+    try:
+        d = df.tail(n)
+        return "; ".join("%s -> %s" % (repr(ix), {str(c): (None if pd.isna(v) else round(float(v), 4)) for c, v in row.items()}) for ix, row in d.iterrows())
+    except Exception as e:
+        return "rows ERR %r" % e
+
+
+def _diag():
+    """What Yahoo is handing this runner for SPY right now, by four roads (2026-12-16: Tuesday's bar came back with a
+    Low and a High but no Close for 14 hours while Yahoo's own page showed 688.57). Never fatal."""
+    import platform
+    now = datetime.datetime.now(datetime.timezone.utc)
+    _notice("diag0 versions", "yfinance %s pandas %s python %s utc %s session_now %s" % (getattr(yf, "__version__", "?"), pd.__version__, platform.python_version(), now.strftime("%Y-%m-%d %H:%M"), _session_now()))
+    try:
+        df = yf.download(["SPY", "^VIX", "TSLA"], period="5d", interval="1d", progress=False, threads=True, auto_adjust=False)
+        _notice("diag1 download batch SPY", _rows(df.xs("SPY", axis=1, level=1)) if isinstance(df.columns, pd.MultiIndex) else _rows(df))
+        _notice("diag1 download batch VIX", _rows(df.xs("^VIX", axis=1, level=1)) if isinstance(df.columns, pd.MultiIndex) else "n/a")
+    except Exception as e:
+        _notice("diag1 download batch", "ERR %r" % e)
+    try:
+        _notice("diag2 Ticker.history period5d", _rows(yf.Ticker("SPY").history(period="5d", interval="1d", auto_adjust=False)))
+    except Exception as e:
+        _notice("diag2 Ticker.history period5d", "ERR %r" % e)
+    try:
+        st = (now - datetime.timedelta(days=9)).strftime("%Y-%m-%d")
+        _notice("diag3 Ticker.history start", _rows(yf.Ticker("SPY").history(start=st, interval="1d", auto_adjust=False)))
+    except Exception as e:
+        _notice("diag3 Ticker.history start", "ERR %r" % e)
+    try:
+        url = "https://query1.finance.yahoo.com/v8/finance/chart/SPY?range=5d&interval=1d"
+        try:
+            from curl_cffi import requests as _rq
+            js = _rq.get(url, impersonate="chrome", timeout=25).json()
+        except Exception:
+            import urllib.request as _u
+            js = json.loads(_u.urlopen(_u.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=25).read())
+        r0 = js["chart"]["result"][0]; q = r0["indicators"]["quote"][0]; m = r0.get("meta", {})
+        ts = [datetime.datetime.fromtimestamp(t, datetime.timezone.utc).strftime("%m-%d %H:%M") for t in r0.get("timestamp", [])]
+        _notice("diag4 raw chart", "ts %s close %s high %s low %s vol %s | meta regularMarketPrice %s regularMarketTime %s previousClose %s chartPreviousClose %s tradingPeriod %s" % (
+            ts, q.get("close"), q.get("high"), q.get("low"), q.get("volume"), m.get("regularMarketPrice"), m.get("regularMarketTime"), m.get("previousClose"), m.get("chartPreviousClose"), (m.get("currentTradingPeriod") or {}).get("regular")))
+    except Exception as e:
+        _notice("diag4 raw chart", "ERR %r" % e)
+    try:
+        fi = yf.Ticker("SPY").fast_info
+        _notice("diag5 fast_info", {k: fi.get(k) for k in ("lastPrice", "previousClose", "regularMarketPreviousClose", "dayHigh", "dayLow", "open")})
+    except Exception as e:
+        _notice("diag5 fast_info", "ERR %r" % e)
+
+
 def main():
     tk = [l.strip().upper() for l in open(os.path.join(HERE, "tickers.txt"))
           if l.strip() and not l.startswith("#")]
     asof = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     last_good = _load_last_good()
+    try:
+        _diag()
+    except Exception as _e:
+        print("diag failed (never fatal): %r" % _e, flush=True)
     print("yfinance", getattr(yf, "__version__", "?"), "| fetching", len(tk),
           "tickers in batches of", BATCH, "| last-good has", len(last_good), "names", flush=True)
 
