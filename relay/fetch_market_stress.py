@@ -27,7 +27,8 @@ import yfinance as yf
 HERE = os.path.dirname(os.path.abspath(__file__))
 RECENT, HIST = os.path.join(HERE, "market_stress_recent.json"), os.path.join(HERE, "market_stress_history.json.gz")
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"}
-SYMS = ["ES=F", "^GSPC", "^SP500TR", "NQ=F", "^NDX", "^XNDX", "^IRX", "^VIX", "^VIX3M", "^VIX9D"]
+SYMS = ["ES=F", "^GSPC", "^SP500TR", "NQ=F", "^NDX", "^IRX", "^VIX", "^VIX3M", "^VIX9D"]
+NEED = {"ES=F", "^GSPC", "^SP500TR", "^IRX", "^VIX"}
 KEEP, WEEKS, PC_DAYS = 160, 80, 14
 num = lambda x, nd=6: (lambda v: round(v, nd) if math.isfinite(v) else None)(float(x)) if x is not None and str(x) not in ("", "nan", "None") else None
 
@@ -51,7 +52,9 @@ def yahoo():
                 print(s, type(e).__name__, str(e)[:120], flush=True)
             time.sleep(2 + 3 * a)
         if df is None or not len(df):
-            raise RuntimeError("no bars for " + s)
+            if s in NEED:
+                raise RuntimeError("no bars for " + s)
+            print("yahoo", s, "no bars, left out", flush=True); continue
         df = df.dropna(subset=["Close"])
         d = [x.strftime("%Y-%m-%d") for x in pd.DatetimeIndex(df.index).tz_localize(None)]
         c = [num(x, 4) for x in df["Close"]]
