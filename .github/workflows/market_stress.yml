@@ -1,0 +1,41 @@
+# Stock market stress relay (2026-12-16): S&P 500 futures financing inputs, VIX curve, put/call, CFTC and AAII positioning, SPY shares.
+# Two runs after each session (the CFTC report lands Friday afternoon, the put/call page in the evening). A push or a run by hand also
+# rewrites the full history file. Writes relay/market_stress_recent.json and relay/market_stress_history.json.gz. Display only.
+name: market-stress-relay
+on:
+  schedule:
+    - cron: "52 23 * * 1-5"
+    - cron: "52 3 * * 2-6"
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - "relay/fetch_market_stress.py"
+      - ".github/workflows/market_stress.yml"
+permissions:
+  contents: write
+concurrency:
+  group: market-stress-relay
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Fetch (public sources, no key)
+        env:
+          FULL: ${{ github.event_name != 'schedule' && '1' || '0' }}
+        run: |
+          pip install --quiet yfinance pandas requests openpyxl xlrd
+          python3 relay/fetch_market_stress.py
+      - name: Commit
+        run: |
+          git config user.name  "market-stress-relay-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add relay/market_stress_recent.json relay/market_stress_history.json.gz
+          git diff --staged --quiet && echo "nothing to commit" && exit 0
+          git commit -m "market stress $(date -u +%F\ %H:%M)"
+          for i in 1 2 3 4 5; do git pull --rebase --autostash origin main && git push && break || sleep 5; done
