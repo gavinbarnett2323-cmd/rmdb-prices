@@ -1,0 +1,74 @@
+# Filed money data job (2026-12-16). Gavin: "yes add that as a job on rmdb".
+# Runs relay/research_filed.py for the stocks in relay/filed_universe.txt: SEC insider transactions (Forms 3, 4, 5 data
+# sets), FINRA daily short sale volume, SEC filing lists and XBRL facts (share counts, buybacks, earnings), and Yahoo's
+# earnings calendar. Output goes to the ORPHAN branch research-filed (folder data/, one commit, replaced each run),
+# never to main, so the daily relays' checkouts stay small. Nothing on the decision path reads it.
+# Runs when the script, the list or this file changes, by hand, and every Saturday. A rerun only downloads what is new.
+name: research-filed
+on:
+  workflow_dispatch:
+    inputs:
+      blocks:
+        description: "blocks to run, comma separated (insider,shortvol,company,earnings; shortint is off unless named)"
+        default: ""
+      limit:
+        description: "only the first N tickers, published to smoke/ instead of data/ (0 = all)"
+        default: "0"
+  push:
+    branches: [main]
+    paths:
+      - "relay/research_filed.py"
+      - "relay/filed_universe.txt"
+      - ".github/workflows/research_filed.yml"
+  schedule:
+    - cron: "17 9 * * 6"
+permissions:
+  contents: write
+concurrency:
+  group: research-filed
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      SEC_UA: ${{ secrets.SEC_UA }}
+      BLOCKS: ${{ github.event.inputs.blocks || '' }}
+      LIMIT: ${{ github.event.inputs.limit || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install
+        run: pip install --quiet requests yfinance pandas lxml
+      - name: Fetch the last run
+        run: |
+          cd "$RUNNER_TEMP"
+          REPO="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          mkdir -p prev/data out
+          if git clone -q --depth 1 --branch research-filed "$REPO" prevrepo 2>/dev/null; then
+            [ -d prevrepo/data ] && cp -r prevrepo/data/. prev/data/ || true
+            echo "last run found: $(ls prev/data | wc -l) entries"
+          else echo "no research-filed branch yet"; fi
+      - name: Pull the data
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          P="$RUNNER_TEMP/prev/data"; if [ "$LIMIT" != "0" ]; then P="$RUNNER_TEMP/none"; fi
+          python3 -u relay/research_filed.py "$RUNNER_TEMP/out" "$P" 2>&1 | tee "$RUNNER_TEMP/out/log.txt"
+          echo "exit=$?" >> "$RUNNER_TEMP/out/log.txt"
+      - name: Publish to the research-filed branch
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP"
+          DEST=data; if [ "$LIMIT" != "0" ]; then DEST=smoke; fi
+          git config --global user.name "research-filed-bot"
+          git config --global user.email "actions@users.noreply.github.com"
+          REPO="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          mkdir pub && cd pub && git init -q -b research-filed && git remote add origin "$REPO"
+          if [ "$DEST" = "smoke" ]; then mkdir -p data && cp -r ../prev/data/. data/ 2>/dev/null || true; mkdir -p smoke && cp -r ../out/. smoke/
+          else mkdir -p data && cp -r ../prev/data/. data/ 2>/dev/null || true; cp -r ../out/. data/; fi
+          date -u +%FT%TZ > "$DEST/DONE"
+          du -sh . ; find . -type f -not -path "./.git/*" -size +40M -exec ls -la {} \;
+          git add -A && git commit -q -m "research-filed $DEST $(date -u +%F' '%H:%M)"
+          git push -q -f origin research-filed
