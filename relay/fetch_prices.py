@@ -21,6 +21,14 @@ touched the resting limit, only that the last price it saw was above it). yfinan
 already returns Low/High columns at zero extra API cost — this just keeps them instead of discarding them.
 Every ticker now carries {price, low, high, asof} so sweep_prices.py can answer "did today's range cross
 a resting limit or buy_trigger" retroactively, without any additional fetch or usage.
+BAR-ANCHORED STAMPS 2026-12-15. GitHub ran this relay's cron 15 to 18 hours late (the 12/14 evening runs fired
+mid-session on 12/15), and on the evening of 12/15 Yahoo's daily bar for that day came back with Low/High but a
+NaN Close. The old code took `closes.ffill().iloc[-1]` (so the 12/14 close) beside the LAST row's low/high (the
+12/15 range) and stamped both with the fetch time: 1,161 of 1,163 names carried Monday's close under Tuesday's
+date, some outside their own low/high. Now price, low and high all come from ONE row, the last row with a real
+close that is a FINISHED session (a bar dated today on the Eastern clock while the cash session is still open is
+partial and skipped: the relay is end of day by design), and `asof` is that bar's own session ("YYYY-MM-DD 21:00
+UTC", which sweep_prices._asof_day reads back as that date). `fetched` carries the runner's clock.
 """
 import json, os, datetime, sys, time
 import yfinance as yf
@@ -52,6 +60,16 @@ def _load_last_good():
         return {}
 
 
+def _session_now():
+    """(today on the US/Eastern clock, cash session still open?). 16:10 leaves the closing print time to land."""
+    try:
+        from zoneinfo import ZoneInfo
+        n = datetime.datetime.now(ZoneInfo("America/New_York"))
+    except Exception:
+        n = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=5)
+    return n.date(), (n.weekday() < 5 and n.time() < datetime.time(16, 10))
+
+
 def _fetch_batch(ysyms):
     """Return {yahoo_symbol: {"price","low","high"}} for one batch, with retries. {} on total failure.
     Close/Low/High all come off the SAME yf.download call — pulling all three costs nothing extra."""
@@ -69,24 +87,25 @@ def _fetch_batch(ysyms):
                 highs = df[["High"]].rename(columns={"High": ysyms[0]})
             else:
                 closes = df; lows = df; highs = df
-            last_c = closes.ffill().iloc[-1]
-            # Low/High are NOT ffilled — a forward-filled range would fabricate a touch that never happened
-            # on a day the feed actually had data. Only the SAME (freshest) row's low/high is trusted; a
-            # missing row for that symbol just means no range this run (falls through to carry-forward).
-            last_l = lows.iloc[-1] if not lows.empty else None
-            last_h = highs.iloc[-1] if not highs.empty else None
+            # ONE row per symbol (2026-12-15): the last row with a real close that is a finished session. Never a
+            # forward-filled close beside another day's range, never today's bar while the session is open.
+            today_et, open_now = _session_now()
             out = {}
             for ys in ysyms:
                 try:
-                    v = last_c.get(ys)
-                    if v is None or not pd.notna(v):
+                    col = closes[ys].dropna()
+                    if open_now and len(col) and pd.Timestamp(col.index[-1]).date() >= today_et:
+                        col = col.iloc[:-1]
+                    if not len(col):
                         continue
-                    lo = last_l.get(ys) if last_l is not None else None
-                    hi = last_h.get(ys) if last_h is not None else None
+                    ix = col.index[-1]
+                    lo = lows[ys].get(ix) if ys in lows.columns else None
+                    hi = highs[ys].get(ix) if ys in highs.columns else None
                     out[ys] = {
-                        "price": float(v),
+                        "price": float(col.iloc[-1]),
                         "low": float(lo) if lo is not None and pd.notna(lo) else None,
                         "high": float(hi) if hi is not None and pd.notna(hi) else None,
+                        "bar": pd.Timestamp(ix).strftime("%Y-%m-%d"),
                     }
                 except Exception:
                     pass
@@ -118,7 +137,8 @@ def main():
                 g = got[ymap(t)]
                 fresh[t] = {"price": round(g["price"], 2),
                             "low": round(g["low"], 2) if g.get("low") is not None else None,
-                            "high": round(g["high"], 2) if g.get("high") is not None else None}
+                            "high": round(g["high"], 2) if g.get("high") is not None else None,
+                            "bar": g.get("bar")}
         print("  batch %d-%d: +%d priced (running %d/%d)"
               % (i, i + len(chunk), len(got), len(fresh), len(tk)), flush=True)
         time.sleep(SLEEP)
@@ -139,7 +159,8 @@ def main():
     for t in tk:
         if t in fresh:
             f = fresh[t]
-            rows.append({"symbol": t, "price": f["price"], "low": f["low"], "high": f["high"], "asof": asof})
+            rows.append({"symbol": t, "price": f["price"], "low": f["low"], "high": f["high"],
+                         "asof": (f["bar"] + " 21:00 UTC") if f.get("bar") else asof, "fetched": asof})
             if f["low"] is None or f["high"] is None:
                 no_range += 1
         elif t in last_good:
@@ -152,6 +173,11 @@ def main():
         print("  note: %d fresh-priced ticker(s) had no low/high this run (price-only fallback)" % no_range,
               flush=True)
 
+    bars = {}
+    for f in fresh.values():
+        bars[f.get("bar")] = bars.get(f.get("bar"), 0) + 1
+    print("  sessions priced this run: %s" % ", ".join("%s x%d" % (b, n) for b, n in sorted(bars.items(), key=lambda kv: str(kv[0]))), flush=True)
+
     never = [t for t in tk if t not in fresh and t not in last_good]
     print("relay(yfinance): %d fresh + %d carried = %d/%d published as of %s | never-priced(%d): %s"
           % (len(fresh), carried, len(rows), len(tk), asof, len(never),
@@ -160,5 +186,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-# touch 2026-09-15: scheduled runs stopped committing after 2026-09-09; this push fires the new verification-path trigger
