@@ -1,0 +1,202 @@
+# -*- coding: utf-8 -*-
+"""US borrowing relay (2026-12-16): what it costs, and who is doing it, when US stocks are held or shorted with borrowed money.
+
+Gavin, 2026-12-16 17:14 PT: "instead of funding rates i want you to build a very similar tool using most borrowing on US stocks happens elsewhere, through margin
+loans, options and private deals between banks and funds. Those rates mostly aren't public."
+
+Three parts, each its own step of us_borrowing.yml:
+  market   hedge fund borrowing from their brokers and equity hedge fund leverage (Office of Financial Research, from SEC Form PF, quarterly since 2013),
+           and what the big dealers lend and borrow against stocks (New York Fed primary dealer statistics, weekly since 2013)
+  swaps    the private deals. Every US mutual fund and ETF lists its swaps in SEC Form N-PORT: the stock, the bank, the amount and the rate over the base
+           rate. SEC's quarterly data sets since 2019. Only rows on ONE stock or ETF are kept, for the tickers in relay/tickers.txt.
+           side L: the fund pays the bank to hold the stock (rate = what it pays over the base). side S: the fund is short through the bank (rate = what it
+           gives up under the base to borrow the shares, so +1.58 means shorting costs 1.58% a year)
+  options  the borrowing cost inside option prices, per ticker per day since 2019 (options_carry.c does the arithmetic on the public options table
+           post-no-preference/options on DoltHub, CC BY-SA 4.0: credit it and share alike). The slope of the forward price from one expiration to the next,
+           dividends added back, percent a year
+Writes relay/us_borrowing.json.gz (market + swaps) and relay/us_borrowing_options.json.gz. Public data, no keys, display only.
+CANONICAL COPY: Investing/engine/relay/ in the vault."""
+import csv, datetime as dt, gzip, io, json, os, re, struct, subprocess, sys, time, traceback, zlib
+
+import requests
+
+HERE = os.path.dirname(os.path.abspath(__file__)); OUT, OPT = os.path.join(HERE, "us_borrowing.json.gz"), os.path.join(HERE, "us_borrowing_options.json.gz")
+S = requests.Session(); NOW = dt.datetime.now(dt.timezone.utc)
+OFR = {"pb": "FPF-BORROW_PRIMEBROKER_SUM", "eqlev": "FPF-STRATEGY_EQUITY_LEVERAGERATIO_GAVWMEAN", "eqbor": "FPF-STRATEGY_EQUITY_BORROWING_SUM", "eqlong": "FPF-ASSETCLASS_EQUITIES_LGNE_SUM", "eqshort": "FPF-ASSETCLASS_EQUITIES_SGNE_SUM", "use": "SCOOS-NET_HF_LEVERAGEUSE"}
+NYF = {"lent": "PDSOOS-ETOT", "borrowed": "PDSIOSB-ETOT", "revrepo": "PDSIRRA-ETOT", "repo": "PDSORA-ETOT"}
+BANKS = [("goldman", "Goldman Sachs"), ("morgan stanley", "Morgan Stanley"), ("jpmorgan|jp morgan|j.p. morgan|jpm", "JPMorgan"), ("bank of america|merrill|bofa", "Bank of America"), ("citi", "Citi"), ("nomura", "Nomura"), ("barclays", "Barclays"), ("bnp", "BNP Paribas"),
+         ("ubs", "UBS"), ("credit suisse", "Credit Suisse"), ("deutsche", "Deutsche Bank"), ("societe|socgen", "Societe Generale"), ("cantor", "Cantor"), ("clear street", "Clear Street"), ("natixis", "Natixis"), ("wells fargo", "Wells Fargo"), ("bmo|bank of montreal", "BMO"),
+         ("cowen", "TD Cowen"), ("toronto|^td ", "TD"), ("royal bank|rbc", "RBC"), ("marex", "Marex"), ("scotia|nova scotia", "Scotiabank"), ("hsbc", "HSBC"), ("macquarie", "Macquarie"), ("jefferies", "Jefferies"), ("mizuho", "Mizuho"), ("canadian imperial|cibc", "CIBC")]
+
+
+def ua():   # SEC wants a contact: the SEC_UA secret, else the one fetch_flow.py already uses (the same rule as research_filed.py)
+    u = os.environ.get("SEC_UA", "").strip()
+    if not u:
+        try: u = re.search(r'^UA\s*=\s*(["\'])(.*?)\1', open(os.path.join(HERE, "fetch_flow.py"), encoding="utf-8").read(), re.M).group(2)
+        except Exception: u = "rmdb-prices research relay"
+    return {"User-Agent": u}
+
+
+def get(u, tries=4, **k):
+    for a in range(tries):
+        try:
+            r = S.get(u, timeout=120, **k)
+            if r.status_code in (200, 206): return r
+            if r.status_code == 404: break
+        except requests.RequestException:
+            pass
+        time.sleep(4 + 6 * a)
+    raise RuntimeError("no answer from " + u.split("?")[0])
+
+
+def rd(p): return json.loads(gzip.open(p, "rt", encoding="utf-8").read()) if os.path.exists(p) else {}
+
+
+def wr(p, o):
+    with open(p + ".tmp", "wb") as f: f.write(gzip.compress(json.dumps(o, separators=(",", ":"), allow_nan=False).encode(), 9, mtime=0))
+    os.replace(p + ".tmp", p); print("%s %.2f MB" % (os.path.basename(p), os.path.getsize(p) / 1e6), flush=True)
+
+
+def tickers(): return sorted({x.strip().upper() for x in open(os.path.join(HERE, "tickers.txt"), encoding="utf-8") if x.strip() and not x.startswith("#")})
+
+
+# ------------------------------------------------------------------------------------------------------------------------------------- market
+def market():
+    o = {}
+    for k, m in OFR.items():
+        try: o[k] = [[d, v] for d, v in get("https://data.financialresearch.gov/hf/v1/series/timeseries?mnemonic=" + m).json() if v is not None]
+        except Exception as e: print("ofr", k, e)
+    for k, m in NYF.items():
+        try: o[k] = [[r["asofdate"], float(r["value"])] for r in get("https://markets.newyorkfed.org/api/pd/get/%s.json" % m).json()["pd"]["timeseries"] if re.match(r"^-?[\d.]+$", str(r["value"]))]
+        except Exception as e: print("ny fed", k, e)
+    print({k: (len(v), v[-1]) for k, v in o.items()}, flush=True); return o
+
+
+# ------------------------------------------------------------------------------------------------------------------------------------- swaps
+class Zip:
+    """one quarter's data set, read a table at a time without downloading the rest"""
+    def __init__(self, u):
+        self.u, self.h = u, ua(); r = get(u, headers={**self.h, "Range": "bytes=-70000"}); b = r.content; tot = int(r.headers["Content-Range"].split("/")[1]); e = b.rfind(b"PK\x05\x06"); n, _, co = struct.unpack("<HII", b[e + 10:e + 20]); p = len(b) - (tot - co); self.f = {}
+        for _ in range(n):
+            cz, _, nl, xl, cl = struct.unpack("<IIHHH", b[p + 20:p + 34]); at = struct.unpack("<I", b[p + 42:p + 46])[0]; self.f[b[p + 46:p + 46 + nl].decode().split("/")[-1].split(".")[0].upper()] = (at, cz); p += 46 + nl + xl + cl
+
+    def rows(self, name):
+        at, cz = self.f[name]; r = get(self.u, headers={**self.h, "Range": "bytes=%d-%d" % (at, at + cz + 600)}, stream=True); z, tail, skip, left, hd = zlib.decompressobj(-15), b"", None, cz, None
+        for c in r.iter_content(1 << 20):
+            if skip is None: skip = 30 + sum(struct.unpack("<HH", c[26:30])); c = c[skip:]
+            c = c[:left]; left -= len(c); L = (tail + z.decompress(c)).split(b"\n"); tail = L.pop()
+            for x in L:
+                x = x.rstrip(b"\r").decode("utf-8", "replace").split("\t")
+                if hd is None: hd = x; yield x
+                else: yield x
+            if left <= 0: break
+        if tail.strip(): yield tail.rstrip(b"\r").decode("utf-8", "replace").split("\t")
+
+
+def table(z, name):
+    it = z.rows(name); h = next(it); return {k: i for i, k in enumerate(h)}, it
+
+
+def bank(s):
+    s = (s or "").strip().lower()
+    for p, n in BANKS:
+        if re.search(p, s): return n
+    return re.sub(r"\s+(securities|inc|llc|plc|na|n\.a\.|ltd|ag|sa|co|corp).*$", "", s, flags=re.I).title()[:24] or "Not named"
+
+
+def num(x):
+    try: return float(x)
+    except Exception: return None
+
+
+def quarter(q, U, CU):
+    """-> rows [report date, ticker, L or S, dollars in millions, rate over the base, bank, base]"""
+    z = Zip("https://www.sec.gov/files/dera/data/form-n-port-data-sets/%s_nport.zip" % q); h, it = table(z, "DESC_REF_OTHER"); ref = {}
+    for r in it:
+        i = r[h["HOLDING_ID"]]; ref[i] = None if i in ref else (r[h["CUSIP"]].upper(), re.sub(r"[^A-Z0-9]", "", r[h["TICKER"]].upper().split(" ")[0]), r[h["ISIN"]].upper())   # a swap on a basket is nobody's rate
+    h, it = table(z, "NONFOREIGN_EXCHANGE_SWAP"); sw = {r[h["HOLDING_ID"]]: r for r in it if ref.get(r[h["HOLDING_ID"]]) and r[h["CURRENCY_CODE"]] in ("USD", "")}; H = h
+    h, it = table(z, "DERIVATIVE_COUNTERPARTY"); cp = {}
+    for r in it:
+        if r[h["HOLDING_ID"]] in sw: cp.setdefault(r[h["HOLDING_ID"]], r[h["DERIVATIVE_COUNTERPARTY_NAME"]])
+    h, it = table(z, "SUBMISSION"); sub = {r[h["ACCESSION_NUMBER"]]: dt.datetime.strptime(r[h["REPORT_DATE"]], "%d-%b-%Y").strftime("%Y%m%d") for r in it if r[h["REPORT_DATE"]]}
+    h, it = table(z, "FUND_REPORTED_HOLDING"); a, b, c, d, e, n = (h[k] for k in ("HOLDING_ID", "ACCESSION_NUMBER", "PAYOFF_PROFILE", "ASSET_CAT", "ISSUER_CUSIP", "CURRENCY_VALUE")); hold, eq = {}, {}
+    for r in it:
+        if len(r) <= d: continue
+        if r[a] in sw: hold[r[a]] = (r[b], r[c])
+        elif r[d] == "EC" and len(r[e]) == 9: eq[r[a]] = r[e].upper()
+    if len(CU) < 3000 or q.endswith("q4"):   # which ticker a CUSIP is: from the funds' own stock holdings, the ticker most of them write
+        h, it = table(z, "IDENTIFIERS"); vote = {}; a, b = h["HOLDING_ID"], h["IDENTIFIER_TICKER"]
+        for r in it:
+            c = eq.get(r[a])
+            if c and len(r) > b and r[b]: t = re.sub(r"[^A-Z0-9]", "", r[b].upper().split(" ")[0]); vote.setdefault(c, {}); vote[c][t] = vote[c].get(t, 0) + 1
+        for c, v in vote.items(): CU[c] = max(v.items(), key=lambda x: x[1])[0]
+    out = []
+    for i, r in sw.items():
+        if i not in hold: continue
+        cu, tk, isin = ref[i]; t = CU.get(cu) or CU.get(isin[2:11] if isin.startswith("US") else "") or (tk if tk in U else None)
+        if t not in U: continue
+        g = lambda k: r[H[k]] if len(r) > H[k] else ""; acc, pay = hold[i]; rp, pp = g("FIXED_OR_FLOATING_RECEIPT"), g("FIXED_OR_FLOATING_PAYMENT"); amt = num(g("NOTIONAL_AMOUNT")); rs, ps = num(g("FLOATING_RATE_SPREAD_RECEIPT")), num(g("FLOATING_RATE_SPREAD_PAYMENT"))
+        side = "S" if pay == "Short" or (pay != "Long" and (rp == "Floating" and pp != "Floating" or (amt or 0) < 0)) else "L"
+        x, ib = (ps, g("FLOATING_RATE_INDEX_PAYMENT")) if side == "L" else (None if rs is None else -rs, g("FLOATING_RATE_INDEX_RECEIPT"))
+        if side == "L" and pp != "Floating" or side == "S" and rp != "Floating" or x is None or not amt: continue
+        if not -30 <= x <= 60: continue                                                       # a rate written in other units, or a price
+        out.append([sub.get(acc, ""), t, side, round(abs(amt) / 1e6, 2), round(x, 4), bank(cp.get(i)), ib[:14]])
+    return [r for r in out if r[0]]
+
+
+def swaps(o):
+    U = set(t.replace("-", "").replace(".", "") for t in tickers()); done = o.setdefault("swaps", {}); CU = o.setdefault("cusip", {}); y, q = 2019, 4; todo = []
+    while (y, q) <= (NOW.year, (NOW.month - 1) // 3 + 1): todo.append("%dq%d" % (y, q)); y, q = (y, q + 1) if q < 4 else (y + 1, 1)
+    for k in todo[::-1]:   # newest first, so the ticker list starts from today's
+        if k in done: continue
+        t0 = time.time()
+        try: done[k] = quarter(k, U, CU); print(k, len(done[k]), "single stock swaps,", len({r[1] for r in done[k]}), "tickers, %.0fs" % (time.time() - t0), flush=True)
+        except Exception as e: print(k, "not read:", str(e)[:140], flush=True)
+        time.sleep(1)
+    return o
+
+
+# ------------------------------------------------------------------------------------------------------------------------------------- options
+def options(db):
+    """db: a shallow clone of post-no-preference/options. New days only, two weeks over again in case a day was cut short"""
+    import math
+    import statistics as st
+    o = rd(OPT); have = o.get("t") or {}; since = "2019-01-01"
+    if have: since = (dt.datetime.strptime(str(max(r[-1][0] for r in have.values())), "%Y%m%d") - dt.timedelta(days=14)).strftime("%Y-%m-%d")
+    T = tickers(); alias = {t.replace("-", "").replace(".", ""): t for t in T}; alias.update({"BRK.B": "BRKB", "BF.B": "BFB"}); open("/tmp/syms.txt", "w").write("\n".join(sorted(alias)))
+    div = {}; fx = os.path.join(HERE, "chart_factors.json.gz")
+    if os.path.exists(fx):   # each ex dividend day and the dividend as a share of price, from the steps in the adjustment factor
+        for t, v in (rd(fx).get("f") or {}).items(): div[t] = [(a[0], math.log(p[1] / a[1])) for p, a in zip(v, v[1:]) if p[1] > a[1] > 0 and p[1] / a[1] < 1.2]
+    q = "select date, act_symbol, expiration, strike, call_put, bid, ask from option_chain where date >= '%s' order by date, act_symbol, expiration, strike, call_put" % since
+    if since == "2019-01-01": q = "select date, act_symbol, expiration, strike, call_put, bid, ask from option_chain"
+    a = subprocess.Popen(["dolt", "sql", "-r", "csv", "-q", q], cwd=db, stdout=subprocess.PIPE); b = subprocess.Popen(["/tmp/options_carry", "/tmp/syms.txt"], stdin=a.stdout, stdout=subprocess.PIPE, text=True); a.stdout.close(); n = 0; cur, G = None, []; new = {}
+
+    def close():
+        if cur is None or len(G) < 2: return
+        d, s = cur; t = alias.get(s, s); d0 = dt.date.fromisoformat(d); X, Y, W = [], [], []
+        for e, f, w in G:
+            e1 = dt.date.fromisoformat(e); n_ = (e1 - d0).days
+            if n_ < 6: continue
+            paid = sum(v for k, v in div.get(t, ()) if d < k <= e)                                                    # dividends that have happened since
+            if e1 > NOW.date(): paid += sum(v for k, v in div.get(t, ()) if max(d, NOW.strftime("%Y-%m-%d")) < (dt.date.fromisoformat(k) + dt.timedelta(days=364)).isoformat() <= e)      # still to come: last year's, a year on
+            X.append(n_ / 365.25); Y.append(math.log(f) + paid); W.append(1 / max(w / f, 2e-4) ** 2)
+        if len(X) < 2 or max(X) - min(X) < 18 / 365.25: return
+        sw = sum(W); mx = sum(w * x for w, x in zip(W, X)) / sw; my = sum(w * y for w, y in zip(W, Y)) / sw; sx = sum(w * (x - mx) ** 2 for w, x in zip(W, X)); k = sum(w * (x - mx) * (y - my) for w, x, y in zip(W, X, Y)) / sx; se = 100 / math.sqrt(sx)
+        if abs(k) < 3 and se < 60: new.setdefault(t, {})[int(d.replace("-", ""))] = [round(100 * k, 2), round(se, 2)]
+    for l in b.stdout:
+        d, s, e, f, sp, w, _ = l.split(","); n += 1
+        if (d, s) != cur: close(); cur, G = (d, s), []
+        G.append((e, float(f), max(float(sp), .25 * float(w))))
+    close(); b.wait(); a.wait()
+    if a.returncode or b.returncode: raise SystemExit("options table not read (dolt %s, carry %s)" % (a.returncode, b.returncode))
+    for t, v in new.items(): m = {r[0]: r for r in have.get(t, [])}; m.update({k: [k] + r for k, r in v.items()}); have[t] = [m[k] for k in sorted(m)]
+    print("%d forwards, %d tickers with a rate, newest %s" % (n, len(have), max((r[-1][0] for r in have.values()), default="none")), flush=True)
+    if len(have) < 300: raise SystemExit("too few tickers, keeping the last good file")
+    wr(OPT, {"_doc": "The borrowing cost inside option prices: [day, percent a year, standard error]. Worked out from the public options table post-no-preference/options on DoltHub (CC BY-SA 4.0), shared under the same license.", "generated_utc": NOW.strftime("%Y-%m-%dT%H:%MZ"), "t": have})
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "options": options(sys.argv[2])
+    else:
+        o = rd(OUT); o["market"] = {**(o.get("market") or {}), **market()}; o = swaps(o) if sys.argv[1] == "all" else o
+        o["_doc"] = "Borrowed money behind US stocks. market: OFR Hedge Fund Monitor and New York Fed primary dealer statistics. swaps: {quarter filed: [[report day, ticker, L or S, $ millions, percent a year over the base rate, bank, base]]} from SEC Form N-PORT. Public data, display only."; o["generated_utc"] = NOW.strftime("%Y-%m-%dT%H:%MZ"); wr(OUT, o)
