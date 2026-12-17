@@ -1,11 +1,11 @@
 # US borrowing relay (2026-12-16): what banks charge funds to hold or short each stock (SEC Form N-PORT), the borrowing cost inside option prices
 # (DoltHub post-no-preference/options, CC BY-SA 4.0), hedge fund borrowing (OFR) and dealer stock lending (New York Fed), for the tickers in
-# relay/tickers.txt. Once a week on Saturday; a push or a run by hand does the same. The first run reads the whole history since 2019.
+# relay/tickers.txt. Wednesday and Saturday; a push or a run by hand does the same. The first run reads the whole history since 2019.
 # Writes relay/us_borrowing.json.gz and relay/us_borrowing_options.json.gz. Public data, no keys, display only.
 name: us-borrowing-relay
 on:
   schedule:
-    - cron: "12 11 * * 6"
+    - cron: "12 11 * * 3,6"
   workflow_dispatch: {}
   push:
     branches: [main]
@@ -57,7 +57,7 @@ jobs:
           cd "$RUNNER_TEMP" && dolt clone --depth 1 post-no-preference/options optdb && du -sh optdb
       - name: The borrowing cost inside the prices
         run: |
-          pip install --quiet requests
+          pip install --quiet requests numpy
           gcc -O3 -o /tmp/options_carry relay/options_carry.c -lm
           python3 relay/fetch_us_borrowing.py options "$RUNNER_TEMP/optdb"
       - name: Commit
