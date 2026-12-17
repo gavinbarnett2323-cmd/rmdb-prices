@@ -60,7 +60,9 @@ def wr(p, o):
     os.replace(p + ".tmp", p); print("%s %.2f MB" % (os.path.basename(p), os.path.getsize(p) / 1e6), flush=True)
 
 
-def tickers(): return sorted({x.strip().upper() for x in open(os.path.join(HERE, "tickers.txt"), encoding="utf-8") if x.strip() and not x.startswith("#")})
+def tickers():
+    """relay/tickers.txt and every name on the Charts page (the keys of chart_factors.json.gz)"""
+    a = {x.strip().upper() for x in open(os.path.join(HERE, "tickers.txt"), encoding="utf-8") if x.strip() and not x.startswith("#")}; f = os.path.join(HERE, "chart_factors.json.gz"); return sorted(a | set((rd(f).get("f") or {}) if os.path.exists(f) else {}))
 
 
 # ------------------------------------------------------------------------------------------------------------------------------------- market
@@ -148,15 +150,18 @@ def quarter(q, U, CU):
 
 
 def swaps(o):
-    U = set(t.replace("-", "").replace(".", "") for t in tickers()); done = o.setdefault("swaps", {}); CU = o.setdefault("cusip", {}); y, q = 2019, 4; todo = []
+    U = set(t.replace("-", "").replace(".", "") for t in tickers()); new = sorted(U - set(o.get("names") or [])); o["names"] = sorted(U | set(o.get("names") or []))
+    if new: print(len(new), "new names, so every quarter is read again:", new[:8], flush=True); o["old"] = o.pop("swaps", {})
+    done = o.setdefault("swaps", {}); CU = o.setdefault("cusip", {}); y, q = 2019, 4; todo = []
     while (y, q) <= (NOW.year, (NOW.month - 1) // 3 + 1): todo.append("%dq%d" % (y, q)); y, q = (y, q + 1) if q < 4 else (y + 1, 1)
     for k in todo[::-1]:   # newest first, so the ticker list starts from today's
         if k in done: continue
         t0 = time.time()
         try: done[k] = quarter(k, U, CU); print(k, len(done[k]), "single stock swaps,", len({r[1] for r in done[k]}), "tickers, %.0fs" % (time.time() - t0), flush=True)
         except Exception as e: print(k, "not read:", str(e)[:140], flush=True)
+        if k not in done and k in (o.get("old") or {}): done[k] = o["old"][k]   # a quarter that can't be read today keeps its last rows
         time.sleep(1)
-    return o
+    o.pop("old", None); return o
 
 
 # ------------------------------------------------------------------------------------------------------------------------------------- options
@@ -211,12 +216,12 @@ def options(db):
     try: RF = {r[0]: float(r[1]) / 100 for r in csv.reader(io.StringIO(get("https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3").text)) if re.match(r"^[\d.]+$", r[1] or "")}
     except Exception as e: RF = {}; print("no T-bill rate, 4% used for the early exercise part:", str(e)[:80])
     RK = sorted(RF); rf = lambda d: RF[RK[max(0, bisect.bisect_right(RK, d) - 1)]] if RK else .04
-    o = rd(OPT); have = (o.get("t") or {}) if o.get("v") == VER else {}; since = "2019-01-01"
-    if have: since = (dt.datetime.strptime(str(max(r[-1][0] for r in have.values())), "%Y%m%d") - dt.timedelta(days=100)).strftime("%Y-%m-%d")
     div = {}; fx = os.path.join(HERE, "chart_factors.json.gz")
     if os.path.exists(fx):   # each ex dividend day and the dividend as a share of price, from the steps in the adjustment factor
         for t, v in (rd(fx).get("f") or {}).items(): div[t] = [(a[0], math.log(p[1] / a[1])) for p, a in zip(v, v[1:]) if p[1] > a[1] > 0 and p[1] / a[1] < 1.2]
-    T = [t for t in tickers() if t in div] if div else tickers(); alias = {t.replace("-", "").replace(".", ""): t for t in T}; alias.update({"BRK.B": "BRKB", "BF.B": "BFB"}); open("/tmp/syms.txt", "w").write("\n".join(sorted(alias)))   # no dividend history, no rate
+    T = [t for t in tickers() if t in div] if div else tickers(); alias = {t.replace("-", "").replace(".", ""): t for t in T}; alias.update({s: alias[s.replace(".", "")] for s in ("BRK.B", "BF.B") if s.replace(".", "") in alias}); open("/tmp/syms.txt", "w").write("\n".join(sorted(alias)))   # no dividend history, no rate
+    o = rd(OPT); have = (o.get("t") or {}) if o.get("v") == VER else {}; since = "2019-01-01"
+    if have and not set(T) - set(o.get("names") or []): since = (dt.datetime.strptime(str(max(r[-1][0] for r in have.values())), "%Y%m%d") - dt.timedelta(days=100)).strftime("%Y-%m-%d")
     ND = NOW.date(); COME = {t: to_come(v, ND) for t, v in div.items()}
     q = "select date, act_symbol, expiration, strike, call_put, bid, ask from option_chain where date >= '%s' order by date, act_symbol, expiration, strike, call_put" % since
     if since == "2019-01-01": q = "select date, act_symbol, expiration, strike, call_put, bid, ask from option_chain"
@@ -248,7 +253,7 @@ def options(db):
     for t, v in new.items(): m = {r[0]: r for r in have.get(t, [])}; m.update({k: [k] + r for k, r in v.items()}); have[t] = [m[k] for k in sorted(m)]
     print("%d forwards, %d tickers with a rate, newest %s" % (n, len(have), max((r[-1][0] for r in have.values()), default="none")), flush=True)
     if len(have) < 300: raise SystemExit("too few tickers, keeping the last good file")
-    wr(OPT, {"_doc": "The borrowing cost inside option prices: [day, percent a year, standard error]. Worked out from the public options table post-no-preference/options on DoltHub (CC BY-SA 4.0), shared under the same license.", "v": VER, "generated_utc": NOW.strftime("%Y-%m-%dT%H:%MZ"), "t": have})
+    wr(OPT, {"_doc": "The borrowing cost inside option prices: [day, percent a year, standard error]. Worked out from the public options table post-no-preference/options on DoltHub (CC BY-SA 4.0), shared under the same license.", "v": VER, "names": T, "generated_utc": NOW.strftime("%Y-%m-%dT%H:%MZ"), "t": have})
 
 
 if __name__ == "__main__":
