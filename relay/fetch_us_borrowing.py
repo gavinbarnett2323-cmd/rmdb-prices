@@ -13,7 +13,8 @@ Three parts, each its own step of us_borrowing.yml:
            gives up under the base to borrow the shares, so +1.58 means shorting costs 1.58% a year)
   options  the borrowing cost inside option prices, per ticker per day since 2019 (options_carry.c does the arithmetic on the public options table
            post-no-preference/options on DoltHub, CC BY-SA 4.0: credit it and share alike). The slope of the forward price from one expiration to the next,
-           dividends added back, percent a year
+           percent a year, with dividends added back and the extra value of a put that can be used early taken out. An expiration within a week after an ex
+           dividend day is skipped: call owners use theirs the day before, so its price sits half way between the two
 Writes relay/us_borrowing.json.gz (market + swaps) and relay/us_borrowing_options.json.gz. Public data, no keys, display only.
 CANONICAL COPY: Investing/engine/relay/ in the vault."""
 import csv, datetime as dt, gzip, io, json, os, re, struct, subprocess, sys, time, traceback, zlib
@@ -21,12 +22,13 @@ import csv, datetime as dt, gzip, io, json, os, re, struct, subprocess, sys, tim
 import requests
 
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT, OPT = os.path.join(HERE, "us_borrowing.json.gz"), os.path.join(HERE, "us_borrowing_options.json.gz")
+VER = 2   # raise it when the arithmetic changes: the next run works the whole history out again
 S = requests.Session(); NOW = dt.datetime.now(dt.timezone.utc)
 OFR = {"pb": "FPF-BORROW_PRIMEBROKER_SUM", "eqlev": "FPF-STRATEGY_EQUITY_LEVERAGERATIO_GAVWMEAN", "eqbor": "FPF-STRATEGY_EQUITY_BORROWING_SUM", "eqlong": "FPF-ASSETCLASS_EQUITIES_LGNE_SUM", "eqshort": "FPF-ASSETCLASS_EQUITIES_SGNE_SUM", "use": "SCOOS-NET_HF_LEVERAGEUSE"}
 NYF = {"lent": "PDSOOS-ETOT", "borrowed": "PDSIOSB-ETOT", "revrepo": "PDSIRRA-ETOT", "repo": "PDSORA-ETOT"}
 BANKS = [("goldman", "Goldman Sachs"), ("morgan stanley", "Morgan Stanley"), ("jpmorgan|jp morgan|j.p. morgan|jpm", "JPMorgan"), ("bank of america|merrill|bofa", "Bank of America"), ("citi", "Citi"), ("nomura", "Nomura"), ("barclays", "Barclays"), ("bnp", "BNP Paribas"),
-         ("ubs", "UBS"), ("credit suisse", "Credit Suisse"), ("deutsche", "Deutsche Bank"), ("societe|socgen", "Societe Generale"), ("cantor", "Cantor"), ("clear street", "Clear Street"), ("natixis", "Natixis"), ("wells fargo", "Wells Fargo"), ("bmo|bank of montreal", "BMO"),
-         ("cowen", "TD Cowen"), ("toronto|^td ", "TD"), ("royal bank|rbc", "RBC"), ("marex", "Marex"), ("scotia|nova scotia", "Scotiabank"), ("hsbc", "HSBC"), ("macquarie", "Macquarie"), ("jefferies", "Jefferies"), ("mizuho", "Mizuho"), ("canadian imperial|cibc", "CIBC")]
+         ("ubs", "UBS"), ("credit suisse", "Credit Suisse"), ("deutsche", "Deutsche Bank"), ("societe|socgen", "Societe Generale"), ("cantor|^cf secured", "Cantor"), ("clear street", "Clear Street"), ("natixis", "Natixis"), ("wells fargo", "Wells Fargo"), ("bmo|bank of montreal", "BMO"),
+         ("cowen", "TD Cowen"), ("toronto|^td ", "TD"), ("royal bank|rbc", "RBC"), ("marex", "Marex"), ("jane street", "Jane Street"), ("national bank of canada", "National Bank of Canada"), ("scotia|nova scotia", "Scotiabank"), ("hsbc", "HSBC"), ("macquarie", "Macquarie"), ("jefferies", "Jefferies"), ("mizuho", "Mizuho"), ("canadian imperial|cibc", "CIBC")]
 
 
 def ua():   # SEC wants a contact: the SEC_UA secret, else the one fetch_flow.py already uses (the same rule as research_filed.py)
@@ -157,11 +159,30 @@ def swaps(o):
 
 
 # ------------------------------------------------------------------------------------------------------------------------------------- options
+def early():
+    """how much more a put is worth because it can be used early, as a share of the stock's price: by the log of its volatility to expiration and by the interest
+    earned to expiration, for strikes at the forward. A 400 step tree"""
+    import numpy as np
+    lx = np.linspace(np.log(.01), np.log(1.2), 30); y = np.linspace(0, .03, 31); X, Y = np.meshgrid(np.exp(lx), y, indexing="ij"); n = 400; u = np.exp(X / n ** .5); p = (np.exp(Y / n) - 1 / u) / (u - 1 / u); dc = np.exp(-Y / n); K = np.exp(Y); j = np.arange(n + 1)
+    S = u[..., None] ** (2 * j - n); A = np.maximum(K[..., None] - S, 0); E = A.copy()
+    for m in range(n - 1, -1, -1):
+        S = u[..., None] ** (2 * j[: m + 1] - m); f = lambda V: dc[..., None] * (p[..., None] * V[..., 1:] + (1 - p[..., None]) * V[..., :-1]); E = f(E); A = np.maximum(f(A), K[..., None] - S)
+    return lx, y, np.maximum(A[..., 0] - E[..., 0], 0)
+
+
+def lerp(lx, ly, Z, x, y):
+    i = (x - lx[0]) / (lx[1] - lx[0]); j = (y - ly[0]) / (ly[1] - ly[0]); i = min(max(i, 0), len(lx) - 1.001); j = min(max(j, 0), len(ly) - 1.001); a, b = int(i), int(j); s, t = i - a, j - b
+    return float((1 - s) * ((1 - t) * Z[a, b] + t * Z[a, b + 1]) + s * ((1 - t) * Z[a + 1, b] + t * Z[a + 1, b + 1]))
+
+
 def options(db):
     """db: a shallow clone of post-no-preference/options. New days only, two weeks over again in case a day was cut short"""
-    import math
-    import statistics as st
-    o = rd(OPT); have = o.get("t") or {}; since = "2019-01-01"
+    import bisect, math
+    EX, EY, ET = early()
+    try: RF = {r[0]: float(r[1]) / 100 for r in csv.reader(io.StringIO(get("https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3").text)) if re.match(r"^[\d.]+$", r[1] or "")}
+    except Exception as e: RF = {}; print("no T-bill rate, 4% used for the early exercise part:", str(e)[:80])
+    RK = sorted(RF); rf = lambda d: RF[RK[max(0, bisect.bisect_right(RK, d) - 1)]] if RK else .04
+    o = rd(OPT); have = (o.get("t") or {}) if o.get("v") == VER else {}; since = "2019-01-01"
     if have: since = (dt.datetime.strptime(str(max(r[-1][0] for r in have.values())), "%Y%m%d") - dt.timedelta(days=14)).strftime("%Y-%m-%d")
     T = tickers(); alias = {t.replace("-", "").replace(".", ""): t for t in T}; alias.update({"BRK.B": "BRKB", "BF.B": "BFB"}); open("/tmp/syms.txt", "w").write("\n".join(sorted(alias)))
     div = {}; fx = os.path.join(HERE, "chart_factors.json.gz")
@@ -174,25 +195,30 @@ def options(db):
     def close():
         if cur is None or len(G) < 2: return
         d, s = cur; t = alias.get(s, s); d0 = dt.date.fromisoformat(d); X, Y, W = [], [], []
-        for e, f, w in G:
+        r0 = rf(d)
+        for e, f, w, sp in G:
             e1 = dt.date.fromisoformat(e); n_ = (e1 - d0).days
             if n_ < 6: continue
+            wk = (e1 - dt.timedelta(days=7)).isoformat(); coming = [((dt.date.fromisoformat(k) + dt.timedelta(days=364)).isoformat(), v) for k, v in div.get(t, ())] if e1 > NOW.date() else []
+            if any(wk < k <= e and k > d for k, _ in div.get(t, ())) or any(wk < k <= e and k > d for k, _ in coming): continue
             paid = sum(v for k, v in div.get(t, ()) if d < k <= e)                                                    # dividends that have happened since
-            if e1 > NOW.date(): paid += sum(v for k, v in div.get(t, ()) if max(d, NOW.strftime("%Y-%m-%d")) < (dt.date.fromisoformat(k) + dt.timedelta(days=364)).isoformat() <= e)      # still to come: last year's, a year on
-            X.append(n_ / 365.25); Y.append(math.log(f) + paid); W.append(1 / max(w / f, 2e-4) ** 2)
+            paid += sum(v for k, v in coming if max(d, NOW.strftime("%Y-%m-%d")) < k <= e)                                  # still to come: last year's, a year on
+            T_ = n_ / 365.25; X.append(T_); ex = max([k for k, _ in div.get(t, ()) if d < k <= e] + [k for k, _ in coming if d < k <= e], default=None)
+            free = T_ if ex is None else (e1 - dt.date.fromisoformat(ex)).days / 365.25                                       # a put is only worth using early once the last dividend is out of the way
+            Y.append(math.log(f) + paid + lerp(EX, EY, ET, math.log(max(sp / (.798 * f), 1e-3)), max(0., r0 * free))); W.append(1 / max(w / f, 2e-4) ** 2)
         if len(X) < 2 or max(X) - min(X) < 18 / 365.25: return
         sw = sum(W); mx = sum(w * x for w, x in zip(W, X)) / sw; my = sum(w * y for w, y in zip(W, Y)) / sw; sx = sum(w * (x - mx) ** 2 for w, x in zip(W, X)); k = sum(w * (x - mx) * (y - my) for w, x, y in zip(W, X, Y)) / sx; se = 100 / math.sqrt(sx)
         if abs(k) < 3 and se < 60: new.setdefault(t, {})[int(d.replace("-", ""))] = [round(100 * k, 2), round(se, 2)]
     for l in b.stdout:
-        d, s, e, f, sp, w, _ = l.split(","); n += 1
+        d, s, e, f, sp, w, _, q_ = l.split(","); n += 1
         if (d, s) != cur: close(); cur, G = (d, s), []
-        G.append((e, float(f), max(float(sp), .25 * float(w))))
+        G.append((e, float(f), max(float(sp), .25 * float(w)), float(q_)))
     close(); b.wait(); a.wait()
     if a.returncode or b.returncode: raise SystemExit("options table not read (dolt %s, carry %s)" % (a.returncode, b.returncode))
     for t, v in new.items(): m = {r[0]: r for r in have.get(t, [])}; m.update({k: [k] + r for k, r in v.items()}); have[t] = [m[k] for k in sorted(m)]
     print("%d forwards, %d tickers with a rate, newest %s" % (n, len(have), max((r[-1][0] for r in have.values()), default="none")), flush=True)
     if len(have) < 300: raise SystemExit("too few tickers, keeping the last good file")
-    wr(OPT, {"_doc": "The borrowing cost inside option prices: [day, percent a year, standard error]. Worked out from the public options table post-no-preference/options on DoltHub (CC BY-SA 4.0), shared under the same license.", "generated_utc": NOW.strftime("%Y-%m-%dT%H:%MZ"), "t": have})
+    wr(OPT, {"_doc": "The borrowing cost inside option prices: [day, percent a year, standard error]. Worked out from the public options table post-no-preference/options on DoltHub (CC BY-SA 4.0), shared under the same license.", "v": VER, "generated_utc": NOW.strftime("%Y-%m-%dT%H:%MZ"), "t": have})
 
 
 if __name__ == "__main__":

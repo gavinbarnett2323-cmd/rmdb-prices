@@ -1,6 +1,6 @@
 /* options_carry.c (2026-12-16): the price of owning a stock through its options, from an options table on stdin.
    In:  csv lines date,symbol,expiration,strike,call_put,bid,ask  in that order of keys (the table's own order). argv[1] = a file of symbols to keep.
-   Out: date,symbol,expiration,forward,spread_of_forwards,median_quote_width,pairs  (one line per expiration)
+   Out: date,symbol,expiration,forward,spread_of_forwards,median_quote_width,pairs,median_call_plus_put  (one line per expiration)
    A call bought and a put sold at the same strike is a promise to buy the stock at that strike. So strike + call - put is the price the option market
    puts on the stock at expiration. The six strikes where call and put cost about the same are used (the most traded, and the least bent by early
    exercise); the forward is their median. The interest on the small call minus put leg uses 4% a year, which moves the answer by under a basis point. */
@@ -19,8 +19,8 @@ static double med(double *x, int m) { qsort(x, m, 8, cd); return m % 2 ? x[m / 2
 static void flush(void) {
   S g[M]; int m = 0; for (int i = 0; i < n; i++) if (v[i].f == 3) g[m++] = v[i]; n = 0; if (m < 3) return; qsort(g, m, sizeof(S), cs); if (m > 6) m = 6;
   char d[16], e[16], s[32]; if (sscanf(cur, "%15[^,],%31[^,],%15s", d, s, e) != 3) return; double T = (day(e) - day(d)) / 365.; if (T <= 0) return;
-  double F[6], W[6]; for (int i = 0; i < m; i++) { F[i] = g[i].k + (g[i].c - g[i].p) * exp(.04 * T); W[i] = g[i].w; }
-  double f = med(F, m), w = med(W, m); printf("%s,%.4f,%.4f,%.3f,%d\n", cur, f, F[m - 1 - (m > 4)] - F[m > 4], w, m);
+  double F[6], W[6], Q[6]; for (int i = 0; i < m; i++) { F[i] = g[i].k + (g[i].c - g[i].p) * exp(.04 * T); W[i] = g[i].w; Q[i] = g[i].c + g[i].p; }
+  double f = med(F, m), w = med(W, m), q = med(Q, m); printf("%s,%.4f,%.4f,%.3f,%d,%.4f\n", cur, f, F[m - 1 - (m > 4)] - F[m > 4], w, m, q);
 }
 int main(int ac, char **av) {
   char b[512]; FILE *f = ac > 1 ? fopen(av[1], "r") : 0; if (f) { while (fgets(b, 64, f) && nk < 8192) { b[strcspn(b, "\r\n")] = 0; if (*b) keep[nk++] = strdup(b); } fclose(f); qsort(keep, nk, sizeof(char *), cmp); }
