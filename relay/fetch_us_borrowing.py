@@ -13,16 +13,17 @@ Three parts, each its own step of us_borrowing.yml:
            gives up under the base to borrow the shares, so +1.58 means shorting costs 1.58% a year)
   options  the borrowing cost inside option prices, per ticker per day since 2019 (options_carry.c does the arithmetic on the public options table
            post-no-preference/options on DoltHub, CC BY-SA 4.0: credit it and share alike). The slope of the forward price from one expiration to the next,
-           percent a year, with dividends added back and the extra value of a put that can be used early taken out. An expiration within a week after an ex
-           dividend day is skipped: call owners use theirs the day before, so its price sits half way between the two
+           percent a year, with dividends added back and the extra value of using an option early taken out of both sides (a put any time, a call the day
+           before the stock pays). An expiration within a week after an ex dividend day is skipped, because a date off by one day would swamp it. Dividends
+           still to come are a guess from last year's dates and the last payment, so the newest 100 days are worked out again on every run
 Writes relay/us_borrowing.json.gz (market + swaps) and relay/us_borrowing_options.json.gz. Public data, no keys, display only.
 CANONICAL COPY: Investing/engine/relay/ in the vault."""
-import csv, datetime as dt, gzip, io, json, os, re, struct, subprocess, sys, time, traceback, zlib
+import csv, datetime as dt, gzip, io, json, math, os, re, struct, subprocess, sys, time, traceback, zlib
 
 import requests
 
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT, OPT = os.path.join(HERE, "us_borrowing.json.gz"), os.path.join(HERE, "us_borrowing_options.json.gz")
-VER = 2   # raise it when the arithmetic changes: the next run works the whole history out again
+VER = 3   # raise it when the arithmetic changes: the next run works the whole history out again
 S = requests.Session(); NOW = dt.datetime.now(dt.timezone.utc)
 OFR = {"pb": "FPF-BORROW_PRIMEBROKER_SUM", "eqlev": "FPF-STRATEGY_EQUITY_LEVERAGERATIO_GAVWMEAN", "eqbor": "FPF-STRATEGY_EQUITY_BORROWING_SUM", "eqlong": "FPF-ASSETCLASS_EQUITIES_LGNE_SUM", "eqshort": "FPF-ASSETCLASS_EQUITIES_SGNE_SUM", "use": "SCOOS-NET_HF_LEVERAGEUSE"}
 NYF = {"lent": "PDSOOS-ETOT", "borrowed": "PDSIOSB-ETOT", "revrepo": "PDSIRRA-ETOT", "repo": "PDSORA-ETOT"}
@@ -175,19 +176,48 @@ def lerp(lx, ly, Z, x, y):
     return float((1 - s) * ((1 - t) * Z[a, b] + t * Z[a, b + 1]) + s * ((1 - t) * Z[a + 1, b] + t * Z[a + 1, b + 1]))
 
 
+def grid():
+    import numpy as np
+    global GZ, GW
+    GZ = np.linspace(-5, 5, 121); GW = np.exp(-GZ ** 2 / 2); GW /= GW.sum()
+
+
+def early_call(s, part, v, ra):
+    """how much more a call is worth because its owner can use it the day before the stock pays, as a share of the price, strike at the forward. s: volatility
+    to expiration. part: share of the time to expiration that is left after that day. v: the dividend as a share of the price. ra: the interest earned after it.
+    The price without the dividend is spread over 121 points on the day before, and at each one the owner takes the better of using it and keeping it"""
+    import numpy as np
+    sb, sa = s * math.sqrt(1 - part), max(s * math.sqrt(part), 1e-4); q = math.exp(-ra); X = np.exp(sb * GZ - sb * sb / 2) * q; d1 = np.log(X / q) / sa + sa / 2; d2 = d1 - sa
+    def N(x):   # the normal curve's running total, good to 1e-7
+        t = 1 / (1 + .2316419 * np.abs(x)); y = np.exp(-x * x / 2) * .3989422804 * t * (.319381530 + t * (-.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429)))); return np.where(x > 0, 1 - y, y)
+    return float((GW * np.maximum(X + v - 1 - (X * N(d1) - q * N(d2)), 0)).sum())
+
+
+def to_come(L, now):
+    """dividends still to come, from the ones already paid [(day, share of price)]: last year's dates a year on. The amount is the last payment when the company
+    pays every quarter or month, so a one time special isn't expected twice. Nothing when the payments have stopped"""
+    iso = lambda d: d.isoformat(); yr = [x for x in L if x[0] > iso(now - dt.timedelta(days=372))]
+    if not yr: return []
+    reg = len(yr) >= 4 or len(yr) == 3 and len(L) < 8; md = sorted(v for _, v in L[-6:])[len(L[-6:]) // 2]; last = L[-1][1] if L[-1][1] <= 2 * md else md
+    if reg and L[-1][0] < iso(now - dt.timedelta(days=130)): return []
+    out = [(iso(dt.date.fromisoformat(k) + dt.timedelta(days=364)), last if reg else min(v, 2 * md)) for k, v in yr]
+    return [x for x in out if x[0] > iso(dt.date.fromisoformat(L[-1][0]) + dt.timedelta(days=18))]   # paid a little earlier than last year: don't expect it again
+
+
 def options(db):
-    """db: a shallow clone of post-no-preference/options. New days only, two weeks over again in case a day was cut short"""
-    import bisect, math
-    EX, EY, ET = early()
+    """db: a shallow clone of post-no-preference/options. New days, and the last 100 over again because their dividends were a guess at first"""
+    import bisect
+    EX, EY, ET = early(); grid()
     try: RF = {r[0]: float(r[1]) / 100 for r in csv.reader(io.StringIO(get("https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3").text)) if re.match(r"^[\d.]+$", r[1] or "")}
     except Exception as e: RF = {}; print("no T-bill rate, 4% used for the early exercise part:", str(e)[:80])
     RK = sorted(RF); rf = lambda d: RF[RK[max(0, bisect.bisect_right(RK, d) - 1)]] if RK else .04
     o = rd(OPT); have = (o.get("t") or {}) if o.get("v") == VER else {}; since = "2019-01-01"
-    if have: since = (dt.datetime.strptime(str(max(r[-1][0] for r in have.values())), "%Y%m%d") - dt.timedelta(days=14)).strftime("%Y-%m-%d")
-    T = tickers(); alias = {t.replace("-", "").replace(".", ""): t for t in T}; alias.update({"BRK.B": "BRKB", "BF.B": "BFB"}); open("/tmp/syms.txt", "w").write("\n".join(sorted(alias)))
+    if have: since = (dt.datetime.strptime(str(max(r[-1][0] for r in have.values())), "%Y%m%d") - dt.timedelta(days=100)).strftime("%Y-%m-%d")
     div = {}; fx = os.path.join(HERE, "chart_factors.json.gz")
     if os.path.exists(fx):   # each ex dividend day and the dividend as a share of price, from the steps in the adjustment factor
         for t, v in (rd(fx).get("f") or {}).items(): div[t] = [(a[0], math.log(p[1] / a[1])) for p, a in zip(v, v[1:]) if p[1] > a[1] > 0 and p[1] / a[1] < 1.2]
+    T = [t for t in tickers() if t in div] if div else tickers(); alias = {t.replace("-", "").replace(".", ""): t for t in T}; alias.update({"BRK.B": "BRKB", "BF.B": "BFB"}); open("/tmp/syms.txt", "w").write("\n".join(sorted(alias)))   # no dividend history, no rate
+    ND = NOW.date(); COME = {t: to_come(v, ND) for t, v in div.items()}
     q = "select date, act_symbol, expiration, strike, call_put, bid, ask from option_chain where date >= '%s' order by date, act_symbol, expiration, strike, call_put" % since
     if since == "2019-01-01": q = "select date, act_symbol, expiration, strike, call_put, bid, ask from option_chain"
     a = subprocess.Popen(["dolt", "sql", "-r", "csv", "-q", q], cwd=db, stdout=subprocess.PIPE); b = subprocess.Popen(["/tmp/options_carry", "/tmp/syms.txt"], stdin=a.stdout, stdout=subprocess.PIPE, text=True); a.stdout.close(); n = 0; cur, G = None, []; new = {}
@@ -199,13 +229,13 @@ def options(db):
         for e, f, w, sp in G:
             e1 = dt.date.fromisoformat(e); n_ = (e1 - d0).days
             if n_ < 6: continue
-            wk = (e1 - dt.timedelta(days=7)).isoformat(); coming = [((dt.date.fromisoformat(k) + dt.timedelta(days=364)).isoformat(), v) for k, v in div.get(t, ())] if e1 > NOW.date() else []
-            if any(wk < k <= e and k > d for k, _ in div.get(t, ())) or any(wk < k <= e and k > d for k, _ in coming): continue
-            paid = sum(v for k, v in div.get(t, ()) if d < k <= e)                                                    # dividends that have happened since
-            paid += sum(v for k, v in coming if max(d, NOW.strftime("%Y-%m-%d")) < k <= e)                                  # still to come: last year's, a year on
-            T_ = n_ / 365.25; X.append(T_); ex = max([k for k, _ in div.get(t, ()) if d < k <= e] + [k for k, _ in coming if d < k <= e], default=None)
-            free = T_ if ex is None else (e1 - dt.date.fromisoformat(ex)).days / 365.25                                       # a put is only worth using early once the last dividend is out of the way
-            Y.append(math.log(f) + paid + lerp(EX, EY, ET, math.log(max(sp / (.798 * f), 1e-3)), max(0., r0 * free))); W.append(1 / max(w / f, 2e-4) ** 2)
+            wk = (e1 - dt.timedelta(days=7)).isoformat(); X_ = [x for x in div.get(t, ()) if d < x[0] <= e] + ([x for x in COME.get(t, ()) if max(d, ND.isoformat()) < x[0] <= e] if e1 > ND else [])   # paid since, and still to come
+            if any(k > wk for k, _ in X_): continue
+            T_ = n_ / 365.25; s_ = max(sp / (.798 * f), 1e-3); y = math.log(f) + sum(v for _, v in X_)
+            if X_:
+                k, v = max(X_); fr = (e1 - dt.date.fromisoformat(k)).days / n_; y -= early_call(s_, fr, v, r0 * T_ * fr)
+            else: fr = 1.                                                                                                    # a put is only worth using early once the last dividend is out of the way
+            X.append(T_); Y.append(y + lerp(EX, EY, ET, math.log(s_), max(0., r0 * T_ * fr))); W.append(1 / max(w / f, 2e-4) ** 2)
         if len(X) < 2 or max(X) - min(X) < 18 / 365.25: return
         sw = sum(W); mx = sum(w * x for w, x in zip(W, X)) / sw; my = sum(w * y for w, y in zip(W, Y)) / sw; sx = sum(w * (x - mx) ** 2 for w, x in zip(W, X)); k = sum(w * (x - mx) * (y - my) for w, x, y in zip(W, X, Y)) / sx; se = 100 / math.sqrt(sx)
         if abs(k) < 3 and se < 60: new.setdefault(t, {})[int(d.replace("-", ""))] = [round(100 * k, 2), round(se, 2)]
