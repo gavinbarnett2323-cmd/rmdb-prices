@@ -36,10 +36,14 @@ jobs:
         run: |
           git config user.name  "us-borrowing-relay-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add relay/us_borrowing.json.gz
-          git diff --staged --quiet && echo "nothing to commit" && exit 0
-          git commit -m "us borrowing $(date -u +%F\ %H:%M)"
-          for i in 1 2 3 4 5; do git pull --rebase --autostash origin main && git push && break || sleep 5; done
+          cp relay/us_borrowing.json.gz /tmp/new.gz   # put this run's file on top of whatever main holds now (two runs in a row used to lose the second one)
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/new.gz relay/us_borrowing.json.gz && git add relay/us_borrowing.json.gz
+            git diff --staged --quiet && echo "nothing to commit" && exit 0
+            git commit -q -m "us borrowing $(date -u +%F\ %H:%M)" && git push && exit 0
+            sleep 5
+          done
+          echo "not pushed"; exit 1
   options:
     runs-on: ubuntu-latest
     timeout-minutes: 340
@@ -64,7 +68,11 @@ jobs:
         run: |
           git config user.name  "us-borrowing-relay-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add relay/us_borrowing_options.json.gz
-          git diff --staged --quiet && echo "nothing to commit" && exit 0
-          git commit -m "us borrowing, options $(date -u +%F\ %H:%M)"
-          for i in 1 2 3 4 5; do git pull --rebase --autostash origin main && git push && break || sleep 5; done
+          cp relay/us_borrowing_options.json.gz /tmp/new.gz   # put this run's file on top of whatever main holds now (two runs in a row used to lose the second one)
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/new.gz relay/us_borrowing_options.json.gz && git add relay/us_borrowing_options.json.gz
+            git diff --staged --quiet && echo "nothing to commit" && exit 0
+            git commit -q -m "us borrowing, options $(date -u +%F\ %H:%M)" && git push && exit 0
+            sleep 5
+          done
+          echo "not pushed"; exit 1
