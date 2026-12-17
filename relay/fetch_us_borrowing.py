@@ -23,7 +23,7 @@ import csv, datetime as dt, functools, gzip, io, json, math, os, re, struct, sub
 import requests
 
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT, OPT = os.path.join(HERE, "us_borrowing.json.gz"), os.path.join(HERE, "us_borrowing_options.json.gz")
-SVER = 4   # the same for the bank deals
+SVER = 5   # the same for the bank deals
 VER = 3   # raise it when the arithmetic changes: the next run works the whole history out again
 S = requests.Session(); NOW = dt.datetime.now(dt.timezone.utc)
 OFR = {"pb": "FPF-BORROW_PRIMEBROKER_SUM", "eqlev": "FPF-STRATEGY_EQUITY_LEVERAGERATIO_GAVWMEAN", "eqbor": "FPF-STRATEGY_EQUITY_BORROWING_SUM", "eqlong": "FPF-ASSETCLASS_EQUITIES_LGNE_SUM", "eqshort": "FPF-ASSETCLASS_EQUITIES_SGNE_SUM", "use": "SCOOS-NET_HF_LEVERAGEUSE"}
@@ -125,8 +125,18 @@ def plain(s):
 NOISE = set("INC CORP CORPORATION CO COMPANY LTD LIMITED PLC LLC LP NV SA AG SE THE CLASS CL A B COM COMMON STOCK STK ORD SHS SHARES ADR SPONSORED SWAP TRS TOTAL RETURN EQUITY USD NEW HOLDINGS HLDGS HOLDING HLDG GROUP N/A NA".split())
 
 
-def quarter(q, U, CU, miss=None, fresh=False):
-    """-> rows [report date, ticker, L or S, dollars in millions, rate over the base, bank, base]. miss: a list that collects the big deals left out, and why"""
+# deals on an index itself go to the fund people know it by
+INDEX = {"S P 500": "SPY", "NASDAQ 100": "QQQ", "RUSS 2000": "IWM", "RUSSELL 2000": "IWM", "ICE SEMICONDUCTOR": "SOXX", "NYSE SEMICONDUCTOR": "SOXX", "TECHNOLOGY SELECT SECTOR": "XLK", "FINANCIAL SELECT SECTOR": "XLF", "FINANCIALS SELECT SECTOR": "XLF",
+         "ENERGY SELECT SECTOR": "XLE", "HEALTH CARE SELECT SECTOR": "XLV", "UTILITIES SELECT SECTOR": "XLU", "INDUSTRIAL SELECT SECTOR": "XLI", "INDUSTRIALS SELECT SECTOR": "XLI", "REAL ESTATE SELECT SECTOR": "XLRE", "CONSUMER DISCRETIONARY SELECT SECTOR": "XLY",
+         "S P BIOTECHNOLOGY SELECT INDUSTRY": "XBI", "S P REGIONAL BANKS SELECT INDUSTRY": "KRE", "DOW JONES INDUSTRIAL AVERAGE": "DIA", "FTSE CHINA 50": "FXI", "MSCI EMERGING MARKETS": "EEM", "MSCI SOUTH KOREA": "EWY", "NYSE ARCA GOLD MINERS": "GDX", "GOLD MINERS": "GDX"}
+SMALL = set("INDEX INDX SMALL ETF CAPPED TRUST ISHARES SPDR FUND TR ICE DAILY BULL BEAR 2X 3X".split()) - {"ICE"}
+
+
+def index_of(s): return INDEX.get(" ".join(w for w in plain(s).split() if w not in SMALL))
+
+
+def quarter(q, U, CU, miss=None, fresh=False, funds=None):
+    """-> rows [report date, ticker, L or S, dollars in millions, rate over the base, bank, base, which fund]. funds: {fund id: [number, name]}, filled as they come up. miss: a list that collects the big deals left out, and why"""
     z = Zip("https://www.sec.gov/files/dera/data/form-n-port-data-sets/%s_nport.zip" % q); h, it = table(z, "DESC_REF_OTHER"); ref, raw = {}, {}
     for r in it: raw.setdefault(r[h["HOLDING_ID"]], []).append(r[2:9])
     hc, hi, ht = (h[k] - 2 for k in ("CUSIP", "ISIN", "TICKER")); real = lambda s: s if len(s) == 9 and len(set(s)) > 2 else ""
@@ -139,7 +149,7 @@ def quarter(q, U, CU, miss=None, fresh=False):
     for r in it:
         i = r[h["HOLDING_ID"]]; m = abs(num(r[h["NOTIONAL_AMOUNT"]]) or 0) if len(r) > h["NOTIONAL_AMOUNT"] else 0
         if ref.get(i) and r[h["CURRENCY_CODE"]] in ("USD", ""): sw[i] = r
-        elif i not in raw and r[h["CURRENCY_CODE"]] in ("USD", "", "N/A") and "Fixed" not in (r[h["FIXED_OR_FLOATING_RECEIPT"]], r[h["FIXED_OR_FLOATING_PAYMENT"]]): sw[i] = r; own.add(i)   # no line on what it follows: the holding's own name says
+        elif i not in raw and r[h["CURRENCY_CODE"]] in ("USD", "", "N/A") and "Fixed" not in (r[h["FIXED_OR_FLOATING_RECEIPT"]], r[h["FIXED_OR_FLOATING_PAYMENT"]]): sw[i] = r; own.add(i)   # no line on what it follows: the contract's own words or the holding's name say
         elif miss is not None and m > 5e7 and i in raw and r[h["CURRENCY_CODE"]] in ("USD", "") and len(raw[i]) < 5: miss.append(["more than one name", round(m / 1e6), raw[i], "|".join(r[2:])[:260]])
     names, isbank = {}, functools.lru_cache(None)(lambda s: any(re.search(b, s.lower()) for b, _ in BANKS))
     h, it = table(z, "DERIVATIVE_COUNTERPARTY"); cp = {}
@@ -151,7 +161,9 @@ def quarter(q, U, CU, miss=None, fresh=False):
         if len(r) <= d: continue
         if r[a] in sw:
             hold[r[a]] = (r[b], r[c])
-            if r[a] in own: t = h.get("ISSUER_TITLE", n); L = [r[n], r[t]]; raw[r[a]] = [L]; nm = next((plain(x) for x in L if plain(x) not in ("", "N") and not isbank(x)), ""); ref[r[a]] = (real(r[e].strip().upper()), "", "", nm)
+            if r[a] in own:
+                m = re.search(r"Swap Contract of ([^|]+)", "|".join(sw[r[a]])); t = h.get("ISSUER_TITLE", n); L = ([m.group(1)] if m else []) + [r[t], r[n]]; raw[r[a]] = [L]; k = re.search(r"Daily ([A-Z]{1,5}) (?:Bull|Bear)", r[t])
+                ref[r[a]] = (real(r[e].strip().upper()), k.group(1) if k and k.group(1) in U else "", "", next((plain(x) for x in L if plain(x) not in ("", "N") and not isbank(x)), ""))
         elif r[d] == "EC" and real(r[e]):
             eq[r[a]] = cu = r[e].upper()
             k = plain(r[n]); v = names.setdefault(k, {}); v[cu] = v.get(cu, 0) + 1
@@ -162,12 +174,20 @@ def quarter(q, U, CU, miss=None, fresh=False):
             if c and len(r) > b and r[b]: t = re.sub(r"[^A-Z0-9]", "", r[b].upper().split(" ")[0]); vote.setdefault(c, {}); vote[c][t] = vote[c].get(t, 0) + 1
         for c, v in vote.items():
             if fresh or c not in CU: CU[c] = max(v.items(), key=lambda x: x[1])[0]
-    out = []
+    who = {}
+    try:
+        h, it = table(z, "FUND_REPORTED_INFO"); a, b, c = (h[k] for k in ("ACCESSION_NUMBER", "SERIES_ID", "SERIES_NAME"))
+        for r in it: who[r[a]] = (r[b] if r[b] not in ("", "N/A") else r[c], r[c])
+    except Exception as e: print(q, "no fund names:", type(e).__name__, str(e)[:80], flush=True)
+    out = []; funds = {} if funds is None else funds
     for i, r in sw.items():
         big = miss is not None and abs(num(r[H["NOTIONAL_AMOUNT"]]) or 0) > 5e7 if len(r) > H["NOTIONAL_AMOUNT"] else False; why = lambda s: miss.append([s, round(abs(num(r[H["NOTIONAL_AMOUNT"]]) or 0) / 1e6), raw.get(i, [])[:2], "|".join(r[2:])[:260]]) if big and any(ref.get(i) or ()) else None   # noqa
         if i not in hold: why("no holding row"); continue
         cu, tk, isin, nm = ref[i]; t = CU.get(cu) or CU.get(isin[2:11] if isin.startswith("US") else "") or (tk if tk in U else None)
-        if t is None: v = names.get(nm); t = CU.get(max(v.items(), key=lambda x: x[1])[0]) if v else None
+        for k in ([plain(x) for x in raw[i][0] if not isbank(x)] if i in own else [nm]) if t is None else ():
+            v = names.get(k) if k not in ("", "N") else None
+            if v and t not in U: t = CU.get(max(v.items(), key=lambda x: x[1])[0])
+        if t not in U: t = next((y for y in (index_of(w) for x in raw[i] for w in x[:2] + x[2:3] * (i in own)) if y), t)
         if t not in U: why("not on the list: %s" % t); continue
         g = lambda k: r[H[k]] if len(r) > H[k] else ""; acc, pay = hold[i]; rp, pp = g("FIXED_OR_FLOATING_RECEIPT"), g("FIXED_OR_FLOATING_PAYMENT"); amt = num(g("NOTIONAL_AMOUNT")); rs, ps = num(g("FLOATING_RATE_SPREAD_RECEIPT")), num(g("FLOATING_RATE_SPREAD_PAYMENT"))
         side = "S" if pay == "Short" or (pay != "Long" and (rp == "Floating" and pp != "Floating" or (amt or 0) < 0)) else "L"
@@ -175,20 +195,22 @@ def quarter(q, U, CU, miss=None, fresh=False):
         if rp in ("Other", "") and pp in ("Other", "") and amt: x, ib = 0.0, ""                                  # neither side is spelled out: the amount counts, the rate is blank
         elif side == "L" and pp != "Floating" or side == "S" and rp != "Floating" or x is None or not amt: why("no floating rate on that side, read as %s" % side); continue
         if not -30 <= x <= 60: why("odd rate"); continue                                                       # a rate written in other units, or a price
-        out.append([sub.get(acc, ""), t, side, round(abs(amt) / 1e6, 2), round(x, 4), bank(cp.get(i)), ib[:14]])
+        f = who.get(acc)
+        if f: f = funds.setdefault(f[0], [len(funds), f[1][:60]])[0]
+        out.append([sub.get(acc, ""), t, side, round(abs(amt) / 1e6, 2), round(x, 4), bank(cp.get(i)), ib[:14], f])
     return [r for r in out if r[0]]
 
 
 def swaps(o):
     U = set(t.replace("-", "").replace(".", "") for t in tickers()); new = sorted(U - set(o.get("names") or [])) or (["a new reading of the filings"] if o.get("sv") != SVER else []); o["cusip"] = {} if o.get("sv") != SVER else o.get("cusip") or {}; o["sv"] = SVER; o["names"] = sorted(U | set(o.get("names") or []))
-    if new: print(len(new), "new names, so every quarter is read again:", new[:8], flush=True); o["old"] = o.pop("swaps", {}); o.pop("missed", 0)
-    done = o.setdefault("swaps", {}); CU = o["cusip"]; y, q = 2019, 4; todo = []
+    if new: print(len(new), "new names, so every quarter is read again:", new[:8], flush=True); o["old"] = o.pop("swaps", {}); o.pop("missed", 0); o["funds"] = {}
+    done = o.setdefault("swaps", {}); CU = o["cusip"]; FN = o.setdefault("funds", {}); y, q = 2019, 4; todo = []
     while (y, q) <= (NOW.year, (NOW.month - 1) // 3 + 1): todo.append("%dq%d" % (y, q)); y, q = (y, q + 1) if q < 4 else (y + 1, 1)
     for k in todo[::-1]:   # newest first, so the ticker list starts from today's
         if k in done: continue
         t0 = time.time()
         miss = None if o.get("missed") else []
-        try: done[k] = quarter(k, U, CU, miss, fresh=not any(x > k for x in done)); o["missed"] = o.get("missed") or sorted(miss, key=lambda m: -m[1])[:250]; print(k, len(done[k]), "single stock swaps,", len({r[1] for r in done[k]}), "tickers, %.0fs" % (time.time() - t0), flush=True)
+        try: done[k] = quarter(k, U, CU, miss, fresh=not any(x > k for x in done), funds=FN); o["missed"] = o.get("missed") or sorted(miss, key=lambda m: -m[1])[:250]; print(k, len(done[k]), "single stock swaps,", len({r[1] for r in done[k]}), "tickers, %.0fs" % (time.time() - t0), flush=True)
         except Exception as e: print(k, "not read:", str(e)[:140], flush=True)
         if k not in done and k in (o.get("old") or {}): done[k] = o["old"][k]   # a quarter that can't be read today keeps its last rows
         time.sleep(1)
