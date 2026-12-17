@@ -114,12 +114,16 @@ def num(x):
     except Exception: return None
 
 
-def quarter(q, U, CU):
-    """-> rows [report date, ticker, L or S, dollars in millions, rate over the base, bank, base]"""
-    z = Zip("https://www.sec.gov/files/dera/data/form-n-port-data-sets/%s_nport.zip" % q); h, it = table(z, "DESC_REF_OTHER"); ref = {}
+def quarter(q, U, CU, miss=None):
+    """-> rows [report date, ticker, L or S, dollars in millions, rate over the base, bank, base]. miss: a list that collects the big deals left out, and why"""
+    z = Zip("https://www.sec.gov/files/dera/data/form-n-port-data-sets/%s_nport.zip" % q); h, it = table(z, "DESC_REF_OTHER"); ref, raw = {}, {}
     for r in it:
-        i = r[h["HOLDING_ID"]]; ref[i] = None if i in ref else (r[h["CUSIP"]].upper(), re.sub(r"[^A-Z0-9]", "", r[h["TICKER"]].upper().split(" ")[0]), r[h["ISIN"]].upper())   # a swap on a basket is nobody's rate
-    h, it = table(z, "NONFOREIGN_EXCHANGE_SWAP"); sw = {r[h["HOLDING_ID"]]: r for r in it if ref.get(r[h["HOLDING_ID"]]) and r[h["CURRENCY_CODE"]] in ("USD", "")}; H = h
+        i = r[h["HOLDING_ID"]]; raw.setdefault(i, []).append("|".join(r[2:9])[:110]); ref[i] = None if i in ref else (r[h["CUSIP"]].upper(), re.sub(r"[^A-Z0-9]", "", r[h["TICKER"]].upper().split(" ")[0]), r[h["ISIN"]].upper())   # a swap on a basket is nobody's rate
+    h, it = table(z, "NONFOREIGN_EXCHANGE_SWAP"); sw, H = {}, h
+    for r in it:
+        i = r[h["HOLDING_ID"]]; m = abs(num(r[h["NOTIONAL_AMOUNT"]]) or 0) if len(r) > h["NOTIONAL_AMOUNT"] else 0
+        if ref.get(i) and r[h["CURRENCY_CODE"]] in ("USD", ""): sw[i] = r
+        elif miss is not None and m > 1.5e8: miss.append(["basket or no stock named" if not ref.get(i) else "currency", round(m / 1e6), raw.get(i, ["no reference row"])[:3], "|".join(r[2:])[:260]])
     h, it = table(z, "DERIVATIVE_COUNTERPARTY"); cp = {}
     for r in it:
         if r[h["HOLDING_ID"]] in sw: cp.setdefault(r[h["HOLDING_ID"]], r[h["DERIVATIVE_COUNTERPARTY_NAME"]])
@@ -137,27 +141,29 @@ def quarter(q, U, CU):
         for c, v in vote.items(): CU[c] = max(v.items(), key=lambda x: x[1])[0]
     out = []
     for i, r in sw.items():
-        if i not in hold: continue
+        big = miss is not None and abs(num(r[H["NOTIONAL_AMOUNT"]]) or 0) > 5e7 if len(r) > H["NOTIONAL_AMOUNT"] else False; why = lambda s: miss.append([s, round(abs(num(r[H["NOTIONAL_AMOUNT"]]) or 0) / 1e6), raw.get(i, [])[:2], "|".join(r[2:])[:260]]) if big else None
+        if i not in hold: why("no holding row"); continue
         cu, tk, isin = ref[i]; t = CU.get(cu) or CU.get(isin[2:11] if isin.startswith("US") else "") or (tk if tk in U else None)
-        if t not in U: continue
+        if t not in U: why("not on the list: %s" % t); continue
         g = lambda k: r[H[k]] if len(r) > H[k] else ""; acc, pay = hold[i]; rp, pp = g("FIXED_OR_FLOATING_RECEIPT"), g("FIXED_OR_FLOATING_PAYMENT"); amt = num(g("NOTIONAL_AMOUNT")); rs, ps = num(g("FLOATING_RATE_SPREAD_RECEIPT")), num(g("FLOATING_RATE_SPREAD_PAYMENT"))
         side = "S" if pay == "Short" or (pay != "Long" and (rp == "Floating" and pp != "Floating" or (amt or 0) < 0)) else "L"
         x, ib = (ps, g("FLOATING_RATE_INDEX_PAYMENT")) if side == "L" else (None if rs is None else -rs, g("FLOATING_RATE_INDEX_RECEIPT"))
-        if side == "L" and pp != "Floating" or side == "S" and rp != "Floating" or x is None or not amt: continue
-        if not -30 <= x <= 60: continue                                                       # a rate written in other units, or a price
+        if side == "L" and pp != "Floating" or side == "S" and rp != "Floating" or x is None or not amt: why("no floating rate on that side, read as %s" % side); continue
+        if not -30 <= x <= 60: why("odd rate"); continue                                                       # a rate written in other units, or a price
         out.append([sub.get(acc, ""), t, side, round(abs(amt) / 1e6, 2), round(x, 4), bank(cp.get(i)), ib[:14]])
     return [r for r in out if r[0]]
 
 
 def swaps(o):
     U = set(t.replace("-", "").replace(".", "") for t in tickers()); new = sorted(U - set(o.get("names") or [])); o["names"] = sorted(U | set(o.get("names") or []))
-    if new: print(len(new), "new names, so every quarter is read again:", new[:8], flush=True); o["old"] = o.pop("swaps", {})
+    if new: print(len(new), "new names, so every quarter is read again:", new[:8], flush=True); o["old"] = o.pop("swaps", {}); o.pop("missed", 0)
     done = o.setdefault("swaps", {}); CU = o.setdefault("cusip", {}); y, q = 2019, 4; todo = []
     while (y, q) <= (NOW.year, (NOW.month - 1) // 3 + 1): todo.append("%dq%d" % (y, q)); y, q = (y, q + 1) if q < 4 else (y + 1, 1)
     for k in todo[::-1]:   # newest first, so the ticker list starts from today's
         if k in done: continue
         t0 = time.time()
-        try: done[k] = quarter(k, U, CU); print(k, len(done[k]), "single stock swaps,", len({r[1] for r in done[k]}), "tickers, %.0fs" % (time.time() - t0), flush=True)
+        miss = None if o.get("missed") else []
+        try: done[k] = quarter(k, U, CU, miss); o["missed"] = o.get("missed") or sorted(miss, key=lambda m: -m[1])[:150]; print(k, len(done[k]), "single stock swaps,", len({r[1] for r in done[k]}), "tickers, %.0fs" % (time.time() - t0), flush=True)
         except Exception as e: print(k, "not read:", str(e)[:140], flush=True)
         if k not in done and k in (o.get("old") or {}): done[k] = o["old"][k]   # a quarter that can't be read today keeps its last rows
         time.sleep(1)
