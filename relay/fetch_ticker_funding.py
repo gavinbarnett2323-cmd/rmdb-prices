@@ -13,6 +13,8 @@
 Funding is kept per UTC day and venue as percent a year: [day, above neutral, as charged]. Neutral is the rate a venue charges when nobody is
 leaning (Hyperliquid builds in about 5.5% a year, the others 0 on stocks): the most common rate of that market that month.
 
+size = dollars of open bets right now on Hyperliquid and Bitget (the recent file only).
+
 Writes relay/ticker_funding_recent.json every run (60 days of funding and borrow fees, the last 6 short interest reports) and
 relay/ticker_funding_history.json.gz on a push, a run by hand, Saturdays, or when a new market was filled in. A source that fails is named in
 "status" and keeps the last file's rows. Public data, no keys, display only."""
@@ -68,6 +70,7 @@ def closes():
 
 
 PX = closes()
+SIZE = {}                                                                             # {ticker: {venue: dollars of open bets right now}}: a rate on a tiny market means little
 ALIAS = {"BRK.B": "BRKB", "BRK-B": "BRKB", "BRKB": "BRKB"}
 PROXY = {"SP500": ("SPY", 9.5, 10.6), "XYZ100": ("QQQ", 38.0, 45.0), "GOLD": ("GLD", 10.3, 12.0), "SILVER": ("SLV", 1.02, 1.25)}   # the fund's own index or metal, by price ratio
 
@@ -115,7 +118,7 @@ def hyperliquid(old):
                 continue
             t = match(u["name"].split(":")[-1], float(c["markPx"])); oi = float(c.get("openInterest") or 0) * float(c["markPx"])
             if t and (t not in pick or oi > pick[t][1]):
-                pick[t] = (u["name"], oi)
+                pick[t] = (u["name"], oi); SIZE.setdefault(t, {})["hl"] = int(oi)
     out, late = {}, []
     for t, (coin, _) in sorted(pick.items(), key=lambda z: -z[1][1]):
         have = old.get(t, {}).get("hl") or []
@@ -137,11 +140,12 @@ def hyperliquid(old):
 
 
 def bitget(old):
-    B = "https://api.bitget.com/api/v2/mix/market/"; px = {x["symbol"]: float(x.get("markPrice") or 0) for x in get(B + "tickers?productType=usdt-futures").json()["data"]}; out = {}
+    B = "https://api.bitget.com/api/v2/mix/market/"; K = {x["symbol"]: x for x in get(B + "tickers?productType=usdt-futures").json()["data"]}; px = {k: float(x.get("markPrice") or 0) for k, x in K.items()}; out = {}
     for c in get(B + "contracts?productType=usdt-futures").json()["data"]:
         t = match(c["baseCoin"], px.get(c["symbol"])) if c.get("isRwa") == "YES" else None
         if not t:
             continue
+        SIZE.setdefault(t, {})["bg"] = int(float(K[c["symbol"]].get("holdingAmount") or 0) * px[c["symbol"]])
         have = old.get(t, {}).get("bg") or []; stop = have[-1][0] if have else "20250101"; pr = []
         for p in range(1, 40):
             rows = get(B + "history-fund-rate?symbol=%s&productType=usdt-futures&pageSize=100&pageNo=%d" % (c["symbol"], p)).json().get("data") or []; time.sleep(0.12)
@@ -167,6 +171,8 @@ def gate(old):
 
 def binance(old):
     """Binance's public data bucket: a file a month per market, so the newest month is missing until it ends"""
+    for t in ("LTC", "COMP"):                                                          # two coins the first run took for stocks
+        old.get(t, {}).pop("bn", None)
     L, D = "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision", "https://data.binance.vision/"; names, mark = [], ""
     import re
     while True:
@@ -196,6 +202,10 @@ def binance(old):
             for r in zf(get(D + k)):
                 if r and r[0].isdigit():
                     pr.append((int(r[0]) // 60000 * 60000, float(r[2])))
+        if t != "BTC" and pr:                                                          # no stock had a perpetual before October 2025: older rows are a crypto coin with the same name
+            if any(day(x[0]) == "20250930" for x in pr) and any(day(x[0]) == "20251001" for x in pr):
+                continue                                                               # and that coin still trades (Litecoin as LTC), so this is not the stock
+            pr = [x for x in pr if x[0] >= 1759276800000]
         if pr:
             out[t] = daily(pr)
         elif have:
@@ -404,7 +414,7 @@ def main():
         raise SystemExit("every source failed")
     doc = {"_doc": "Funding, borrow fee and short interest per ticker (relay/fetch_ticker_funding.py). perps: {ticker: {venue: [[day, above neutral %/yr, as charged %/yr]]}}. Public data, display only.", "generated_utc": NOW.strftime("%Y-%m-%dT%H:%MZ"), "status": st}
     cut = (NOW - dt.timedelta(days=KEEP)).strftime("%Y%m%d"); rec = {t: {k: r for k, rows in v.items() if (r := [x for x in rows if x[0] >= cut])} for t, v in perps.items()}
-    json.dump({**doc, "perps": {t: v for t, v in rec.items() if v}, "borrow": {d: v for d, v in fee.items() if d >= cut}, "short": {d: si[d] for d in sorted(si)[-KEEP_SI:]}, "lev": {t: r for t, v in lv.items() if (r := [x for x in v if x[0] >= cut])}, "svol": wide(sv, 42)}, open(RECENT, "w"), separators=(",", ":"))
+    json.dump({**doc, "perps": {t: v for t, v in rec.items() if v}, "borrow": {d: v for d, v in fee.items() if d >= cut}, "short": {d: si[d] for d in sorted(si)[-KEEP_SI:]}, "lev": {t: r for t, v in lv.items() if (r := [x for x in v if x[0] >= cut])}, "svol": wide(sv, 42), "size": SIZE}, open(RECENT, "w"), separators=(",", ":"))
     if full or new or NOW.weekday() == 5:
         with open(HIST, "wb") as f:
             f.write(gzip.compress(json.dumps({**doc, "perps": perps, "borrow": fee, "short": si, "lev": lv, "svol": wide(sv)}, separators=(",", ":")).encode(), 9, mtime=0))
