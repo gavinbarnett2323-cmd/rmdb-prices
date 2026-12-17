@@ -18,12 +18,12 @@ Three parts, each its own step of us_borrowing.yml:
            still to come are a guess from last year's dates and the last payment, so the newest 100 days are worked out again on every run
 Writes relay/us_borrowing.json.gz (market + swaps) and relay/us_borrowing_options.json.gz. Public data, no keys, display only.
 CANONICAL COPY: Investing/engine/relay/ in the vault."""
-import csv, datetime as dt, gzip, io, json, math, os, re, struct, subprocess, sys, time, traceback, zlib
+import csv, datetime as dt, functools, gzip, io, json, math, os, re, struct, subprocess, sys, time, traceback, zlib
 
 import requests
 
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT, OPT = os.path.join(HERE, "us_borrowing.json.gz"), os.path.join(HERE, "us_borrowing_options.json.gz")
-SVER = 3   # the same for the bank deals
+SVER = 4   # the same for the bank deals
 VER = 3   # raise it when the arithmetic changes: the next run works the whole history out again
 S = requests.Session(); NOW = dt.datetime.now(dt.timezone.utc)
 OFR = {"pb": "FPF-BORROW_PRIMEBROKER_SUM", "eqlev": "FPF-STRATEGY_EQUITY_LEVERAGERATIO_GAVWMEAN", "eqbor": "FPF-STRATEGY_EQUITY_BORROWING_SUM", "eqlong": "FPF-ASSETCLASS_EQUITIES_LGNE_SUM", "eqshort": "FPF-ASSETCLASS_EQUITIES_SGNE_SUM", "use": "SCOOS-NET_HF_LEVERAGEUSE"}
@@ -116,6 +116,7 @@ def num(x):
     except Exception: return None
 
 
+@functools.lru_cache(200000)
 def plain(s):
     """a company's name without the parts that funds write in different ways"""
     s = re.sub(r"[^A-Z0-9 ]", " ", (s or "").upper().replace(".COM", " ").replace("'", "")); return " ".join(w for w in s.split() if w not in NOISE)
@@ -134,12 +135,13 @@ def quarter(q, U, CU, miss=None, fresh=False):
         one = lambda k, f: next((f(x[k]) for x in L if len(x) > k and f(x[k])), ""); nm = L[0][0]
         ref[i] = (one(hc, lambda s: real(s.strip().upper())), one(ht, lambda s: "" if s.strip().upper() in ("N/A", "NA") else re.sub(r"[^A-Z0-9]", "", s.upper().split(" ")[0] if s.strip() else "")), one(hi, lambda s: s.strip().upper() if len(s.strip()) == 12 else ""),
                   plain(nm) if plain(nm) not in ("", "N") and not any(re.search(b, nm.lower()) for b, _ in BANKS) and (len(L[0]) < 2 or plain(L[0][1]) in ("", "N", plain(nm))) else "")
-    h, it = table(z, "NONFOREIGN_EXCHANGE_SWAP"); sw, H = {}, h
+    h, it = table(z, "NONFOREIGN_EXCHANGE_SWAP"); sw, H, own = {}, h, set()
     for r in it:
         i = r[h["HOLDING_ID"]]; m = abs(num(r[h["NOTIONAL_AMOUNT"]]) or 0) if len(r) > h["NOTIONAL_AMOUNT"] else 0
         if ref.get(i) and r[h["CURRENCY_CODE"]] in ("USD", ""): sw[i] = r
+        elif i not in raw and r[h["CURRENCY_CODE"]] in ("USD", "", "N/A") and "Fixed" not in (r[h["FIXED_OR_FLOATING_RECEIPT"]], r[h["FIXED_OR_FLOATING_PAYMENT"]]): sw[i] = r; own.add(i)   # no line on what it follows: the holding's own name says
         elif miss is not None and m > 5e7 and i in raw and r[h["CURRENCY_CODE"]] in ("USD", "") and len(raw[i]) < 5: miss.append(["more than one name", round(m / 1e6), raw[i], "|".join(r[2:])[:260]])
-    lost = {ref[i][3] for i in sw if ref[i][3] and not (ref[i][0] or ref[i][2].startswith("US") or ref[i][1] in U)}; names = {}   # deals that name the company and give no usable number
+    names, isbank = {}, functools.lru_cache(None)(lambda s: any(re.search(b, s.lower()) for b, _ in BANKS))
     h, it = table(z, "DERIVATIVE_COUNTERPARTY"); cp = {}
     for r in it:
         if r[h["HOLDING_ID"]] in sw: cp.setdefault(r[h["HOLDING_ID"]], r[h["DERIVATIVE_COUNTERPARTY_NAME"]])
@@ -147,12 +149,12 @@ def quarter(q, U, CU, miss=None, fresh=False):
     h, it = table(z, "FUND_REPORTED_HOLDING"); a, b, c, d, e, n = (h[k] for k in ("HOLDING_ID", "ACCESSION_NUMBER", "PAYOFF_PROFILE", "ASSET_CAT", "ISSUER_CUSIP", "ISSUER_NAME")); hold, eq = {}, {}
     for r in it:
         if len(r) <= d: continue
-        if r[a] in sw: hold[r[a]] = (r[b], r[c])
+        if r[a] in sw:
+            hold[r[a]] = (r[b], r[c])
+            if r[a] in own: t = h.get("ISSUER_TITLE", n); L = [r[n], r[t]]; raw[r[a]] = [L]; nm = next((plain(x) for x in L if plain(x) not in ("", "N") and not isbank(x)), ""); ref[r[a]] = (real(r[e].strip().upper()), "", "", nm)
         elif r[d] == "EC" and real(r[e]):
             eq[r[a]] = cu = r[e].upper()
-            if lost:
-                k = plain(r[n])
-                if k in lost: names.setdefault(k, {}); names[k][cu] = names[k].get(cu, 0) + 1
+            k = plain(r[n]); v = names.setdefault(k, {}); v[cu] = v.get(cu, 0) + 1
     if fresh or len(CU) < 3000 or q.endswith("q4"):   # which ticker a CUSIP is: from the funds' own stock holdings, the ticker most of them write. The newest quarter wins
         h, it = table(z, "IDENTIFIERS"); vote = {}; a, b = h["HOLDING_ID"], h["IDENTIFIER_TICKER"]
         for r in it:
@@ -162,7 +164,7 @@ def quarter(q, U, CU, miss=None, fresh=False):
             if fresh or c not in CU: CU[c] = max(v.items(), key=lambda x: x[1])[0]
     out = []
     for i, r in sw.items():
-        big = miss is not None and abs(num(r[H["NOTIONAL_AMOUNT"]]) or 0) > 5e7 if len(r) > H["NOTIONAL_AMOUNT"] else False; why = lambda s: miss.append([s, round(abs(num(r[H["NOTIONAL_AMOUNT"]]) or 0) / 1e6), raw.get(i, [])[:2], "|".join(r[2:])[:260]]) if big and any(ref[i]) else None   # noqa
+        big = miss is not None and abs(num(r[H["NOTIONAL_AMOUNT"]]) or 0) > 5e7 if len(r) > H["NOTIONAL_AMOUNT"] else False; why = lambda s: miss.append([s, round(abs(num(r[H["NOTIONAL_AMOUNT"]]) or 0) / 1e6), raw.get(i, [])[:2], "|".join(r[2:])[:260]]) if big and any(ref.get(i) or ()) else None   # noqa
         if i not in hold: why("no holding row"); continue
         cu, tk, isin, nm = ref[i]; t = CU.get(cu) or CU.get(isin[2:11] if isin.startswith("US") else "") or (tk if tk in U else None)
         if t is None: v = names.get(nm); t = CU.get(max(v.items(), key=lambda x: x[1])[0]) if v else None
