@@ -39,6 +39,8 @@ import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 
 import requests
+import warnings
+warnings.filterwarnings("ignore", category=DeprecationWarning)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 NOW = datetime.datetime.now(datetime.timezone.utc)
@@ -258,7 +260,7 @@ def own_ticker(t, today, r):
     pick = ([lo[-1]] if lo else []) + ([hi[0]] if hi else [])
     spot = None
     try: spot = float(tk.fast_info["last_price"])
-    except Exception: pass
+    except Exception: pass   # yfinance warns fast_info is deprecated; the chain's own underlying price is the fallback below
     vs, atm, p90, n = [], [], [], 0
     for e, d in pick:
         ch = tk.option_chain(e)
@@ -327,23 +329,40 @@ def block_own(OUT, PREV, uni):
     except Exception:
         pass
     old = [x for x in read_rows(os.path.join(PREV, "own.csv.gz")) if x[0] != today]
-    rows, errs, none = [], {}, 0
+    rows, errs, empty = [], {}, []
+    pause = [0.0]   # a shared cool down: Yahoo rate limits the whole runner, so every thread waits it out
 
-    def one(t):
-        nonlocal none
-        for k in range(3):
+    def one(t, slow):
+        msg = ""
+        for k in range(4):
+            wait = pause[0] - time.time()
+            if wait > 0: time.sleep(wait)
+            time.sleep(slow)
             try:
                 x = own_ticker(t, today, r)
                 with LOCK:
-                    if x: rows.append(x)
-                    else: none += 1
+                    if x: rows.append(x); errs.pop(t, None)
+                    else: empty.append(t)
                 return
             except Exception as e:
                 msg = "%s: %s" % (type(e).__name__, str(e)[:120])
-                time.sleep(3 + 5 * k)
+                if "RateLimit" in msg or "Too Many" in msg:
+                    with LOCK: pause[0] = max(pause[0], time.time() + 90)
+                else:
+                    time.sleep(3 + 5 * k)
         with LOCK: errs[t] = msg
-    with ThreadPoolExecutor(4) as ex:
-        list(ex.map(one, uni))
+    with ThreadPoolExecutor(2) as ex:
+        list(ex.map(lambda t: one(t, 0.8), uni))
+    # an empty options list is also what a rate limited answer looks like, so the empties and the errors get one slow
+    # second pass after a cool down
+    again = sorted(set(empty) | set(errs))
+    log("own: first pass %d rows, %d empty, %d errors; second pass on %d" % (len(rows), len(empty), len(errs), len(again)))
+    empty.clear()
+    if again:
+        time.sleep(120)
+        for t in again:
+            one(t, 1.5)
+    none = len(set(empty))
     allr = sorted(old + rows, key=lambda x: (x[1], x[0]))
     write_rows(os.path.join(OUT, "own.csv.gz"), OH, allr)
     return {"date": today, "rate": r, "today_rows": len(rows), "no_options": none, "n_errors": len(errs),
