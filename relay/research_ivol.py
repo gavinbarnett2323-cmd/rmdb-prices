@@ -7,8 +7,8 @@ No free source publishes a ready made index for single stocks, so this job build
 
   dolt   DoltHub's public database post-no-preference/options, table volatility_history: a 30 day implied volatility
          (iv_current) and a realized volatility (hv_current) per stock per day, 2021 on (weekly at first, then three
-         days a week, now every weekday). Pulled through DoltHub's free SQL API, no key. A ticker seen for the first
-         time gets its whole history; after that only the days after the last one already stored.
+         days a week, now every weekday). Pulled through DoltHub's free CSV API, no key: the whole table in one streamed
+         download each run, kept only for the tickers here.
   fred   Cboe's volatility indexes on FRED, no key: VIX and its 3 month, Nasdaq 100, Russell 2000, Dow, emerging
          markets, Brazil, gold, oil, and the five single stock indexes Cboe still publishes (Apple, Amazon, Google,
          Goldman Sachs, IBM), daily from 2010 or earlier. Built the way DVOL and the VIX are built.
@@ -147,88 +147,63 @@ def drow(x, t):
     return [x["date"], t, f("iv_current"), f("hv_current"), f("iv_year_high"), f("iv_year_low")]
 
 
-def dolt_ticker(t, after):
-    rows, last = [], after
-    for _ in range(40):
-        sql = ("SELECT date, iv_current, hv_current, iv_year_high, iv_year_low FROM volatility_history WHERE act_symbol='%s' "
-               "AND date > '%s' ORDER BY date LIMIT 1000" % (dsym(t).replace("'", ""), last))
-        got, st = dq(sql)
-        rows += [drow(x, t) for x in got]
-        if len(got) < 1000 and st != "RowLimit":
-            break
-        if not got:
-            break
-        last = got[-1]["date"]
-    return rows
-
-
-def dolt_since(after, want):
-    """every symbol's rows after a date, keyset paged; kept only for the universe"""
-    rows, d, s = [], after, ""
-    back = {dsym(t): t for t in want}
-    for _ in range(400):
-        sql = ("SELECT date, act_symbol, iv_current, hv_current, iv_year_high, iv_year_low FROM volatility_history "
-               "WHERE date > '%s' OR (date = '%s' AND act_symbol > '%s') ORDER BY date, act_symbol LIMIT 1000" % (d, d, s)) if s else \
-              ("SELECT date, act_symbol, iv_current, hv_current, iv_year_high, iv_year_low FROM volatility_history "
-               "WHERE date > '%s' ORDER BY date, act_symbol LIMIT 1000" % d)
-        got, st = dq(sql)
-        for x in got:
-            if x["act_symbol"] in back:
-                rows.append(drow(x, back[x["act_symbol"]]))
-        if (len(got) < 1000 and st != "RowLimit") or not got:
-            break
-        d, s = got[-1]["date"], got[-1]["act_symbol"].replace("'", "")
-    return rows
+DOLT_CSV = "https://www.dolthub.com/csv/post-no-preference/options/master/volatility_history"
 
 
 def block_dolt(OUT, PREV, uni):
+    """the whole volatility_history table through DoltHub's CSV API (one streamed download), kept only for the universe.
+    Bulk SQL queries proved too slow (40 seconds or more each, 2026-12-17), so the table is read in one pass every run."""
     old = read_rows(os.path.join(PREV, "dolt.csv.gz"))
-    have = {}
-    for r in old:
-        have[r[1]] = max(have.get(r[1], ""), r[0])
     keep = {(r[0], r[1]): r for r in old}
-    new_t = [t for t in uni if t not in have]
-    errs, n_new = {}, 0
-    # 1. whole history for tickers not seen before (a ticker DoltHub does not carry stays "not seen" and is asked again
-    #    only once a week, so a missing name does not cost a request every day)
-    tried = {}
-    p = os.path.join(PREV, "dolt_tried.json")
-    if os.path.exists(p):
-        try: tried = json.load(open(p))
-        except Exception: tried = {}
-    week_ago = (NOW - datetime.timedelta(days=7)).strftime("%Y-%m-%d")
-    ask = [t for t in new_t if tried.get(t, "") < week_ago]
-    log("dolt: %d tickers new, %d asked" % (len(new_t), len(ask)))
+    back = {dsym(t): t for t in uni}
+    t0, n_all, n_kept, bad, nbytes = time.time(), 0, 0, 0, [0]
+    last_err = None
+    for k in range(3):
+        try:
+            with S.get(DOLT_CSV, stream=True, timeout=(60, 900)) as r:
+                if r.status_code != 200:
+                    raise RuntimeError("HTTP %d" % r.status_code)
 
-    def one(t):
-        try:
-            rows = dolt_ticker(t, "2000-01-01")
-            with LOCK:
-                for r in rows: keep[(r[0], r[1])] = r
-                tried[t] = NOW.strftime("%Y-%m-%d")
-            return len(rows)
+                def lines():
+                    for raw in r.iter_lines(chunk_size=1 << 20):
+                        nbytes[0] += len(raw) + 1
+                        yield raw.decode("utf-8", "replace")
+                rd = csv.reader(lines())
+                head = next(rd)
+                ix = {h: n for n, h in enumerate(head)}
+                need = ["date", "act_symbol", "iv_current", "hv_current", "iv_year_high", "iv_year_low"]
+                miss = [h for h in need if h not in ix]
+                if miss:
+                    raise RuntimeError("columns missing: %s (have %s)" % (miss, head))
+                for row in rd:
+                    n_all += 1
+                    if n_all % 1000000 == 0:
+                        log("dolt: %d rows read, %d kept, %.0f MB, %.0f s" % (n_all, n_kept, nbytes[0] / 1e6, time.time() - t0))
+                    try:
+                        t = back.get(row[ix["act_symbol"]])
+                    except IndexError:
+                        bad += 1; continue
+                    if not t:
+                        continue
+                    x = {h: row[ix[h]] for h in need}
+                    keep[(x["date"], t)] = drow(x, t); n_kept += 1
+            last_err = None
+            break
         except Exception as e:
-            with LOCK: errs[t] = str(e)[:160]
-            return 0
-    with ThreadPoolExecutor(6) as ex:
-        n_new = sum(ex.map(one, ask))
-    # 2. every symbol's newest days, from the oldest last date among names already stored (capped at 60 days back)
-    n_inc = 0
-    if have:
-        start = max(min(have.values()), (NOW - datetime.timedelta(days=60)).strftime("%Y-%m-%d"))
-        try:
-            rows = dolt_since(start, [t for t in uni if t in have])
-            for r in rows: keep[(r[0], r[1])] = r
-            n_inc = len(rows)
-        except Exception as e:
-            errs["_since"] = str(e)[:200]
+            last_err = "%s: %s" % (type(e).__name__, str(e)[:200])
+            log("dolt: try %d failed after %d rows: %s" % (k + 1, n_all, last_err))
+            n_all = n_kept = 0; nbytes[0] = 0
+            time.sleep(20 + 40 * k)
+    if last_err:
+        raise RuntimeError(last_err)
     rows = sorted(keep.values(), key=lambda r: (r[1], r[0]))
     write_rows(os.path.join(OUT, "dolt.csv.gz"), DH, rows)
-    json.dump(tried, open(os.path.join(OUT, "dolt_tried.json"), "w"))
     tick = {}
     for r in rows: tick[r[1]] = r[0]
-    return {"rows": len(rows), "tickers": len(tick), "new_rows_backfill": n_new, "new_rows_daily": n_inc,
-            "newest": max(tick.values()) if tick else None, "n_errors": len(errs), "errors": dict(list(errs.items())[:20])}
+    first = min((r[0] for r in rows), default=None)
+    return {"rows": len(rows), "tickers": len(tick), "table_rows": n_all, "kept": n_kept, "bad_lines": bad, "mb": round(nbytes[0] / 1e6, 1),
+            "seconds": round(time.time() - t0), "first": first, "newest": max(tick.values()) if tick else None,
+            "not_in_dolthub": len([t for t in uni if t not in tick])}
 
 
 # ---------------------------------------------------------------- own (Yahoo chains, VIX method)
@@ -396,7 +371,7 @@ def main():
             REP["blocks"][b] = fn(OUT, PREV, uni)
         except Exception as e:
             REP["blocks"][b] = {"error": "%s: %s" % (type(e).__name__, str(e)[:200]), "trace": traceback.format_exc()[-1200:], "kept_last_run": True}
-            for f in {"fred": ["fred.json"], "dolt": ["dolt.csv.gz", "dolt_tried.json"], "own": ["own.csv.gz"]}.get(b, []):
+            for f in {"fred": ["fred.json"], "dolt": ["dolt.csv.gz"], "own": ["own.csv.gz"]}.get(b, []):
                 if os.path.exists(os.path.join(PREV, f)) and not os.path.exists(os.path.join(OUT, f)):
                     shutil.copyfile(os.path.join(PREV, f), os.path.join(OUT, f))
         secs[b] = round(time.time() - t0)
