@@ -6,8 +6,8 @@ The BTC stress section has DVOL, Deribit's 30 day implied volatility index. Gavi
 No free source publishes a ready made index for single stocks, so this job builds the record from three places:
 
   dolt   DoltHub's public database post-no-preference/options, table volatility_history: a 30 day implied volatility
-         (iv_current) and a realized volatility (hv_current) per stock per day, 2021 on (weekly at first, then three
-         days a week, now every weekday). Pulled through DoltHub's free CSV API, no key: the whole table in one streamed
+         (iv_current) and a realized volatility (hv_current) per stock per day, February 2019 on (weekly at first, then
+         three days a week, now every weekday). Pulled through DoltHub's free CSV API, no key: the whole table in one streamed
          download each run, kept only for the tickers here.
   fred   Cboe's volatility indexes on FRED, no key: VIX and its 3 month, Nasdaq 100, Russell 2000, Dow, emerging
          markets, Brazil, gold, oil, and the five single stock indexes Cboe still publishes (Apple, Amazon, Google,
@@ -60,7 +60,7 @@ def log(*a):
 
 def universe():
     seen, out = set(), []
-    for fn in ("tickers.txt", "chart_extra.txt"):
+    for fn in ("tickers.txt", "chart_extra.txt", "ivol_extra.txt"):
         p = os.path.join(HERE, fn)
         if not os.path.exists(p):
             continue
