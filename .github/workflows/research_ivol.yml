@@ -1,0 +1,73 @@
+# Options fear data job (2026-12-17). Gavin: "okay lets start tracking this ... look deep", then "bet conduct this plan".
+# Runs relay/research_ivol.py for the tickers in relay/tickers.txt and relay/chart_extra.txt: DoltHub's per stock 30 day
+# implied volatility history (2021 on), Cboe's volatility indexes from FRED (2010 or earlier), and our own 30 day implied
+# volatility from Yahoo's option chains by the VIX method (starts on the first run; no archive of past chains exists).
+# Output goes to the ORPHAN branch research-ivol (folder data/, one commit, replaced each run), never to main.
+# Runs every weekday after the close, by hand, and when this job's files change. A rerun only fetches what is new.
+# Drop at .github/workflows/research_ivol.yml in gavinbarnett2323-cmd/rmdb-prices. Nothing on the decision path reads it.
+name: research-ivol
+on:
+  workflow_dispatch:
+    inputs:
+      blocks:
+        description: "blocks to run, comma separated (fred,dolt,own)"
+        default: ""
+      limit:
+        description: "only the first N tickers, published to smoke/ instead of data/ (0 = all)"
+        default: "0"
+  push:
+    branches: [main]
+    paths:
+      - "relay/research_ivol.py"
+      - ".github/workflows/research_ivol.yml"
+  schedule:
+    - cron: "25 22 * * 1-5"
+permissions:
+  contents: write
+concurrency:
+  group: research-ivol
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      BLOCKS: ${{ github.event.inputs.blocks || '' }}
+      LIMIT: ${{ github.event.inputs.limit || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install
+        run: pip install --quiet requests yfinance pandas
+      - name: Fetch the last run
+        run: |
+          cd "$RUNNER_TEMP"
+          REPO="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          mkdir -p prev/data out
+          if git clone -q --depth 1 --branch research-ivol "$REPO" prevrepo 2>/dev/null; then
+            [ -d prevrepo/data ] && cp -r prevrepo/data/. prev/data/ || true
+            echo "last run found: $(ls prev/data | wc -l) entries"
+          else echo "no research-ivol branch yet"; fi
+      - name: Pull the data
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          P="$RUNNER_TEMP/prev/data"; if [ "$LIMIT" != "0" ]; then P="$RUNNER_TEMP/none"; fi
+          python3 -u relay/research_ivol.py "$RUNNER_TEMP/out" "$P" 2>&1 | tee "$RUNNER_TEMP/out/log.txt"
+          echo "exit=$?" >> "$RUNNER_TEMP/out/log.txt"
+      - name: Publish to the research-ivol branch
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP"
+          DEST=data; if [ "$LIMIT" != "0" ]; then DEST=smoke; fi
+          git config --global user.name "research-ivol-bot"
+          git config --global user.email "actions@users.noreply.github.com"
+          REPO="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          mkdir pub && cd pub && git init -q -b research-ivol && git remote add origin "$REPO"
+          if [ "$DEST" = "smoke" ]; then mkdir -p data && cp -r ../prev/data/. data/ 2>/dev/null || true; mkdir -p smoke && cp -r ../out/. smoke/
+          else mkdir -p data && cp -r ../prev/data/. data/ 2>/dev/null || true; cp -r ../out/. data/; fi
+          date -u +%FT%TZ > "$DEST/DONE"
+          du -sh . ; find . -type f -not -path "./.git/*" -size +40M -exec ls -la {} \;
+          git add -A && git commit -q -m "research-ivol $DEST $(date -u +%F' '%H:%M)"
+          git push -q -f origin research-ivol
