@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-12 15:28 UTC",
+ "generated_at": "2026-12-19 05:59 UTC",
  "period": "12y",
- "n_tickers": 1207,
+ "n_tickers": 1208,
  "gaps": [
   "AES",
   "AVB",
@@ -14,6 +14,7 @@
   "EQR",
   "GOCO",
   "HEIA",
+  "IRDM",
   "JHG",
   "KVUE",
   "OGN",
@@ -180,10 +181,10 @@
     "BLSM",
     "BLX"
    ],
-   "rows": 383753,
-   "bytes": 7110150,
-   "first_date": "2014-12-12",
-   "last_date": "2026-12-11"
+   "rows": 383953,
+   "bytes": 7112684,
+   "first_date": "2014-12-19",
+   "last_date": "2026-12-18"
   },
   {
    "file": "bars_01.parquet",
@@ -339,10 +340,10 @@
     "DDS",
     "DE"
    ],
-   "rows": 392728,
-   "bytes": 7726561,
-   "first_date": "2014-12-12",
-   "last_date": "2026-12-12"
+   "rows": 392917,
+   "bytes": 7764724,
+   "first_date": "2014-12-19",
+   "last_date": "2026-12-19"
   },
   {
    "file": "bars_02.parquet",
@@ -498,10 +499,10 @@
     "GBFH",
     "GD"
    ],
-   "rows": 404426,
-   "bytes": 7803100,
-   "first_date": "2014-12-12",
-   "last_date": "2026-12-12"
+   "rows": 404612,
+   "bytes": 7805322,
+   "first_date": "2014-12-19",
+   "last_date": "2026-12-19"
   },
   {
    "file": "bars_03.parquet",
@@ -612,7 +613,6 @@
     "IPX",
     "IQV",
     "IR",
-    "IRDM",
     "IRM",
     "ISRG",
     "ISTR",
@@ -655,17 +655,17 @@
     "KO",
     "KR",
     "KRC",
-    "KRE"
+    "KRE",
+    "KRMN"
    ],
-   "rows": 411053,
-   "bytes": 7857927,
-   "first_date": "2014-12-12",
-   "last_date": "2026-12-11"
+   "rows": 408671,
+   "bytes": 7820945,
+   "first_date": "2014-12-19",
+   "last_date": "2026-12-18"
   },
   {
    "file": "bars_04.parquet",
    "tickers": [
-    "KRMN",
     "KTOS",
     "L",
     "LAD",
@@ -741,6 +741,7 @@
     "MGM",
     "MHK",
     "MIDD",
+    "MINT",
     "MIR",
     "MITK",
     "MKC",
@@ -816,10 +817,10 @@
     "NTRA",
     "NTRS"
    ],
-   "rows": 403641,
-   "bytes": 7843713,
-   "first_date": "2014-12-12",
-   "last_date": "2026-12-11"
+   "rows": 406353,
+   "bytes": 7885631,
+   "first_date": "2014-12-19",
+   "last_date": "2026-12-18"
   },
   {
    "file": "bars_05.parquet",
@@ -924,6 +925,7 @@
     "PRHI",
     "PRI",
     "PRMB",
+    "PRT",
     "PRTS",
     "PRU",
     "PSA",
@@ -972,17 +974,17 @@
     "RIVN",
     "RJF",
     "RKLB",
-    "RKT",
-    "RL"
+    "RKT"
    ],
-   "rows": 389210,
-   "bytes": 7049252,
-   "first_date": "2014-12-12",
-   "last_date": "2026-12-11"
+   "rows": 388599,
+   "bytes": 7036913,
+   "first_date": "2014-12-19",
+   "last_date": "2026-12-18"
   },
   {
    "file": "bars_06.parquet",
    "tickers": [
+    "RL",
     "RLI",
     "RMD",
     "RNG",
@@ -1131,17 +1133,17 @@
     "TSCO",
     "TSEM",
     "TSLA",
-    "TSM",
-    "TSN"
+    "TSM"
    ],
-   "rows": 387676,
-   "bytes": 7361449,
-   "first_date": "2014-12-12",
-   "last_date": "2026-12-12"
+   "rows": 387867,
+   "bytes": 7356684,
+   "first_date": "2014-12-19",
+   "last_date": "2026-12-19"
   },
   {
    "file": "bars_07.parquet",
    "tickers": [
+    "TSN",
     "TT",
     "TTC",
     "TTD",
@@ -1290,17 +1292,17 @@
     "ZTS",
     "^DJI",
     "^FVX",
-    "^GSPC",
-    "^IRX"
+    "^GSPC"
    ],
-   "rows": 418828,
-   "bytes": 7807875,
-   "first_date": "2014-12-11",
-   "last_date": "2026-12-11"
+   "rows": 419003,
+   "bytes": 7804690,
+   "first_date": "2014-12-18",
+   "last_date": "2026-12-18"
   },
   {
    "file": "bars_08.parquet",
    "tickers": [
+    "^IRX",
     "^NDX",
     "^RUT",
     "^TNX",
@@ -1309,10 +1311,10 @@
     "^VIX3M",
     "^VVIX"
    ],
-   "rows": 21115,
-   "bytes": 497118,
-   "first_date": "2014-12-11",
-   "last_date": "2026-12-11"
+   "rows": 24132,
+   "bytes": 537512,
+   "first_date": "2014-12-18",
+   "last_date": "2026-12-18"
   }
  ],
  "fields": [
@@ -1326,6 +1328,6 @@
   "volume"
  ],
  "adjustment": "adj_close = dividends+splits adjusted (yfinance auto_adjust=False); open/high/low/close are split-adjusted raw prints",
- "rows": 3212430,
+ "rows": 3216107,
  "macro": "see fetch_fred.py / macro_manifest.json (decoupled 2026-09-16)"
 }
