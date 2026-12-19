@@ -1,0 +1,40 @@
+filed money job: 462 tickers, blocks ['insider', 'shortvol', 'company', 'earnings'] sec ua from fetch_flow.py
+  insider page insider-transactions-data-sets 200 83
+  insider page form-345 200 83
+  insider 2026q2 {'filings': 8110, 'rows': 8838, 'plan_filings': 1287}
+  insider 2026q3 {'filings': 5869, 'rows': 7088, 'plan_filings': 1329}
+insider done in 4 s: {"quarters": 83, "reused": 81, "rows": 672198, "first": "2006q1", "last": "2026q3", "links_built": false, "errors": {}}
+  shortvol: days to fetch 9 kept from last run 2105
+  shortvol 2026-12-08 ok 1
+shortvol done in 6 s: {"days": 2108, "first": "2018-08-01", "last": "2026-12-18", "fetched": 9, "no_file": 80, "rows": 897922, "errors": {}, "n_errors": 0}
+  company 0 AA ok 290 20
+  company 40 ARM ok 79 16
+  company 80 CCI ok 751 23
+  company 120 CW ok 446 24
+  company 160 ETR ok 734 21
+  company 200 HD ok 501 24
+  company 240 KMI ok 664 22
+  company 280 MSFT ok 505 25
+  company 320 PANW ok 451 23
+  company 360 ROP ok 442 22
+  company 400 TROW ok 291 22
+  company 440 WDC ok 732 23
+company done in 210 s: {"status": {"ok": 459, "no cik": 3}, "with_filings": 459, "with_facts": 458, "filing_rows": 283277, "share_tag": 422, "diluted_tag": 438, "errors": {}, "n_errors": 0}
+  earnings 0 AA 42 
+  earnings 40 ARM 14 
+BRKB: No earnings dates found, symbol may be delisted
+  earnings 80 CCI 100 
+  earnings 120 CW 100 
+  earnings 160 ETR 100 
+  earnings 200 HD 100 
+HEIA: No earnings dates found, symbol may be delisted
+  earnings 240 KMI 68 
+  earnings 280 MSFT 100 
+  earnings 320 PANW 59 
+RBKB: No earnings dates found, symbol may be delisted
+  earnings 360 ROP 100 
+  earnings 400 TROW 100 
+  earnings 440 WDC 100 
+earnings done in 458 s: {"tickers": 459, "rows": 35827, "with_estimates": 458, "earliest": "1999-04-13 00:00", "errors": {"BRKB": "no rows", "HEIA": "no rows", "RBKB": "no rows"}, "n_errors": 3}
+report: {"at": "2026-12-19T14:59Z", "sec_ua_from": "fetch_flow.py", "universe": 462, "asked": ["insider", "shortvol", "company", "earnings"], "cik": {"asked": 462, "found": 459, "missing": ["AES", "EQR", "KVUE"]}, "seconds": {"insider": 4, "shortvol": 6, "company": 210, "earnings": 458}}
+exit=0
