@@ -1,0 +1,36 @@
+# Foreign market inputs (2026-12-23): Brazil's currency, rates, reserves, bond yields and volatility for the vault's Foreign Market hub.
+# One run after each weekday close. Public sources, no keys. Writes relay/foreign_brazil.json.gz. Display only.
+name: foreign-relay
+on:
+  schedule:
+    - cron: "37 23 * * 1-5"
+  workflow_dispatch: {}
+  push:
+    paths:
+      - "relay/fetch_foreign.py"
+      - ".github/workflows/foreign.yml"
+permissions:
+  contents: write
+concurrency:
+  group: foreign-relay
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Fetch
+        run: |
+          pip install --quiet requests yfinance pandas
+          python3 relay/fetch_foreign.py
+      - name: Commit
+        run: |
+          git config user.name  "foreign-relay-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add relay/foreign_brazil.json.gz
+          git diff --staged --quiet && echo "nothing to commit" && exit 0
+          git commit -m "foreign $(date -u +%F\ %H:%M)"
+          for i in 1 2 3 4 5; do git pull --rebase --autostash origin main && git push && break || sleep 5; done
