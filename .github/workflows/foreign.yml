@@ -1,4 +1,4 @@
-# Foreign market inputs (2026-12-23): Brazil's currency, rates, reserves, bond yields and volatility for the vault's Foreign Market hub.
+# Foreign market inputs (2026-12-23): Brazil's currency, rates, reserves, market interest rates and volatility for the vault's Foreign Market hub.
 # One run after each weekday close. Public sources, no keys. Writes relay/foreign_brazil.json.gz. Display only.
 name: foreign-relay
 on:
@@ -24,7 +24,7 @@ jobs:
         with: { python-version: "3.12" }
       - name: Fetch
         run: |
-          pip install --quiet requests yfinance pandas
+          pip install --quiet requests yfinance pandas pyarrow
           python3 relay/fetch_foreign.py
       - name: Commit
         run: |
