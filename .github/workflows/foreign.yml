@@ -1,4 +1,4 @@
-# Foreign market inputs (2026-12-23): Brazil's currency, rates, reserves, market interest rates and volatility for the vault's Foreign Market hub.
+# Foreign market inputs (2026-12-23): Brazil's, China's and South Korea's own inputs for the vault's Foreign Market hub.
 # One run after each weekday close. Public sources, no keys. Writes relay/foreign_brazil.json.gz. Display only.
 name: foreign-relay
 on:
@@ -30,7 +30,12 @@ jobs:
         run: |
           git config user.name  "foreign-relay-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add relay/foreign_brazil.json.gz
-          git diff --staged --quiet && echo "nothing to commit" && exit 0
-          git commit -m "foreign $(date -u +%F\ %H:%M)"
-          for i in 1 2 3 4 5; do git pull --rebase --autostash origin main && git push && break || sleep 5; done
+          cp relay/foreign_brazil.json.gz /tmp/new.gz
+          # start from the newest main each time, so a run that overlapped another one cannot lose its file to a conflict (it did on 2026-12-23)
+          for i in 1 2 3 4 5; do
+            git fetch origin main && git reset --hard origin/main && cp /tmp/new.gz relay/foreign_brazil.json.gz && git add relay/foreign_brazil.json.gz
+            git diff --staged --quiet && echo "nothing to commit" && exit 0
+            git commit -m "foreign $(date -u +%F\ %H:%M)" && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          echo "could not push" && exit 1
