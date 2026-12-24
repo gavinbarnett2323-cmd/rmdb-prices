@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""fetch_foreign.py (2026-12-23): Brazil's own market inputs for the Charts page's Foreign Market hub. Gavin, 2026-12-23 15:10 PT: "specific inputs
+"""fetch_foreign.py (2026-12-23): Brazil's (and since the evening China's and South Korea's) own market inputs for the Charts page's Foreign Market hub. Gavin, 2026-12-23 15:10 PT: "specific inputs
 to the Brazilian market, just like how we have in the crisis detector for the American markets ... start [with Brazil]".
 
-Public sources, no keys: Banco Central do Brasil (SGS), Tesouro Nacional (Tesouro Direto prices and yields), Cboe, Yahoo.
+Public sources, no keys: Banco Central do Brasil (SGS), Tesouro Nacional (Tesouro Direto prices and yields), FRED, Cboe, Yahoo.
 Writes relay/foreign_brazil.json.gz: {"generated_utc", "status": {name: "ok" or the error}, "series": {name: {"d": [...], "v": [...]}}}
 A source that fails keeps the series from the last good run and says so in status; nothing is filled in or guessed. Display only."""
 import csv, datetime as dt, gzip, io, json, math, os, time
@@ -68,6 +68,15 @@ def cboe(s):
     return ser(m)
 
 
+def fred(s):
+    m = {}
+    for r in csv.reader(io.StringIO(get("https://fred.stlouisfed.org/graph/fredgraph.csv?id=" + s).text)):
+        try: m[dt.date.fromisoformat(r[0]).isoformat()] = float(r[1])
+        except (ValueError, IndexError): continue
+    if not m: raise RuntimeError("no rows")
+    return ser(m)
+
+
 def yahoo(s):
     import yfinance as yf
     df = yf.Ticker(s).history(period="max", interval="1d", auto_adjust=False, actions=False)
@@ -94,8 +103,14 @@ def main():
     run("vxewz", lambda: cboe("VXEWZ"))
     for n, s in (("ibov", "^BVSP"), ("brl_yahoo", "BRL=X"), ("brent", "BZ=F"), ("soy", "ZS=F"), ("iron_vale", "VALE"), ("petrobras", "PBR"), ("itau", "ITUB"), ("bradesco", "BBD"), ("us10", "^TNX")):
         run(n, lambda s=s: yahoo(s))
+    # China (cn_) and South Korea (kr_), added 2026-12-23. Same output file, so the workflow needs no change.
+    run("cn_vxfxi", lambda: cboe("VXFXI")); run("cn_usd", lambda: fred("DEXCHUS")); run("kr_usd", lambda: fred("DEXKOUS"))
+    for n, s in (("cn_usd_yahoo", "CNY=X"), ("kr_usd_yahoo", "KRW=X"), ("copper", "HG=F"), ("cn_coland", "0688.HK"), ("cn_crland", "1109.HK"), ("cn_vanke", "2202.HK"),
+                 ("cn_icbc", "1398.HK"), ("cn_ccb", "0939.HK"), ("cn_boc", "3988.HK"), ("cn_tencent", "0700.HK"), ("cn_alibaba", "BABA"),
+                 ("kr_samsung", "005930.KS"), ("kr_hynix", "000660.KS"), ("kr_kb", "KB"), ("kr_shinhan", "SHG"), ("kr_hyundai", "005380.KS"), ("kr_posco", "PKX")):
+        run(n, lambda s=s: yahoo(s))
     with gzip.open(OUT, "wt") as f:
-        json.dump({"_doc": "Brazil inputs for the vault's Foreign Market hub (relay/fetch_foreign.py). Display only.", "generated_utc": dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ"), "status": st, "series": S}, f, separators=(",", ":"))
+        json.dump({"_doc": "Brazil, China (cn_) and South Korea (kr_) inputs for the vault's Foreign Market hub (relay/fetch_foreign.py). Display only.", "generated_utc": dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ"), "status": st, "series": S}, f, separators=(",", ":"))
     if not any(v == "ok" for v in st.values()): raise SystemExit("every source failed")
 
 
