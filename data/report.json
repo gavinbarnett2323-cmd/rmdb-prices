@@ -1,0 +1,62 @@
+{
+ "at": "2026-12-26T02:28:13Z",
+ "blocks": {
+  "fred": {
+   "series": 18,
+   "failed": {},
+   "last": {
+    "VIXCLS": "2026-12-23",
+    "VXVCLS": "2026-12-23",
+    "VXNCLS": "2026-12-23",
+    "RVXCLS": "2026-12-23",
+    "VXDCLS": "2026-12-23",
+    "VXEEMCLS": "2026-12-23",
+    "VXEWZCLS": "2026-12-23",
+    "GVZCLS": "2026-12-23",
+    "OVXCLS": "2026-12-23",
+    "VXAPLCLS": "2026-12-23",
+    "VXAZNCLS": "2026-12-23",
+    "VXGOGCLS": "2026-12-23",
+    "VXGSCLS": "2026-12-23",
+    "VXIBMCLS": "2026-12-23",
+    "VXSLVCLS": "2022-02-11",
+    "VXFXICLS": "2022-02-11",
+    "VXXLECLS": "2022-02-11",
+    "VXGDXCLS": "2022-02-11"
+   }
+  },
+  "dolt": {
+   "rows": 1106971,
+   "tickers": 995,
+   "table_rows": 2043944,
+   "kept": 1106971,
+   "bad_lines": 0,
+   "mb": 244.6,
+   "seconds": 79,
+   "first": "2019-02-09",
+   "newest": "2026-12-24",
+   "not_in_dolthub": 893
+  },
+  "own": {
+   "date": "2026-12-25",
+   "rate": 0.0434,
+   "today_rows": 1782,
+   "no_options": 106,
+   "n_errors": 0,
+   "errors": {},
+   "with_iv30": 1162,
+   "total_rows": 10697
+  }
+ },
+ "universe": 1888,
+ "asked": [
+  "fred",
+  "dolt",
+  "own"
+ ],
+ "seconds": {
+  "fred": 4,
+  "dolt": 82,
+  "own": 1429
+ }
+}
