@@ -16,7 +16,8 @@ Five things the price history alone cannot tell, all from free public sources:
   funds     what big funds own: the SEC's Form 13F data sets, 2013 on: funds holding each stock, shares, how concentrated, how many
             bought in or left, and the largest holders by name for the newest quarter. Filed up to 45 days after the quarter ends.
 
-Short interest is not here because ticker_funding_history.json.gz already carries it (FINRA, twice a month since December 2017).
+  short     (2026-12-28) FINRA's short interest for EVERY ticker, the ones that later died included, twice a month since December 2017.
+            ticker_funding_history.json.gz carries the same counts for today's tickers only, which hides the shorts that were right.
 
 Output: argv[1]; the workflow publishes it to the ORPHAN branch company-db, folder data/, never to main. A rerun reuses argv[2] (the last
 run's data) and only fetches what is new. A block that fails keeps the last run's files and says so in report.json.
@@ -29,7 +30,7 @@ import requests
 csv.field_size_limit(10 ** 9)
 HERE = os.path.dirname(os.path.abspath(__file__))
 NOW = datetime.datetime.now(datetime.timezone.utc); TODAY = NOW.date()
-DEFAULT = "members,estimates,recent,dead,dolt_px,asfiled,funds,yahoo_px"
+DEFAULT = "members,estimates,recent,short,dead,dolt_px,asfiled,funds,yahoo_px"
 SMOKE = os.environ.get("SMOKE", "") == "1"
 REP = {"at": NOW.strftime("%Y-%m-%dT%H:%MZ"), "smoke": SMOKE, "blocks": {}}
 S = requests.Session(); _lock = threading.Lock(); _last = [0.0]; T0 = time.time()
@@ -576,7 +577,59 @@ def block_funds(OUT, PREV, M):
     return {"sets": len(nm), "read": len(L), "bad": bad, "quarters": len([x for x in os.listdir(os.path.join(OUT, "funds")) if x[0] == "2"]), "newest": big[-1], "last": done[big[-1]]}
 
 
-BLOCKS = {k[6:]: v for k, v in list(globals().items()) if k.startswith("block_")}; FILES = {"members": ["members.csv.gz", "members_now.csv.gz", "members_changes.csv.gz"], "dead": ["dead", "cusips.csv.gz"], "yahoo_px": ["yahoo_px.json.gz"], "dolt_px": ["gone.json.gz", "splits.csv.gz"], "asfiled": ["asfiled"], "recent": ["recent.json.gz"], "estimates": ["estimates"], "funds": ["funds"]}
+# ------------------------------------------------------------------------------------------------------------------ short: FINRA short interest, every ticker
+FINRA_SI = "https://cdn.finra.org/equity/otcmarket/biweekly/shrt%s.csv"; SIH = ["date", "symbol", "short", "avg_volume", "previous", "split", "class"]
+
+
+def si_file(day):
+    r = get(FINRA_SI % day.strftime("%Y%m%d"), tries=3, timeout=120)
+    if r is None or r.status_code != 200 or "|" not in r.text[:600]: return None
+    L = r.text.lstrip("\ufeff").splitlines(); h = [x.strip('" ').lower() for x in L[0].split("|")]; g = lambda *k: next((h.index(x) for x in k if x in h), None)
+    a, b, c = g("symbolcode"), g("currentshortpositionquantity"), g("averagedailyvolumequantity"); e, f, m, n = g("previousshortpositionquantity"), g("stocksplitflag"), g("marketclasscode"), g("issuename"); out = []; nm = {}
+    if None in (a, b, c): raise RuntimeError("columns: %s" % h)
+    for x in L[1:]:
+        q = [z.strip('" ') for z in x.split("|")]
+        if len(q) <= max(a, b, c) or not q[a]: continue
+        s, v = num(q[b]), num(q[c]); k = q[m] if m is not None and len(q) > m else ""
+        if s is None or (k.upper() in ("OTC", "OTCBB", "U", "S") and (v or 0) < 50000): continue          # an over the counter name nobody trades
+        out.append([day.isoformat(), q[a].upper(), int(s), int(v or 0), int(num(q[e]) or 0) if e is not None and len(q) > e else "", q[f] if f is not None and len(q) > f else "", k])
+        if n is not None and len(q) > n: nm[q[a].upper()] = q[n][:40]
+    return out, nm
+
+
+def block_short(OUT, PREV, M):
+    """settlement dates fall on or just before the 15th and the month's end; the last three reports are read again, as FINRA corrects them"""
+    d = os.path.join(PREV, "short"); have = {}; N = {}
+    for f in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        if f[:2] == "20":
+            for r in rdc(os.path.join(d, f)): have.setdefault(r[0], []).append(r)
+        elif f == "names.csv.gz": N = {r[0]: r[1:] for r in rdc(os.path.join(d, f))}
+    old = sorted(have)[:-3]; new = 0; y, m = TODAY.year, TODAY.month; miss = []
+    while (y, m) >= ((2017, 12) if not SMOKE else (TODAY.year - (TODAY.month < 4), (TODAY.month - 4) % 12 + 1)):
+        for base in ((datetime.date(y + (m == 12), m % 12 + 1, 1) - datetime.timedelta(days=1)).day, 15):
+            t = datetime.date(y, m, base)
+            if t >= TODAY or any(abs((datetime.date.fromisoformat(x) - t).days) <= 5 for x in old): continue
+            got = None
+            for back in range(6):
+                q = t - datetime.timedelta(days=back)
+                if q.weekday() > 4: continue
+                got = si_file(q); time.sleep(0.25)
+                if got: break
+            if not got: miss.append(t.isoformat()); continue
+            have[q.isoformat()], nm = got; new += 1
+            for k, v in nm.items():
+                z = N.get(k); N[k] = [v, min(z[1], q.isoformat()), max(z[2], q.isoformat())] if z and z[0][:12] == v[:12] else ([v, q.isoformat(), q.isoformat()] if not z or z[2] < q.isoformat() else z)
+        m -= 1
+        if not m: y, m = y - 1, 12
+    if not have: raise RuntimeError("no short interest file answered")
+    Y = collections.defaultdict(list)
+    for k in sorted(have): Y[k[:4]] += sorted(have[k], key=lambda r: r[1])
+    for k, v in Y.items(): gzc(os.path.join(OUT, "short", k + ".csv.gz"), SIH, v)
+    gzc(os.path.join(OUT, "short", "names.csv.gz"), ["symbol", "name", "first", "last"], [[k, *v] for k, v in sorted(N.items())]); L = have[max(have)]
+    return {"reports": len(have), "fetched": new, "newest": max(have), "oldest": min(have), "tickers_newest": len(L), "classes": dict(collections.Counter(r[6] for r in L)), "split_flags": dict(collections.Counter(r[5] for r in L)), "no_file": miss[:6]}
+
+
+BLOCKS = {k[6:]: v for k, v in list(globals().items()) if k.startswith("block_")}; FILES = {"members": ["members.csv.gz", "members_now.csv.gz", "members_changes.csv.gz"], "dead": ["dead", "cusips.csv.gz"], "yahoo_px": ["yahoo_px.json.gz"], "dolt_px": ["gone.json.gz", "splits.csv.gz"], "asfiled": ["asfiled"], "recent": ["recent.json.gz"], "estimates": ["estimates"], "funds": ["funds"], "short": ["short"]}
 
 
 def index(root):
@@ -601,7 +654,7 @@ def main():
     except Exception: last = {}
     for b, v in last.items():                                 # a run of some blocks keeps the others' last word
         if b not in ask: REP["blocks"][b] = dict(v, of_run=v.get("of_run") or json.load(open(os.path.join(PREV, "report.json"))).get("at"))
-    order = [b for b in ("members", "dead", "estimates", "recent", "dolt_px", "asfiled", "funds", "yahoo_px") if b in ask]
+    order = [b for b in ("members", "dead", "estimates", "recent", "short", "dolt_px", "asfiled", "funds", "yahoo_px") if b in ask]
     for b in order:
         t = time.time()
         try: REP["blocks"][b] = BLOCKS[b](OUT, PREV, M)
