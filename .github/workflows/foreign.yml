@@ -1,11 +1,13 @@
-# Foreign market inputs (2026-12-23): Brazil's, China's and South Korea's own inputs for the vault's Foreign Market hub.
-# One run after each weekday close. Public sources, no keys. Writes relay/foreign_brazil.json.gz. Display only.
+# Foreign market inputs (2026-12-23, eighteen countries since 2026-12-27): each country's own inputs for the vault's Foreign markets hub.
+# One run after each weekday close. Public sources, no keys. Publishes foreign_inputs.json.gz to the branch foreign: one commit, replaced
+# every run, so the repo does not grow. The run starts from the last published file, so a source that fails keeps its last good series. Display only.
 name: foreign-relay
 on:
   schedule:
     - cron: "37 23 * * 1-5"
   workflow_dispatch: {}
   push:
+    branches: [main]
     paths:
       - "relay/fetch_foreign.py"
       - ".github/workflows/foreign.yml"
@@ -17,25 +19,29 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - name: Fetch the last run
+        run: |
+          if git fetch -q --depth 1 origin foreign; then git show FETCH_HEAD:foreign_inputs.json.gz > relay/foreign_inputs.json.gz && ls -la relay/foreign_inputs.json.gz
+          else echo "no foreign branch yet, starting from the old file on main"; fi
       - name: Fetch
         run: |
           pip install --quiet requests yfinance pandas pyarrow
-          python3 relay/fetch_foreign.py
-      - name: Commit
+          python3 -u relay/fetch_foreign.py
+      - name: Publish to the foreign branch
         run: |
-          git config user.name  "foreign-relay-bot"
+          mkdir "$RUNNER_TEMP/pub" && cp relay/foreign_inputs.json.gz "$RUNNER_TEMP/pub/" && cd "$RUNNER_TEMP/pub"
+          python3 -c "import gzip,json; j=json.load(gzip.open('foreign_inputs.json.gz','rt')); assert len(j['series'])>100, len(j['series']); print(len(j['series']),'series')"
+          git init -q -b foreign
+          git config user.name "foreign-relay-bot"
           git config user.email "actions@users.noreply.github.com"
-          cp relay/foreign_brazil.json.gz /tmp/new.gz
-          # start from the newest main each time, so a run that overlapped another one cannot lose its file to a conflict (it did on 2026-12-23)
+          git add -A && git commit -q -m "foreign $(date -u +%F' '%H:%M)"
           for i in 1 2 3 4 5; do
-            git fetch origin main && git reset --hard origin/main && cp /tmp/new.gz relay/foreign_brazil.json.gz && git add relay/foreign_brazil.json.gz
-            git diff --staged --quiet && echo "nothing to commit" && exit 0
-            git commit -m "foreign $(date -u +%F\ %H:%M)" && git push origin HEAD:main && exit 0
+            git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" foreign && exit 0
             sleep 5
           done
           echo "could not push" && exit 1
