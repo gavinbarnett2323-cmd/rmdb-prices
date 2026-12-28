@@ -242,10 +242,10 @@ def block_yahoo_px(OUT, PREV, M):
 DSTK = "https://www.dolthub.com/csv/post-no-preference/stocks/master/"
 
 
-def stream(url, what, cap=0, tries=5):
+def stream(url, what, cap=0, tries=5, wait=900):
     """rows of a DoltHub table. The first request for a table can time out while DoltHub builds the file (504), so ask again."""
     for k in range(tries):
-        r = S.get(url, stream=True, timeout=(60, 900))
+        r = S.get(url, stream=True, timeout=(60, wait))
         if r.status_code == 200: break
         log("  dolt", what, "HTTP", r.status_code, "try", k + 1); r.close()
         if k == tries - 1: raise RuntimeError("%s: HTTP %d" % (what, r.status_code))
@@ -267,29 +267,41 @@ def block_dolt_px(OUT, PREV, M):
         R = list(stream(DSTK + "symbol", "symbol", tries=1)); h = R[0]; a, b, c = (h.index(x) for x in ("act_symbol", "security_name", "is_etf")); out["symbols"] = len(R) - 1
         for r in R[1:]: sym[r[a].upper()] = [r[b], "1" if r[c].lower() in ("1", "true") else "0"]
     except Exception as e: out["symbol_list"] = "names from the SEC file (%s)" % str(e)[:80]
-    e0 = datetime.date(2000, 1, 1).toordinal(); D = {}; n = 0; c1 = {}
-    for r in stream(DSTK + "ohlcv", "ohlcv", 3000000 if SMOKE else 0):
-        n += 1
-        if n == 1: jd, js, jc, jv = (r.index(k) for k in ("date", "act_symbol", "close", "volume")); continue
-        x = c1.get(r[jd])
-        if x is None: x = c1[r[jd]] = datetime.date.fromisoformat(r[jd]).toordinal() - e0
-        q = D.get(r[js])
-        if q is None: q = D[r[js]] = [array.array("i"), array.array("f"), array.array("d")]
-        try: c, v = float(r[jc]), float(r[jv] or 0)
-        except ValueError: continue
-        q[0].append(x); q[1].append(c); q[2].append(v)
-        if n % 5000000 == 0: log("  dolt_px", n, "rows", len(D), "tickers", r[jd])
+    e0 = datetime.date(2000, 1, 1).toordinal(); best = None; whole = False
+    for k in range(1 if SMOKE else 4):                        # the download can stall partway: ask again, and keep the one that got furthest
+        D = {}; n = 0; c1 = {}
+        try:
+            for r in stream(DSTK + "ohlcv", "ohlcv", 3000000 if SMOKE else 0, wait=150):
+                n += 1
+                if n == 1: jd, js, jc, jv = (r.index(q) for q in ("date", "act_symbol", "close", "volume")); continue
+                if len(r) <= max(jd, js, jc, jv): continue
+                x = c1.get(r[jd])
+                if x is None: x = c1[r[jd]] = datetime.date.fromisoformat(r[jd]).toordinal() - e0
+                q = D.get(r[js])
+                if q is None: q = D[r[js]] = [array.array("i"), array.array("f"), array.array("d")]
+                try: c, v = float(r[jc]), float(r[jv] or 0)
+                except ValueError: continue
+                q[0].append(x); q[1].append(c); q[2].append(v)
+                if n % 5000000 == 0: log("  dolt_px", n, "rows", len(D), "tickers", r[jd])
+            whole = True
+        except Exception as e: log("  dolt_px stopped after", n, "rows:", type(e).__name__, str(e)[:120])
+        if best is None or n > best[1]: best = (D, n, c1)
+        if whole: break
+        D = None; time.sleep(20)
+    D, n, c1 = best
+    if n < 500: raise RuntimeError("the price table did not answer")
+    out["whole_table"] = whole
     newest = max(c1.values()); iso = lambda d: datetime.date.fromordinal(d + e0).isoformat(); X = {}; mem = {m[0] for m in members(OUT, "2010-01-01")}; gone = 0
     for t, q in D.items():
         T = t.upper(); o = sorted(zip(*q)); last = o[-1][0]
         if newest - last < 45 or len(o) < 60: continue
-        gone += 1; dv = [c * v for _, c, v in o]; best = max((sum(dv[i:i + 60]) / 60 for i in range(0, len(dv) - 59, 20)), default=0)
-        if best < 5e6 and T not in mem: continue
+        gone += 1; dv = [c * v for _, c, v in o]; top = max((sum(dv[i:i + 60]) / 60 for i in range(0, len(dv) - 59, 20)), default=0)
+        if top < 5e6 and T not in mem: continue
         w = sym.get(T) or sym.get(T.replace("-", "").replace(".", ""))
         if w and w[1] == "1": continue
         X[T] = {"n": w[0][:70] if w else "", "d": [o[0][0]] + [b[0] - a[0] for a, b in zip(o, o[1:])], "c": [float("%.5g" % x[1]) for x in o], "v": [int(x[2] / 1000) for x in o]}
     gzj(os.path.join(OUT, "gone.json.gz"), {"day0": "2000-01-01", "note": "tickers with no print for 45 days or more, not funds, that once traded $5M a day or were in the S&P 500; closes as traded (not adjusted for splits); v thousands", "x": X})
-    if not SMOKE: M["dolt_px_at"] = TODAY.isoformat()
+    if not SMOKE and whole: M["dolt_px_at"] = TODAY.isoformat()
     return dict(out, rows=n, tickers=len(D), first=iso(min(c1.values())), newest=iso(newest), gone=gone, kept_gone=len(X), examples={t: [iso(X[t]["d"][0]), len(X[t]["d"]), X[t]["c"][-1]] for t in ("TWTR", "SIVB", "ATVI", "FRC", "CELG", "SHLD", "BBBY", "CHK") if t in X})
 
 
@@ -416,7 +428,7 @@ def dolt_csv(table, want, cols, OUT, name):
 
 def yahoo_estimates(OUT, PREV):
     import yfinance as yf
-    y = str(TODAY.year); p = "estimates/yahoo_%s.csv.gz" % y; have = rdc(os.path.join(PREV, p)); td = TODAY.isoformat(); have = [r for r in have if r[0] != td]; R = []; errs = 0; streak = 0; U = universe()
+    y = str(TODAY.year); p = "estimates/yahoo_%s.csv.gz" % y; have = rdc(os.path.join(PREV, p)); td = (NOW - datetime.timedelta(hours=8)).date().isoformat(); have = [r for r in have if r[0] != td]; R = []; errs = 0; streak = 0; U = universe()
     for q in sorted(os.listdir(os.path.join(PREV, "estimates"))) if os.path.isdir(os.path.join(PREV, "estimates")) else []:
         if q.startswith("yahoo_") and q != os.path.basename(p): keep(OUT, PREV, "estimates/" + q)
     f = lambda d, i, c: sig(num(d[c].get(i)), 6) if d is not None and c in getattr(d, "columns", []) and i in d.index else ""
