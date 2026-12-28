@@ -242,10 +242,16 @@ def block_yahoo_px(OUT, PREV, M):
 DSTK = "https://www.dolthub.com/csv/post-no-preference/stocks/master/"
 
 
-def stream(url, what, cap=0):
-    with S.get(url, stream=True, timeout=(60, 900)) as r:
-        if r.status_code != 200: raise RuntimeError("%s: HTTP %d" % (what, r.status_code))
-        n = 0
+def stream(url, what, cap=0, tries=5):
+    """rows of a DoltHub table. The first request for a table can time out while DoltHub builds the file (504), so ask again."""
+    for k in range(tries):
+        r = S.get(url, stream=True, timeout=(60, 900))
+        if r.status_code == 200: break
+        log("  dolt", what, "HTTP", r.status_code, "try", k + 1); r.close()
+        if k == tries - 1: raise RuntimeError("%s: HTTP %d" % (what, r.status_code))
+        time.sleep(30 + 45 * k)
+    n = 0
+    with r:
         for x in csv.reader(y.decode("utf-8", "replace") for y in r.iter_lines(chunk_size=1 << 20)):
             yield x
             n += 1
@@ -255,7 +261,12 @@ def stream(url, what, cap=0):
 def block_dolt_px(OUT, PREV, M):
     R = list(stream(DSTK + "split", "split")); gzc(os.path.join(OUT, "splits.csv.gz"), R[0], sorted(R[1:])); out = {"splits": len(R) - 1, "split_cols": R[0], "newest_split": max(max(c for c in r if re.match(r"\d{4}-", c)) for r in R[1:])}
     if not SMOKE and M.get("dolt_px_at") and (TODAY - datetime.date.fromisoformat(M["dolt_px_at"])).days < 7 and keep(OUT, PREV, "gone.json.gz"): return dict(out, kept="prices read " + M["dolt_px_at"])
-    R = list(stream(DSTK + "symbol", "symbol")); h = R[0]; ix = {c: i for i, c in enumerate(h)}; sym = {r[ix["act_symbol"]].upper(): r for r in R[1:]}; out["symbols"] = len(sym); out["symbol_cols"] = h
+    sym = {}
+    for c, t, a, b, k, nm in rdc(os.path.join(OUT, "cusips.csv.gz")): sym[t] = [nm, "1" if FUND.search(nm) else "0"]      # the SEC file's names, when DoltHub's list does not answer
+    try:
+        R = list(stream(DSTK + "symbol", "symbol", tries=3)); h = R[0]; a, b, c = (h.index(x) for x in ("act_symbol", "security_name", "is_etf")); out["symbols"] = len(R) - 1
+        for r in R[1:]: sym[r[a].upper()] = [r[b], "1" if r[c].lower() in ("1", "true") else "0"]
+    except Exception as e: out["symbol_list"] = "names from the SEC file (%s)" % str(e)[:80]
     e0 = datetime.date(2000, 1, 1).toordinal(); D = {}; n = 0; c1 = {}
     for r in stream(DSTK + "ohlcv", "ohlcv", 3000000 if SMOKE else 0):
         n += 1
@@ -274,9 +285,9 @@ def block_dolt_px(OUT, PREV, M):
         if newest - last < 45 or len(o) < 60: continue
         gone += 1; dv = [c * v for _, c, v in o]; best = max((sum(dv[i:i + 60]) / 60 for i in range(0, len(dv) - 59, 20)), default=0)
         if best < 5e6 and T not in mem: continue
-        w = sym.get(T); etf = w and "is_etf" in ix and w[ix["is_etf"]] in ("1", "true", "True")
-        if etf: continue
-        X[T] = {"n": (w[ix["security_name"]][:70] if w and "security_name" in ix else ""), "d": [o[0][0]] + [b[0] - a[0] for a, b in zip(o, o[1:])], "c": [float("%.5g" % x[1]) for x in o], "v": [int(x[2] / 1000) for x in o]}
+        w = sym.get(T) or sym.get(T.replace("-", "").replace(".", ""))
+        if w and w[1] == "1": continue
+        X[T] = {"n": w[0][:70] if w else "", "d": [o[0][0]] + [b[0] - a[0] for a, b in zip(o, o[1:])], "c": [float("%.5g" % x[1]) for x in o], "v": [int(x[2] / 1000) for x in o]}
     gzj(os.path.join(OUT, "gone.json.gz"), {"day0": "2000-01-01", "note": "tickers with no print for 45 days or more, not funds, that once traded $5M a day or were in the S&P 500; closes as traded (not adjusted for splits); v thousands", "x": X})
     if not SMOKE: M["dolt_px_at"] = TODAY.isoformat()
     return dict(out, rows=n, tickers=len(D), first=iso(min(c1.values())), newest=iso(newest), gone=gone, kept_gone=len(X), examples={t: [iso(X[t]["d"][0]), len(X[t]["d"]), X[t]["c"][-1]] for t in ("TWTR", "SIVB", "ATVI", "FRC", "CELG", "SHLD", "BBBY", "CHK") if t in X})
