@@ -128,6 +128,8 @@ def block_members(OUT, PREV, M):
     R = list(csv.reader(io.StringIO(a))); C = list(csv.reader(io.StringIO(b)))
     if R[0][:4] != ["ticker", "company", "start_date", "end_date"] or len(R) < 1300 or len(C) < 480: raise RuntimeError("the member list changed shape: %s, %d rows" % (R[0], len(R)))
     gzc(os.path.join(OUT, "members.csv.gz"), R[0], R[1:]); gzc(os.path.join(OUT, "members_now.csv.gz"), C[0], C[1:])
+    h = list(csv.reader(io.StringIO(need(SP + "inputs/sp500_changes.csv").text)))     # why each one left: acquired, bankrupt, too small, renamed
+    if h[0][:5] == ["date", "action", "ticker", "company", "reason"]: gzc(os.path.join(OUT, "members_changes.csv.gz"), h[0][:7], [r[:7] for r in h[1:]])
     return {"rows": len(R) - 1, "in_now": sum(1 for r in R[1:] if not r[3]), "newest_change": max(max(r[2], r[3]) for r in R[1:])}
 
 
@@ -450,6 +452,15 @@ def block_funds(OUT, PREV, M):
     def close(per, last=False):
         cur = ALL[per]; pp = max((p for p in ALL if p < per), default=None); prev = ALL.get(pp) if pp and (datetime.date.fromisoformat(per) - datetime.date.fromisoformat(pp)).days < 100 else None; A = {}
         both = set(cur) & set(prev) if prev else set()
+        rt = {}                                              # a split moves every holder's count at once: the median change tells it apart from buying
+        for m in both:
+            for c, v in cur[m].items():
+                w = prev[m].get(c)
+                if w and len(rt.setdefault(c, [])) < 80: rt[c].append(v / w)
+        spl = {}
+        for c, q in rt.items():
+            md = sorted(q)[len(q) // 2]
+            if len(q) >= 8 and (md > 1.35 or md < 0.72): spl[c] = md
         for m, h in cur.items():
             foc = 5 <= len(h) <= 60; q0 = prev.get(m) if m in both else None
             for c, v in h.items():
@@ -458,15 +469,17 @@ def block_funds(OUT, PREV, M):
                 if q0 is not None:
                     w = q0.get(c)
                     if w is None: x[3] += 1
-                    elif v > w * 1.05: x[5] += 1
-                    elif v < w * 0.95: x[6] += 1
+                    else:
+                        w *= spl.get(c, 1.0)
+                        if v > w * 1.05: x[5] += 1
+                        elif v < w * 0.95: x[6] += 1
         for m in both:
             for c in prev[m]:
                 if c not in cur[m]: x = A.setdefault(c, [0, 0.0, [], 0, 0, 0, 0, 0, 0.0]); x[4] += 1
         rows = [[c, x[0], sig(x[1], 9), sig(100 * sum(sorted(x[2])[-10:]) / x[1], 4) if x[1] else "", x[3], x[4], x[5], x[6], x[7], sig(x[8], 9)] for c, x in sorted(A.items()) if x[0] >= 5 or x[4] >= 5]
         fp = os.path.join(OUT, "funds", per + ".csv.gz")
         if not (prev is None and os.path.exists(fp)): gzc(fp, FH, rows)   # the first quarter of a partial rerun has nothing to compare with: keep the full one
-        done[per] = {"managers": len(cur), "compared": len(both), "stocks": len(rows)}; log("  funds", per, done[per])
+        done[per] = {"managers": len(cur), "compared": len(both), "stocks": len(rows), "splits": len(spl)}; log("  funds", per, done[per])
         if last:
             top = {}
             inv = collections.defaultdict(list)
@@ -495,7 +508,7 @@ def block_funds(OUT, PREV, M):
     return {"sets": len(nm), "read": len(L), "bad": bad, "quarters": len([x for x in os.listdir(os.path.join(OUT, "funds")) if x[0] == "2"]), "newest": big[-1], "last": done[big[-1]]}
 
 
-BLOCKS = {k[6:]: v for k, v in list(globals().items()) if k.startswith("block_")}; FILES = {"members": ["members.csv.gz", "members_now.csv.gz"], "dead": ["dead", "cusips.csv.gz"], "yahoo_px": ["yahoo_px.json.gz"], "asfiled": ["asfiled"], "recent": ["recent.json.gz"], "estimates": ["estimates"], "funds": ["funds"]}
+BLOCKS = {k[6:]: v for k, v in list(globals().items()) if k.startswith("block_")}; FILES = {"members": ["members.csv.gz", "members_now.csv.gz", "members_changes.csv.gz"], "dead": ["dead", "cusips.csv.gz"], "yahoo_px": ["yahoo_px.json.gz"], "asfiled": ["asfiled"], "recent": ["recent.json.gz"], "estimates": ["estimates"], "funds": ["funds"]}
 
 
 def index(root):
@@ -514,7 +527,7 @@ def main():
     try: M = json.load(open(os.path.join(PREV, "manifest.json")))
     except Exception: M = {}
     ask = [b.strip() for b in (os.environ.get("BLOCKS", "").strip() or DEFAULT).split(",") if b.strip()]; REP["asked"] = ask
-    if "members" not in ask: keep(OUT, PREV, "members.csv.gz"); keep(OUT, PREV, "members_now.csv.gz")
+    if "members" not in ask: [keep(OUT, PREV, f) for f in FILES["members"]]
     if "dead" not in ask: keep(OUT, PREV, "cusips.csv.gz")
     order = [b for b in ("members", "dead", "estimates", "recent", "asfiled", "funds", "yahoo_px") if b in ask]
     for b in order:
