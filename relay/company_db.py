@@ -264,7 +264,7 @@ def block_dolt_px(OUT, PREV, M):
     sym = {}
     for c, t, a, b, k, nm in rdc(os.path.join(OUT, "cusips.csv.gz")): sym[t] = [nm, "1" if FUND.search(nm) else "0"]      # the SEC file's names, when DoltHub's list does not answer
     try:
-        R = list(stream(DSTK + "symbol", "symbol", tries=3)); h = R[0]; a, b, c = (h.index(x) for x in ("act_symbol", "security_name", "is_etf")); out["symbols"] = len(R) - 1
+        R = list(stream(DSTK + "symbol", "symbol", tries=1)); h = R[0]; a, b, c = (h.index(x) for x in ("act_symbol", "security_name", "is_etf")); out["symbols"] = len(R) - 1
         for r in R[1:]: sym[r[a].upper()] = [r[b], "1" if r[c].lower() in ("1", "true") else "0"]
     except Exception as e: out["symbol_list"] = "names from the SEC file (%s)" % str(e)[:80]
     e0 = datetime.date(2000, 1, 1).toordinal(); D = {}; n = 0; c1 = {}
@@ -585,6 +585,10 @@ def main():
     ask = [b.strip() for b in (os.environ.get("BLOCKS", "").strip() or DEFAULT).split(",") if b.strip()]; REP["asked"] = ask
     if "members" not in ask: [keep(OUT, PREV, f) for f in FILES["members"]]
     if "dead" not in ask: keep(OUT, PREV, "cusips.csv.gz")
+    try: last = json.load(open(os.path.join(PREV, "report.json")))["blocks"]
+    except Exception: last = {}
+    for b, v in last.items():                                 # a run of some blocks keeps the others' last word
+        if b not in ask: REP["blocks"][b] = dict(v, of_run=v.get("of_run") or json.load(open(os.path.join(PREV, "report.json"))).get("at"))
     order = [b for b in ("members", "dead", "estimates", "recent", "dolt_px", "asfiled", "funds", "yahoo_px") if b in ask]
     for b in order:
         t = time.time()
