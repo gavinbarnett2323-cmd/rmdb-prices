@@ -1,0 +1,74 @@
+# Company database job (2026-12-27). Gavin: "get the data pull in same as everything else via github into the database that can update daily".
+# Runs relay/company_db.py: S&P 500 members by date, prices of companies that no longer trade (SEC fails to deliver files), each
+# company's numbers as filed (SEC financial statement data sets), analysts' estimates (DoltHub + a daily Yahoo snapshot) and what big
+# funds own (SEC Form 13F data sets). Output goes to the ORPHAN branch company-db (folder data/, one commit, replaced each run), never
+# to main. Public data, no keys. Nothing on the decision path reads it.
+# Weekdays after the close; a rerun downloads only what is new. A push that changes the script does a small trial run into smoke/ only.
+name: company-db
+on:
+  workflow_dispatch:
+    inputs:
+      blocks:
+        description: "blocks to run, comma separated (members,dead,estimates,recent,asfiled,funds,yahoo_px); empty = all"
+        default: ""
+      smoke:
+        description: "1 = a small trial run into smoke/"
+        default: "0"
+  push:
+    branches: [main]
+    paths:
+      - "relay/company_db.py"
+      - ".github/workflows/company_db.yml"
+  schedule:
+    - cron: "10 1 * * 2-6"
+permissions:
+  contents: write
+concurrency:
+  group: company-db
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      SEC_UA: ${{ secrets.SEC_UA }}
+      BLOCKS: ${{ github.event.inputs.blocks || '' }}
+      SMOKE: ${{ github.event_name == 'push' && '1' || github.event.inputs.smoke || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install
+        run: pip install --quiet requests yfinance pandas lxml
+      - name: Fetch the last run
+        run: |
+          cd "$RUNNER_TEMP"
+          REPO="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          mkdir -p prev/data out
+          if git clone -q --depth 1 --branch company-db "$REPO" prevrepo 2>/dev/null; then
+            [ -d prevrepo/data ] && cp -r prevrepo/data/. prev/data/ || true
+            echo "last run found: $(ls prev/data | wc -l) entries"
+          else echo "no company-db branch yet"; fi
+      - name: Pull the data
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          P="$RUNNER_TEMP/prev/data"; if [ "$SMOKE" = "1" ]; then P="$RUNNER_TEMP/none"; fi
+          python3 -u relay/company_db.py "$RUNNER_TEMP/out" "$P" 2>&1 | tee "$RUNNER_TEMP/out/log.txt"
+          echo "exit=$?" >> "$RUNNER_TEMP/out/log.txt"
+      - name: Publish to the company-db branch
+        if: always()
+        run: |
+          DEST=data; if [ "$SMOKE" = "1" ]; then DEST=smoke; fi
+          W="$GITHUB_WORKSPACE"; cd "$RUNNER_TEMP"
+          git config --global user.name "company-db-bot"
+          git config --global user.email "actions@users.noreply.github.com"
+          REPO="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          mkdir pub && cd pub && git init -q -b company-db && git remote add origin "$REPO"
+          mkdir -p data && cp -r ../prev/data/. data/ 2>/dev/null || true
+          mkdir -p "$DEST" && cp -r ../out/. "$DEST/"
+          python3 "$W/relay/company_db.py" --index "$DEST"
+          date -u +%FT%TZ > "$DEST/DONE"
+          du -sh data ; find . -type f -not -path "./.git/*" -size +40M -exec ls -la {} \;
+          git add -A && git commit -q -m "company-db $DEST $(date -u +%F' '%H:%M)"
+          git push -q -f origin company-db
