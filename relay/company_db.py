@@ -7,6 +7,7 @@ Five things the price history alone cannot tell, all from free public sources:
   members   who was in the S&P 500 on each day since 1996, companies that later died included (github.com/fja05680/sp500, MIT license).
   dead      prices of companies that no longer trade: the SEC's fails to deliver files carry the prior day's close of every listed
             security with a fail, 2004 on, and keep the ones that went bust or were bought. Also the CUSIP to ticker map.
+  dolt_px   daily prices and volume of tickers that stopped trading, 2011 on, and every split (DoltHub post-no-preference/stocks).
   yahoo_px  the same S&P 500 members that still trade, daily, so the dead and the living can be ranked side by side. Monthly.
   asfiled   what each company's numbers were ON THE DAY THEY WERE FILED: the SEC's Financial Statement Data Sets, every filer, dead ones
             included, 2009 on. recent: the filings since the newest set, checked every day for the stocks in relay/tickers.txt.
@@ -28,7 +29,7 @@ import requests
 csv.field_size_limit(10 ** 9)
 HERE = os.path.dirname(os.path.abspath(__file__))
 NOW = datetime.datetime.now(datetime.timezone.utc); TODAY = NOW.date()
-DEFAULT = "members,estimates,recent,dead,asfiled,funds,yahoo_px"
+DEFAULT = "members,estimates,recent,dead,dolt_px,asfiled,funds,yahoo_px"
 SMOKE = os.environ.get("SMOKE", "") == "1"
 REP = {"at": NOW.strftime("%Y-%m-%dT%H:%MZ"), "smoke": SMOKE, "blocks": {}}
 S = requests.Session(); _lock = threading.Lock(); _last = [0.0]; T0 = time.time()
@@ -235,6 +236,50 @@ def block_yahoo_px(OUT, PREV, M):
     if len(X) < 0.4 * len(T): raise RuntimeError("Yahoo answered for %d of %d" % (len(X), len(T)))
     gzj(os.path.join(OUT, "yahoo_px.json.gz"), {"day0": "2000-01-01", "note": "a adjusted close, c close adjusted for splits only, v thousands of shares, s [day, split]", "x": X}); M["yahoo_px_at"] = TODAY.isoformat()
     return {"asked": len(T), "have": len(X), "missing": len(miss), "missing_first": miss[:60]}
+
+
+# ------------------------------------------------------------------- dolt_px: daily prices and volume of tickers that stopped trading, 2011 on
+DSTK = "https://www.dolthub.com/csv/post-no-preference/stocks/master/"
+
+
+def stream(url, what, cap=0):
+    with S.get(url, stream=True, timeout=(60, 900)) as r:
+        if r.status_code != 200: raise RuntimeError("%s: HTTP %d" % (what, r.status_code))
+        n = 0
+        for x in csv.reader(y.decode("utf-8", "replace") for y in r.iter_lines(chunk_size=1 << 20)):
+            yield x
+            n += 1
+            if cap and n > cap: return
+
+
+def block_dolt_px(OUT, PREV, M):
+    R = list(stream(DSTK + "split", "split")); gzc(os.path.join(OUT, "splits.csv.gz"), R[0], sorted(R[1:])); out = {"splits": len(R) - 1, "split_cols": R[0], "newest_split": max(max(c for c in r if re.match(r"\d{4}-", c)) for r in R[1:])}
+    if not SMOKE and M.get("dolt_px_at") and (TODAY - datetime.date.fromisoformat(M["dolt_px_at"])).days < 7 and keep(OUT, PREV, "gone.json.gz"): return dict(out, kept="prices read " + M["dolt_px_at"])
+    R = list(stream(DSTK + "symbol", "symbol")); h = R[0]; ix = {c: i for i, c in enumerate(h)}; sym = {r[ix["act_symbol"]].upper(): r for r in R[1:]}; out["symbols"] = len(sym); out["symbol_cols"] = h
+    e0 = datetime.date(2000, 1, 1).toordinal(); D = {}; n = 0; c1 = {}
+    for r in stream(DSTK + "ohlcv", "ohlcv", 3000000 if SMOKE else 0):
+        n += 1
+        if n == 1: jd, js, jc, jv = (r.index(k) for k in ("date", "act_symbol", "close", "volume")); continue
+        x = c1.get(r[jd])
+        if x is None: x = c1[r[jd]] = datetime.date.fromisoformat(r[jd]).toordinal() - e0
+        q = D.get(r[js])
+        if q is None: q = D[r[js]] = [array.array("i"), array.array("f"), array.array("d")]
+        try: c, v = float(r[jc]), float(r[jv] or 0)
+        except ValueError: continue
+        q[0].append(x); q[1].append(c); q[2].append(v)
+        if n % 5000000 == 0: log("  dolt_px", n, "rows", len(D), "tickers", r[jd])
+    newest = max(c1.values()); iso = lambda d: datetime.date.fromordinal(d + e0).isoformat(); X = {}; mem = {m[0] for m in members(OUT, "2010-01-01")}; gone = 0
+    for t, q in D.items():
+        T = t.upper(); o = sorted(zip(*q)); last = o[-1][0]
+        if newest - last < 45 or len(o) < 60: continue
+        gone += 1; dv = [c * v for _, c, v in o]; best = max((sum(dv[i:i + 60]) / 60 for i in range(0, len(dv) - 59, 20)), default=0)
+        if best < 5e6 and T not in mem: continue
+        w = sym.get(T); etf = w and "is_etf" in ix and w[ix["is_etf"]] in ("1", "true", "True")
+        if etf: continue
+        X[T] = {"n": (w[ix["security_name"]][:70] if w and "security_name" in ix else ""), "d": [o[0][0]] + [b[0] - a[0] for a, b in zip(o, o[1:])], "c": [float("%.5g" % x[1]) for x in o], "v": [int(x[2] / 1000) for x in o]}
+    gzj(os.path.join(OUT, "gone.json.gz"), {"day0": "2000-01-01", "note": "tickers with no print for 45 days or more, not funds, that once traded $5M a day or were in the S&P 500; closes as traded (not adjusted for splits); v thousands", "x": X})
+    if not SMOKE: M["dolt_px_at"] = TODAY.isoformat()
+    return dict(out, rows=n, tickers=len(D), first=iso(min(c1.values())), newest=iso(newest), gone=gone, kept_gone=len(X), examples={t: [iso(X[t]["d"][0]), len(X[t]["d"]), X[t]["c"][-1]] for t in ("TWTR", "SIVB", "ATVI", "FRC", "CELG", "SHLD", "BBBY", "CHK") if t in X})
 
 
 # ---------------------------------------------------------------------------------------------- asfiled: numbers as they stood when filed
@@ -508,7 +553,7 @@ def block_funds(OUT, PREV, M):
     return {"sets": len(nm), "read": len(L), "bad": bad, "quarters": len([x for x in os.listdir(os.path.join(OUT, "funds")) if x[0] == "2"]), "newest": big[-1], "last": done[big[-1]]}
 
 
-BLOCKS = {k[6:]: v for k, v in list(globals().items()) if k.startswith("block_")}; FILES = {"members": ["members.csv.gz", "members_now.csv.gz", "members_changes.csv.gz"], "dead": ["dead", "cusips.csv.gz"], "yahoo_px": ["yahoo_px.json.gz"], "asfiled": ["asfiled"], "recent": ["recent.json.gz"], "estimates": ["estimates"], "funds": ["funds"]}
+BLOCKS = {k[6:]: v for k, v in list(globals().items()) if k.startswith("block_")}; FILES = {"members": ["members.csv.gz", "members_now.csv.gz", "members_changes.csv.gz"], "dead": ["dead", "cusips.csv.gz"], "yahoo_px": ["yahoo_px.json.gz"], "dolt_px": ["gone.json.gz", "splits.csv.gz"], "asfiled": ["asfiled"], "recent": ["recent.json.gz"], "estimates": ["estimates"], "funds": ["funds"]}
 
 
 def index(root):
@@ -529,7 +574,7 @@ def main():
     ask = [b.strip() for b in (os.environ.get("BLOCKS", "").strip() or DEFAULT).split(",") if b.strip()]; REP["asked"] = ask
     if "members" not in ask: [keep(OUT, PREV, f) for f in FILES["members"]]
     if "dead" not in ask: keep(OUT, PREV, "cusips.csv.gz")
-    order = [b for b in ("members", "dead", "estimates", "recent", "asfiled", "funds", "yahoo_px") if b in ask]
+    order = [b for b in ("members", "dead", "estimates", "recent", "dolt_px", "asfiled", "funds", "yahoo_px") if b in ask]
     for b in order:
         t = time.time()
         try: REP["blocks"][b] = BLOCKS[b](OUT, PREV, M)
