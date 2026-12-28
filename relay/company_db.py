@@ -118,6 +118,18 @@ def universe():
     return out[:40] if SMOKE else out
 
 
+def followed():
+    """universe() plus every company on the charts (relay/chart_extra.txt): the ones the SEC lists by ticker, so funds drop out (2026-12-28)"""
+    u = universe(); p = os.path.join(HERE, "chart_extra.txt"); e = []
+    if os.path.exists(p) and not SMOKE:
+        for ln in open(p, encoding="utf-8"):
+            t = ln.split("#")[0].strip().upper()
+            if t and not t.startswith("^") and "=" not in t and t not in u and t not in e: e.append(t)
+        try: c = cik_map(e); e = [t for t in e if t in c]
+        except Exception as x: log("  chart tickers left out:", type(x).__name__, str(x)[:80]); e = []
+    return u + e
+
+
 def ykey(t): return t.replace(".", "-")
 
 
@@ -368,7 +380,7 @@ def cik_map(T):
 
 def block_recent(OUT, PREV, M):
     """10-Qs and 10-Ks filed since the newest data set, for the stocks we follow: looked for every day, fetched only when a new one is there"""
-    C = cik_map(universe()); P = os.path.join(PREV, "recent.json.gz"); old = json.load(gzip.open(P, "rt")).get("x", {}) if os.path.exists(P) else {}; X = {}; errs = {}; new = []
+    C = cik_map(followed()); P = os.path.join(PREV, "recent.json.gz"); old = json.load(gzip.open(P, "rt")).get("x", {}) if os.path.exists(P) else {}; X = {}; errs = {}; new = []
     since = (TODAY - datetime.timedelta(days=200)).isoformat()
 
     def one(t):
@@ -429,7 +441,7 @@ def dolt_csv(table, want, cols, OUT, name):
 
 def yahoo_estimates(OUT, PREV):
     import yfinance as yf
-    y = str(TODAY.year); p = "estimates/yahoo_%s.csv.gz" % y; have = rdc(os.path.join(PREV, p)); td = (NOW - datetime.timedelta(hours=8)).date().isoformat(); have = [r for r in have if r[0] != td]; R = []; errs = 0; streak = 0; U = universe()
+    y = str(TODAY.year); p = "estimates/yahoo_%s.csv.gz" % y; have = rdc(os.path.join(PREV, p)); td = (NOW - datetime.timedelta(hours=8)).date().isoformat(); have = [r for r in have if r[0] != td]; R = []; errs = 0; streak = 0; U = followed()
     for q in sorted(os.listdir(os.path.join(PREV, "estimates"))) if os.path.isdir(os.path.join(PREV, "estimates")) else []:
         if q.startswith("yahoo_") and q != os.path.basename(p): keep(OUT, PREV, "estimates/" + q)
     f = lambda d, i, c: sig(num(d[c].get(i)), 6) if d is not None and c in getattr(d, "columns", []) and i in d.index else ""
@@ -450,7 +462,7 @@ def yahoo_estimates(OUT, PREV):
 
 
 def block_estimates(OUT, PREV, M):
-    out = {}; want = set(universe()) | {m[0] for m in members(OUT, "2017-01-01")}
+    out = {}; want = set(followed()) | {m[0] for m in members(OUT, "2017-01-01")}
     for name, fn in (("yahoo", lambda: yahoo_estimates(OUT, PREV)), ("eps", lambda: dolt_csv("eps_estimate", want, ["date", "act_symbol", "period", "period_end_date", "consensus", "recent", "count", "high", "low", "year_ago"], OUT, "eps")),
                      ("sales", lambda: dolt_csv("sales_estimate", want, ["date", "act_symbol", "period", "period_end_date", "consensus", "count"], OUT, "sales"))):
         try: out[name] = fn(); log("  estimates", name, json.dumps(out[name])[:400])
