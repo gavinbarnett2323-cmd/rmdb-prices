@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       blocks:
-        description: "blocks to run, comma separated (members,dead,estimates,recent,dolt_px,asfiled,funds,yahoo_px); empty = all"
+        description: "blocks to run, comma separated (members,dead,estimates,recent,short,dolt_px,asfiled,funds,yahoo_px); empty = all"
         default: ""
       smoke:
         description: "1 = a small trial run into smoke/"
@@ -71,4 +71,4 @@ jobs:
           date -u +%FT%TZ > "$DEST/DONE"
           du -sh data ; find . -type f -not -path "./.git/*" -size +40M -exec ls -la {} \;
           git add -A && git commit -q -m "company-db $DEST $(date -u +%F' '%H:%M)"
-          git push -q -f origin company-db
+          for i in 1 2 3 4; do git push -q -f origin company-db && exit 0; echo "push $i refused, trying again"; sleep $((i*30)); done; exit 1   # GitHub refused one push on 2026-12-28
