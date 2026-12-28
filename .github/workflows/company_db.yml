@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       blocks:
-        description: "blocks to run, comma separated (members,dead,estimates,recent,asfiled,funds,yahoo_px); empty = all"
+        description: "blocks to run, comma separated (members,dead,estimates,recent,dolt_px,asfiled,funds,yahoo_px); empty = all"
         default: ""
       smoke:
         description: "1 = a small trial run into smoke/"
