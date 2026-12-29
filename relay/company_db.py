@@ -273,7 +273,7 @@ def stream(url, what, cap=0, tries=5, wait=900):
 
 def block_dolt_px(OUT, PREV, M):
     R = list(stream(DSTK + "split", "split")); gzc(os.path.join(OUT, "splits.csv.gz"), R[0], sorted(R[1:])); out = {"splits": len(R) - 1, "split_cols": R[0], "newest_split": max(max(c for c in r if re.match(r"\d{4}-", c)) for r in R[1:])}
-    if not SMOKE and M.get("dolt_px_at") and (TODAY - datetime.date.fromisoformat(M["dolt_px_at"])).days < 7 and keep(OUT, PREV, "gone.json.gz"): return dict(out, kept="prices read " + M["dolt_px_at"])
+    if not SMOKE and M.get("dolt_px_at") and (TODAY - datetime.date.fromisoformat(M["dolt_px_at"])).days < 7 and os.path.exists(os.path.join(PREV, "alive.json.gz")) and keep(OUT, PREV, "gone.json.gz") and keep(OUT, PREV, "alive.json.gz"): return dict(out, kept="prices read " + M["dolt_px_at"])
     sym = {}
     for c, t, a, b, k, nm in rdc(os.path.join(OUT, "cusips.csv.gz")): sym[t] = [nm, "1" if FUND.search(nm) else "0"]      # the SEC file's names, when DoltHub's list does not answer
     try:
@@ -304,16 +304,17 @@ def block_dolt_px(OUT, PREV, M):
     D, n, c1 = best
     if n < 500: raise RuntimeError("the price table did not answer")
     out["whole_table"] = whole
-    newest = max(c1.values()); iso = lambda d: datetime.date.fromordinal(d + e0).isoformat(); X = {}; mem = {m[0] for m in members(OUT, "2010-01-01")}; gone = 0
+    newest = max(c1.values()); iso = lambda d: datetime.date.fromordinal(d + e0).isoformat(); X = {}; mem = {m[0] for m in members(OUT, "2010-01-01")}; gone = 0; A = {}; ours = {ykey(t) for t in followed()} | {t for t in followed()}   # A: companies that still trade and are not in our own price files (2026-12-29), so a study of losers has the living small caps too
     for t, q in D.items():
         T = t.upper(); o = sorted(zip(*q)); last = o[-1][0]
-        if newest - last < 45 or len(o) < 60: continue
-        gone += 1; dv = [c * v for _, c, v in o]; top = max((sum(dv[i:i + 60]) / 60 for i in range(0, len(dv) - 59, 20)), default=0)
+        if len(o) < 60 or (newest - last < 45 and T in ours): continue
+        live = newest - last < 45; gone += not live; dv = [c * v for _, c, v in o]; top = max((sum(dv[i:i + 60]) / 60 for i in range(0, len(dv) - 59, 20)), default=0)
         if top < 5e6 and T not in mem: continue
         w = sym.get(T) or sym.get(T.replace("-", "").replace(".", ""))
         if w and w[1] == "1": continue
-        X[T] = {"n": w[0][:70] if w else "", "d": [o[0][0]] + [b[0] - a[0] for a, b in zip(o, o[1:])], "c": [float("%.5g" % x[1]) for x in o], "v": [int(x[2] / 1000) for x in o]}
+        (A if live else X)[T] = {"n": w[0][:70] if w else "", "d": [o[0][0]] + [b[0] - a[0] for a, b in zip(o, o[1:])], "c": [float("%.5g" % x[1]) for x in o], "v": [int(x[2] / 1000) for x in o]}
     gzj(os.path.join(OUT, "gone.json.gz"), {"day0": "2000-01-01", "note": "tickers with no print for 45 days or more, not funds, that once traded $5M a day or were in the S&P 500; closes as traded (not adjusted for splits); v thousands", "x": X})
+    gzj(os.path.join(OUT, "alive.json.gz"), {"day0": "2000-01-01", "note": "companies that still trade and are not in tickers.txt or chart_extra.txt, that once traded $5M a day; closes as traded (not adjusted for splits); v thousands", "x": A}); out["other_living"] = len(A)
     if not SMOKE and whole: M["dolt_px_at"] = TODAY.isoformat()
     return dict(out, rows=n, tickers=len(D), first=iso(min(c1.values())), newest=iso(newest), gone=gone, kept_gone=len(X), examples={t: [iso(X[t]["d"][0]), len(X[t]["d"]), X[t]["c"][-1]] for t in ("TWTR", "SIVB", "ATVI", "FRC", "CELG", "SHLD", "BBBY", "CHK") if t in X})
 
@@ -380,6 +381,7 @@ def cik_map(T):
 
 def block_recent(OUT, PREV, M):
     """10-Qs and 10-Ks filed since the newest data set, for the stocks we follow: looked for every day, fetched only when a new one is there"""
+    gzc(os.path.join(OUT, "ciks.csv.gz"), ["ticker", "cik", "name"], [[str(v["ticker"]).upper(), v["cik_str"], v["title"]] for v in need("https://www.sec.gov/files/company_tickers.json", sec=True).json().values()])   # every ticker the SEC lists, 2026-12-29
     C = cik_map(followed()); P = os.path.join(PREV, "recent.json.gz"); old = json.load(gzip.open(P, "rt")).get("x", {}) if os.path.exists(P) else {}; X = {}; errs = {}; new = []
     since = (TODAY - datetime.timedelta(days=200)).isoformat()
 
@@ -641,7 +643,7 @@ def block_short(OUT, PREV, M):
     return {"reports": len(have), "fetched": new, "newest": max(have), "oldest": min(have), "tickers_newest": len(L), "classes": dict(collections.Counter(r[6] for r in L)), "split_flags": dict(collections.Counter(r[5] for r in L)), "no_file": miss[:6]}
 
 
-BLOCKS = {k[6:]: v for k, v in list(globals().items()) if k.startswith("block_")}; FILES = {"members": ["members.csv.gz", "members_now.csv.gz", "members_changes.csv.gz"], "dead": ["dead", "cusips.csv.gz"], "yahoo_px": ["yahoo_px.json.gz"], "dolt_px": ["gone.json.gz", "splits.csv.gz"], "asfiled": ["asfiled"], "recent": ["recent.json.gz"], "estimates": ["estimates"], "funds": ["funds"], "short": ["short"]}
+BLOCKS = {k[6:]: v for k, v in list(globals().items()) if k.startswith("block_")}; FILES = {"members": ["members.csv.gz", "members_now.csv.gz", "members_changes.csv.gz"], "dead": ["dead", "cusips.csv.gz"], "yahoo_px": ["yahoo_px.json.gz"], "dolt_px": ["gone.json.gz", "alive.json.gz", "splits.csv.gz"], "asfiled": ["asfiled"], "recent": ["recent.json.gz", "ciks.csv.gz"], "estimates": ["estimates"], "funds": ["funds"], "short": ["short"]}
 
 
 def index(root):
