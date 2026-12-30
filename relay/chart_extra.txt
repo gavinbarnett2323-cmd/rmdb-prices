@@ -5,6 +5,7 @@
 # daily_tail.json and everything the engine reads from it stay exactly as they were. One ticker per line; lines starting
 # with # are comments. Group names and display names live in the vault: Investing/Charts/watchlist.json.
 # Latin America
+ANT
 ILF
 FLLA
 EWZ
