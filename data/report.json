@@ -1,0 +1,73 @@
+{
+ "at": "2026-12-30T21:51Z",
+ "sec_ua_from": "fetch_flow.py",
+ "blocks": {
+  "insider": {
+   "quarters": 83,
+   "reused": 0,
+   "rows": 669909,
+   "first": "2006q1",
+   "last": "2026q3",
+   "links_built": false,
+   "errors": {}
+  },
+  "shortvol": {
+   "days": 2114,
+   "first": "2018-08-01",
+   "last": "2026-12-29",
+   "fetched": 2114,
+   "no_file": 82,
+   "rows": 900688,
+   "errors": {},
+   "n_errors": 0
+  },
+  "company": {
+   "status": {
+    "ok": 460,
+    "no cik": 3
+   },
+   "with_filings": 460,
+   "with_facts": 458,
+   "filing_rows": 283465,
+   "share_tag": 422,
+   "diluted_tag": 438,
+   "errors": {},
+   "n_errors": 0
+  },
+  "earnings": {
+   "tickers": 459,
+   "rows": 35805,
+   "with_estimates": 458,
+   "earliest": "1999-04-13 00:00",
+   "errors": {
+    "ANT": "no rows",
+    "BRKB": "no rows",
+    "HEIA": "no rows",
+    "RBKB": "no rows"
+   },
+   "n_errors": 4
+  }
+ },
+ "universe": 463,
+ "asked": [
+  "insider",
+  "shortvol",
+  "company",
+  "earnings"
+ ],
+ "cik": {
+  "asked": 463,
+  "found": 460,
+  "missing": [
+   "AES",
+   "EQR",
+   "KVUE"
+  ]
+ },
+ "seconds": {
+  "insider": 100,
+  "shortvol": 74,
+  "company": 208,
+  "earnings": 387
+ }
+}

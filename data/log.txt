@@ -1,0 +1,130 @@
+filed money job: 463 tickers, blocks ['insider', 'shortvol', 'company', 'earnings'] sec ua from fetch_flow.py
+  insider page insider-transactions-data-sets 200 83
+  insider page form-345 200 83
+  insider 2006q1 {'filings': 8232, 'rows': 9013, 'plan_filings': 1105}
+  insider 2006q2 {'filings': 5926, 'rows': 5490, 'plan_filings': 884}
+  insider 2006q3 {'filings': 4851, 'rows': 4621, 'plan_filings': 777}
+  insider 2006q4 {'filings': 5853, 'rows': 6060, 'plan_filings': 839}
+  insider 2007q1 {'filings': 7993, 'rows': 8447, 'plan_filings': 870}
+  insider 2007q2 {'filings': 6266, 'rows': 6258, 'plan_filings': 855}
+  insider 2007q3 {'filings': 5344, 'rows': 5437, 'plan_filings': 908}
+  insider 2007q4 {'filings': 5895, 'rows': 6222, 'plan_filings': 1026}
+  insider 2008q1 {'filings': 7983, 'rows': 8336, 'plan_filings': 961}
+  insider 2008q2 {'filings': 6565, 'rows': 6436, 'plan_filings': 1085}
+  insider 2008q3 {'filings': 5048, 'rows': 4967, 'plan_filings': 577}
+  insider 2008q4 {'filings': 4607, 'rows': 4129, 'plan_filings': 265}
+  insider 2009q1 {'filings': 6941, 'rows': 6765, 'plan_filings': 335}
+  insider 2009q2 {'filings': 4788, 'rows': 4185, 'plan_filings': 414}
+  insider 2009q3 {'filings': 4639, 'rows': 4711, 'plan_filings': 634}
+  insider 2009q4 {'filings': 5223, 'rows': 5592, 'plan_filings': 700}
+  insider 2010q1 {'filings': 7884, 'rows': 8675, 'plan_filings': 792}
+  insider 2010q2 {'filings': 6123, 'rows': 6010, 'plan_filings': 799}
+  insider 2010q3 {'filings': 5041, 'rows': 5035, 'plan_filings': 763}
+  insider 2010q4 {'filings': 6107, 'rows': 7193, 'plan_filings': 914}
+  insider 2011q1 {'filings': 8418, 'rows': 10170, 'plan_filings': 870}
+  insider 2011q2 {'filings': 6231, 'rows': 6888, 'plan_filings': 793}
+  insider 2011q3 {'filings': 4568, 'rows': 4746, 'plan_filings': 537}
+  insider 2011q4 {'filings': 5203, 'rows': 5621, 'plan_filings': 497}
+  insider 2012q1 {'filings': 8734, 'rows': 10855, 'plan_filings': 836}
+  insider 2012q2 {'filings': 6138, 'rows': 6504, 'plan_filings': 704}
+  insider 2012q3 {'filings': 5107, 'rows': 5931, 'plan_filings': 658}
+  insider 2012q4 {'filings': 5899, 'rows': 7171, 'plan_filings': 705}
+  insider 2013q1 {'filings': 8770, 'rows': 10980, 'plan_filings': 798}
+  insider 2013q2 {'filings': 6296, 'rows': 7062, 'plan_filings': 844}
+  insider 2013q3 {'filings': 5182, 'rows': 6147, 'plan_filings': 917}
+  insider 2013q4 {'filings': 5799, 'rows': 6903, 'plan_filings': 944}
+  insider 2014q1 {'filings': 9190, 'rows': 11776, 'plan_filings': 1020}
+  insider 2014q2 {'filings': 6183, 'rows': 6869, 'plan_filings': 879}
+  insider 2014q3 {'filings': 5183, 'rows': 6295, 'plan_filings': 893}
+  insider 2014q4 {'filings': 5749, 'rows': 7108, 'plan_filings': 1024}
+  insider 2015q1 {'filings': 9339, 'rows': 12290, 'plan_filings': 1088}
+  insider 2015q2 {'filings': 6385, 'rows': 7282, 'plan_filings': 955}
+  insider 2015q3 {'filings': 4902, 'rows': 5993, 'plan_filings': 982}
+  insider 2015q4 {'filings': 5306, 'rows': 6526, 'plan_filings': 932}
+  insider 2016q1 {'filings': 8847, 'rows': 11652, 'plan_filings': 795}
+  insider 2016q2 {'filings': 6217, 'rows': 7030, 'plan_filings': 807}
+  insider 2016q3 {'filings': 5091, 'rows': 6619, 'plan_filings': 899}
+  insider 2016q4 {'filings': 5238, 'rows': 6539, 'plan_filings': 896}
+  insider 2017q1 {'filings': 9643, 'rows': 12995, 'plan_filings': 1033}
+  insider 2017q2 {'filings': 6429, 'rows': 7410, 'plan_filings': 1020}
+  insider 2017q3 {'filings': 4742, 'rows': 6087, 'plan_filings': 942}
+  insider 2017q4 {'filings': 5357, 'rows': 6842, 'plan_filings': 969}
+  insider 2018q1 {'filings': 9764, 'rows': 12750, 'plan_filings': 1161}
+  insider 2018q2 {'filings': 6600, 'rows': 7392, 'plan_filings': 938}
+  insider 2018q3 {'filings': 5108, 'rows': 6387, 'plan_filings': 980}
+  insider 2018q4 {'filings': 5086, 'rows': 6189, 'plan_filings': 871}
+  insider 2019q1 {'filings': 10121, 'rows': 13416, 'plan_filings': 1099}
+  insider 2019q2 {'filings': 6883, 'rows': 7703, 'plan_filings': 991}
+  insider 2019q3 {'filings': 5299, 'rows': 6503, 'plan_filings': 977}
+  insider 2019q4 {'filings': 5566, 'rows': 6845, 'plan_filings': 1088}
+  insider 2020q1 {'filings': 10656, 'rows': 14130, 'plan_filings': 1231}
+  insider 2020q2 {'filings': 7013, 'rows': 7973, 'plan_filings': 1107}
+  insider 2020q3 {'filings': 5415, 'rows': 6991, 'plan_filings': 1237}
+  insider 2020q4 {'filings': 6027, 'rows': 8247, 'plan_filings': 1438}
+  insider 2021q1 {'filings': 11424, 'rows': 15704, 'plan_filings': 1659}
+  insider 2021q2 {'filings': 7792, 'rows': 9334, 'plan_filings': 1596}
+  insider 2021q3 {'filings': 5911, 'rows': 8106, 'plan_filings': 1539}
+  insider 2021q4 {'filings': 6115, 'rows': 8299, 'plan_filings': 1503}
+  insider 2022q1 {'filings': 11394, 'rows': 15206, 'plan_filings': 1224}
+  insider 2022q2 {'filings': 7179, 'rows': 7773, 'plan_filings': 871}
+  insider 2022q3 {'filings': 5077, 'rows': 6190, 'plan_filings': 780}
+  insider 2022q4 {'filings': 5395, 'rows': 6826, 'plan_filings': 822}
+  insider 2023q1 {'filings': 10953, 'rows': 14928, 'plan_filings': 1107}
+  insider 2023q2 {'filings': 7295, 'rows': 8056, 'plan_filings': 934}
+  insider 2023q3 {'filings': 5402, 'rows': 6666, 'plan_filings': 1194}
+  insider 2023q4 {'filings': 5788, 'rows': 7304, 'plan_filings': 1169}
+  insider 2024q1 {'filings': 11641, 'rows': 16203, 'plan_filings': 1680}
+  insider 2024q2 {'filings': 7811, 'rows': 8766, 'plan_filings': 1238}
+  insider 2024q3 {'filings': 5741, 'rows': 7094, 'plan_filings': 1249}
+  insider 2024q4 {'filings': 6059, 'rows': 7775, 'plan_filings': 1248}
+  insider 2025q1 {'filings': 10937, 'rows': 14874, 'plan_filings': 1346}
+  insider 2025q2 {'filings': 7812, 'rows': 8652, 'plan_filings': 1271}
+  insider 2025q3 {'filings': 5693, 'rows': 7067, 'plan_filings': 1381}
+  insider 2025q4 {'filings': 6129, 'rows': 7636, 'plan_filings': 1276}
+  insider 2026q1 {'filings': 11085, 'rows': 15125, 'plan_filings': 1283}
+  insider 2026q2 {'filings': 8110, 'rows': 8838, 'plan_filings': 1287}
+  insider 2026q3 {'filings': 5869, 'rows': 7088, 'plan_filings': 1329}
+insider done in 100 s: {"quarters": 83, "reused": 0, "rows": 669909, "first": "2006q1", "last": "2026q3", "links_built": false, "errors": {}}
+  shortvol: days to fetch 2196 kept from last run 0
+  shortvol 2018-08-01 ok 1
+  shortvol 2019-07-17 ok 241
+  shortvol 2020-07-01 ok 483
+  shortvol 2021-06-16 ok 724
+  shortvol 2022-06-01 ok 966
+  shortvol 2023-05-17 ok 1207
+  shortvol 2024-05-01 ok 1447
+  shortvol 2025-04-16 ok 1687
+  shortvol 2026-04-01 ok 1927
+shortvol done in 74 s: {"days": 2114, "first": "2018-08-01", "last": "2026-12-29", "fetched": 2114, "no_file": 82, "rows": 900688, "errors": {}, "n_errors": 0}
+  company 0 AA ok 291 20
+  company 40 ARES ok 437 15
+  company 80 CBRE ok 664 20
+  company 120 CVX ok 603 19
+  company 160 ETN ok 329 21
+  company 200 HBAN ok 852 20
+  company 240 KLAC ok 691 25
+  company 280 MSCI ok 485 22
+  company 320 PAM ok 879 10
+  company 360 ROK ok 608 23
+  company 400 TRGP ok 531 23
+  company 440 WDAY ok 553 19
+company done in 208 s: {"status": {"ok": 460, "no cik": 3}, "with_filings": 460, "with_facts": 458, "filing_rows": 283465, "share_tag": 422, "diluted_tag": 438, "errors": {}, "n_errors": 0}
+  earnings 0 AA 42 
+ANT: No earnings dates found, symbol may be delisted
+  earnings 40 ARES 52 
+BRKB: No earnings dates found, symbol may be delisted
+  earnings 80 CBRE 91 
+  earnings 120 CVX 100 
+  earnings 160 ETN 100 
+  earnings 200 HBAN 100 
+HEIA: No earnings dates found, symbol may be delisted
+  earnings 240 KLAC 100 
+  earnings 280 MSCI 76 
+  earnings 320 PAM 48 
+RBKB: No earnings dates found, symbol may be delisted
+  earnings 360 ROK 100 
+  earnings 400 TRGP 65 
+  earnings 440 WDAY 58 
+earnings done in 387 s: {"tickers": 459, "rows": 35805, "with_estimates": 458, "earliest": "1999-04-13 00:00", "errors": {"ANT": "no rows", "BRKB": "no rows", "HEIA": "no rows", "RBKB": "no rows"}, "n_errors": 4}
+report: {"at": "2026-12-30T21:51Z", "sec_ua_from": "fetch_flow.py", "universe": 463, "asked": ["insider", "shortvol", "company", "earnings"], "cik": {"asked": 463, "found": 460, "missing": ["AES", "EQR", "KVUE"]}, "seconds": {"insider": 100, "shortvol": 74, "company": 208, "earnings": 387}}
+exit=0
