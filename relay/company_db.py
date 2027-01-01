@@ -118,13 +118,16 @@ def universe():
     return out[:40] if SMOKE else out
 
 
-def followed():
-    """universe() plus every company on the charts (relay/chart_extra.txt): the ones the SEC lists by ticker, so funds drop out (2026-12-28)"""
-    u = universe(); p = os.path.join(HERE, "chart_extra.txt"); e = []
-    if os.path.exists(p) and not SMOKE:
+def followed(added=True):
+    """universe() plus every company on the charts (relay/chart_extra.txt): the ones the SEC lists by ticker, so funds drop out (2026-12-28)
+    2027-01-01 (Gavin: "make sure everything is synced to the database"): and the 2,400 companies the hubs list (relay/more_list.txt), unless added is False"""
+    u = universe(); e = []
+    for p in [os.path.join(HERE, f) for f in ("chart_extra.txt", "more_list.txt")[:2 if added else 1]]:
+        if not os.path.exists(p) or SMOKE: continue
         for ln in open(p, encoding="utf-8"):
             t = ln.split("#")[0].strip().upper()
             if t and not t.startswith("^") and "=" not in t and t not in u and t not in e: e.append(t)
+    if e:
         try: c = cik_map(e); e = [t for t in e if t in c]
         except Exception as x: log("  chart tickers left out:", type(x).__name__, str(x)[:80]); e = []
     return u + e
@@ -304,7 +307,7 @@ def block_dolt_px(OUT, PREV, M):
     D, n, c1 = best
     if n < 500: raise RuntimeError("the price table did not answer")
     out["whole_table"] = whole
-    newest = max(c1.values()); iso = lambda d: datetime.date.fromordinal(d + e0).isoformat(); X = {}; mem = {m[0] for m in members(OUT, "2010-01-01")}; gone = 0; A = {}; ours = {ykey(t) for t in followed()} | {t for t in followed()}   # A: companies that still trade and are not in our own price files (2026-12-29), so a study of losers has the living small caps too
+    newest = max(c1.values()); iso = lambda d: datetime.date.fromordinal(d + e0).isoformat(); X = {}; mem = {m[0] for m in members(OUT, "2010-01-01")}; gone = 0; A = {}; ours = {ykey(t) for t in followed(False)} | {t for t in followed(False)}   # A: companies that still trade and are not in our own price files (2026-12-29), so a study of losers has the living small caps too
     for t, q in D.items():
         T = t.upper(); o = sorted(zip(*q)); last = o[-1][0]
         if len(o) < 60 or (newest - last < 45 and T in ours): continue
