@@ -1,0 +1,46 @@
+# Prices for the companies in relay/more_list.txt (2027-01-01): the ones the vault's hubs list that had no chart. What it does: relay/fetch_more.py.
+# Each output goes to its own branch as one commit, replaced every run, so nothing on main grows. Public prices only.
+name: more-prices
+on:
+  schedule:
+    - cron: "40 22 * * 1-5"        # after the close
+    - cron: "5 1 * * 2-6"          # second try (GitHub drops cron runs under load)
+    - cron: "30 6 3 * *"           # the whole history, once a month
+    - cron: "*/30 13-21 * * 1-5"   # today's session so far
+  workflow_dispatch:
+    inputs:
+      mode: { description: "tail, history or live", type: choice, options: [tail, history, live], default: tail }
+  push:
+    branches: [main]
+    paths:
+      - "relay/fetch_more.py"
+      - "relay/more_list.txt"
+      - ".github/workflows/more_prices.yml"
+permissions:
+  contents: write
+concurrency:
+  group: more-prices-${{ github.event.schedule == '*/30 13-21 * * 1-5' && 'live' || 'daily' }}
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      MODE: ${{ inputs.mode || (github.event_name == 'push' && 'history tail') || (github.event.schedule == '30 6 3 * *' && 'history tail') || (github.event.schedule == '*/30 13-21 * * 1-5' && 'live') || 'tail' }}
+      FORCE: ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Fetch and publish
+        run: |
+          pip install --quiet yfinance pandas numpy
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          for m in $MODE; do
+            rm -rf more_out; python3 relay/fetch_more.py $m $FORCE
+            [ -d more_out ] || { echo "$m: nothing to publish"; continue; }
+            case $m in tail) b=more;; *) b=more-$m;; esac
+            ( cd more_out && git init -q -b "$b" && git config user.name more-prices-bot && git config user.email actions@users.noreply.github.com && git add -A && git commit -q -m "$m $(date -u +%F\ %H:%M)" && git -c http.postBuffer=524288000 push -q -f "$U" "$b" )
+            echo "published $b"
+          done
