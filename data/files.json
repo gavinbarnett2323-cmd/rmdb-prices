@@ -1,0 +1,705 @@
+{
+"at": "2027-01-02T08:05Z",
+"files": {
+"members_now.csv.gz": [
+16513,
+"775f65c2e2c498b552670583cae3a8c9cdd129b5"
+],
+"cusips.csv.gz": [
+1888803,
+"94b7f2b7a7b7d99346e55220913683a55a40bdd9"
+],
+"ciks.csv.gz": [
+153776,
+"e937c9d6e4ff3ac1f623a405e85675ce1be75f69"
+],
+"yahoo_px.json.gz": [
+25177054,
+"fc3a47edbbe65e88022e3862d4fe2e878eda0390"
+],
+"members.csv.gz": [
+20382,
+"1d52ed41249da0bc45b5e5881c95a8bf01d7a3c8"
+],
+"members_changes.csv.gz": [
+53252,
+"03673592ca29d0667f5d4dac9a42b34391339ee2"
+],
+"manifest.json": [
+20106,
+"7a0b9d3b684eb8ae86712aa64e8ff149c8a965bd"
+],
+"report.json": [
+3694,
+"4338edd393cb5c4b3c7e06f317922490b2d926bc"
+],
+"gone.json.gz": [
+14626326,
+"8eb7e03ea313d4e6f5d04fe5b70758ee128be555"
+],
+"splits.csv.gz": [
+28983,
+"7d5e37202cdcb0efdeff0d7ae4c01601febe9324"
+],
+"alive.json.gz": [
+31369106,
+"043bde89071b8e1d3ebd3d39f96c56b4a9c5dfd3"
+],
+"recent.json.gz": [
+910686,
+"c23fb8b3521700cd06fab86ad0e068c6aff12356"
+],
+"short/2020.csv.gz": [
+3572526,
+"f3a4733d8ddf5957985f3cd76a347fa83a20c323"
+],
+"short/names.csv.gz": [
+563497,
+"fee873cf4f0cacc9475550220189389eecf0eb63"
+],
+"short/2026.csv.gz": [
+4640894,
+"450bcc6bff1038eab987ef7f0ba138918333c7a1"
+],
+"short/2017.csv.gz": [
+140218,
+"62d92db397878193947b67b32ab26b3a00586a44"
+],
+"short/2022.csv.gz": [
+4491944,
+"35876e6fb3cf4334b4e8293474e23bf570807caf"
+],
+"short/2018.csv.gz": [
+3339002,
+"8bdab55d2c2d8c9b0f36dd463983e1a1996848a7"
+],
+"short/2024.csv.gz": [
+4148252,
+"d85dd4f847325cea3b61619ae54a5cc27718e298"
+],
+"short/2025.csv.gz": [
+4431726,
+"2a0d6ee7bd7cfc5f8478965fb2d09ad7c5638621"
+],
+"short/2023.csv.gz": [
+4202188,
+"010a8fb38d54080f5923475db74cbdb0f40b6fa5"
+],
+"short/2019.csv.gz": [
+3376332,
+"d4a7dfabbc0a295b7a0870705d83c96d3e8b52b3"
+],
+"short/2021.csv.gz": [
+4321827,
+"cdc3d3c2d750a2703502a2d3366304b49ed264b8"
+],
+"estimates/yahoo_2026.csv.gz": [
+438442,
+"6bb3b63d7f6f6a5a885b71896a258cbee2e8cef6"
+],
+"estimates/sales_2023.csv.gz": [
+3496440,
+"ab7281b6f641213c5aa1a966187fcd67f73f7b9d"
+],
+"estimates/eps_2026.csv.gz": [
+7771844,
+"c6804b4436328876e9806b57c08b70a6c309e8e4"
+],
+"estimates/eps_2023.csv.gz": [
+7516915,
+"5fc53666f564a371f69c699cda151d6a3a987fa0"
+],
+"estimates/sales_2019.csv.gz": [
+2849277,
+"3ac7a31de1adc9583aa178218a8574c59903c29f"
+],
+"estimates/sales_2025.csv.gz": [
+3650520,
+"368867c2ed37f127f05a45c04f7bb443cdb72457"
+],
+"estimates/eps_2021.csv.gz": [
+6554799,
+"ef31443a747f3f3befa7fcbc28eeb07b23075b95"
+],
+"estimates/sales_2022.csv.gz": [
+3336158,
+"09a39ce3e04ff052eb04e33c59eef7175d65c110"
+],
+"estimates/sales_2020.csv.gz": [
+2981823,
+"40bbdb2097ef39dddf7d1cf43ac4ea20dcb88c9a"
+],
+"estimates/eps_2020.csv.gz": [
+6225528,
+"38f1031deb66c113daf7b53aa2ac6fff38ccfc2f"
+],
+"estimates/eps_2019.csv.gz": [
+5871620,
+"dc22411237631072e1d755cdb8dd9f579bee7b65"
+],
+"estimates/eps_2025.csv.gz": [
+7799786,
+"aed526c1c471ff895bfc03bfb428849850d3f90d"
+],
+"estimates/sales_2017.csv.gz": [
+450190,
+"18e2618b9e9a45b1011aa1a9a55b1428f4887b57"
+],
+"estimates/eps_2017.csv.gz": [
+908072,
+"2c95f67c1ddf6ecbc2f9b9f58437c8c4e8fe2ac1"
+],
+"estimates/yahoo_2027.csv.gz": [
+322991,
+"e3804629be08efad2630e10ca43bd4eb020e0563"
+],
+"estimates/eps_2022.csv.gz": [
+7139321,
+"0b1ad6190449921045575b7ef6197e11af257449"
+],
+"estimates/eps_2024.csv.gz": [
+7266577,
+"f193022262e1d541c922d45f64d0c2955bbeb50a"
+],
+"estimates/eps_2018.csv.gz": [
+5590801,
+"e9a65bbbee8f769999bfe07a6fb05d279fffa0c2"
+],
+"estimates/sales_2024.csv.gz": [
+3399742,
+"b0dcb93bc74c1da42ce8a24c8a09e12757c050ec"
+],
+"estimates/sales_2018.csv.gz": [
+2728934,
+"0c0b0af4b3f2cf9f01f3e478cf02285ebf2cd609"
+],
+"estimates/sales_2021.csv.gz": [
+3121227,
+"86fbf7f4234ed7c37da697f3aa87105f9703abbb"
+],
+"estimates/sales_2026.csv.gz": [
+3795286,
+"1f2ee592442d7b1896b8a7e546970efed173c79f"
+],
+"funds/2023-06-30.csv.gz": [
+211132,
+"9f5fce8c44e30617c257dc67ab158afa1496517b"
+],
+"funds/2018-12-31.csv.gz": [
+169633,
+"891b4b78cb852122a0ac903c719fc751dc6c2bb5"
+],
+"funds/2021-09-30.csv.gz": [
+213397,
+"0b2c91e45248bdcc149fa81525808c49c860c4b0"
+],
+"funds/2016-09-30.csv.gz": [
+163525,
+"0ba43ee1c83728a0214b9dd314c94d53411541bf"
+],
+"funds/2016-12-31.csv.gz": [
+163682,
+"da9e2921980d8574bf00b466b84370435ddfe510"
+],
+"funds/2022-12-31.csv.gz": [
+223332,
+"3bc9c1fc523ae37620f146dd29074187ce2c48f0"
+],
+"funds/2019-06-30.csv.gz": [
+170432,
+"b9db4727b2c95bea3ab4b652aaed54cd669a662d"
+],
+"funds/2018-09-30.csv.gz": [
+167865,
+"f49b615eb1a363f8579e88ade3fc0c9e21ee9ced"
+],
+"funds/2019-12-31.csv.gz": [
+170929,
+"6703ee4e95ce9a007053f87c94821e4f757ecd38"
+],
+"funds/holders_newest.json.gz": [
+2939334,
+"b024289a4133cb4d697d3dcafe9a7f608be4c3d5"
+],
+"funds/2021-03-31.csv.gz": [
+198171,
+"4ef3325615287abc7acd0d3d6e2fa32d06d6d2b8"
+],
+"funds/2024-12-31.csv.gz": [
+208566,
+"a3590cbf178d0ff2a96b809f7a6d559f91338a43"
+],
+"funds/2020-09-30.csv.gz": [
+172667,
+"a250142a1ee1bf11996635358ada2eec5619a9eb"
+],
+"funds/2015-06-30.csv.gz": [
+166402,
+"869de572cf864049eb8c0cc33784d42d885355fe"
+],
+"funds/2016-06-30.csv.gz": [
+165870,
+"f38723324e2e4d5f55e52b59d73f952e9db685b9"
+],
+"funds/2023-09-30.csv.gz": [
+208572,
+"ba1132ca83ba5d2b2a0eec8080e42ded521ffd7a"
+],
+"funds/2018-06-30.csv.gz": [
+168947,
+"c28a1091c6e833a48009792fcb9d4324b475dea3"
+],
+"funds/2015-09-30.csv.gz": [
+165267,
+"411cbca46ccd6b0e6e7f0b3521416625de27a4af"
+],
+"funds/2022-09-30.csv.gz": [
+227171,
+"2db87e012dad42acf2c19930fb1ebdc04fe0348f"
+],
+"funds/2014-09-30.csv.gz": [
+161639,
+"39cb585bdb1be35d69aa44d8024fab34bf4e04e5"
+],
+"funds/2025-09-30.csv.gz": [
+216213,
+"74d2083d0286dbb9842321eb2a91c5927e197e3d"
+],
+"funds/2014-12-31.csv.gz": [
+163418,
+"c956b0c69524a03477de46806dcd059a8e1aaa92"
+],
+"funds/2024-09-30.csv.gz": [
+205423,
+"7a0f66717d81c9b5a2777eca9d4893f2b20deb04"
+],
+"funds/2014-06-30.csv.gz": [
+159602,
+"76d6cc954fc6f2d38846ba22bfdedfe3c32b8990"
+],
+"funds/2018-03-31.csv.gz": [
+165630,
+"311d488daff8d0a74a068d40abb356cf531c4a9f"
+],
+"funds/2020-03-31.csv.gz": [
+170405,
+"2d6a0c79ddb643eb882d447fce74e7e8196e2736"
+],
+"funds/2022-03-31.csv.gz": [
+228753,
+"911924f0b740142e77bf935d0918aa60beaa97b1"
+],
+"funds/2013-06-30.csv.gz": [
+132384,
+"fd46d8a2d8f2e7bd2874bc30550097a6b5817da6"
+],
+"funds/2019-03-31.csv.gz": [
+169082,
+"74939c3fa4e1cf3261d05bdab175e46a829f8b01"
+],
+"funds/2015-12-31.csv.gz": [
+166234,
+"f265fbdafd86b445dac5cd5bfcdb36ecb3a51595"
+],
+"funds/2021-12-31.csv.gz": [
+224388,
+"50b0fc02ef31db218e499148be76e56e97fc18f2"
+],
+"funds/2023-12-31.csv.gz": [
+208454,
+"5fd5e0c833c73462517ebeebf2f965eec11723e5"
+],
+"funds/2024-03-31.csv.gz": [
+207120,
+"8d625ea598a3f95abf7dba2e2d1758e96aafa212"
+],
+"funds/2026-03-31.csv.gz": [
+226229,
+"069838472b9b30918c85cbc72816de1736cf309b"
+],
+"funds/2013-09-30.csv.gz": [
+154435,
+"8b76ebce80276d675db4a171100fac6c9adfa435"
+],
+"funds/2014-03-31.csv.gz": [
+157152,
+"2d7aae3f06acae60dcbd47a422a965ebafaf0694"
+],
+"funds/2017-06-30.csv.gz": [
+162414,
+"901f04de3c268f3e7c6418351483e85d8188ad8f"
+],
+"funds/2022-06-30.csv.gz": [
+229702,
+"70e3764136000f68998ad2dad4d56ce6b738534d"
+],
+"funds/2026-09-30.csv.gz": [
+234778,
+"df9066b69289a6092d3f7d68f4479ab726dc4c10"
+],
+"funds/2023-03-31.csv.gz": [
+216020,
+"fa2693dd852813ee8f48e16303bac09ab47fc85e"
+],
+"funds/2025-03-31.csv.gz": [
+208717,
+"282b097e8ab4044fe06e3b63449593aa053e4df9"
+],
+"funds/2020-06-30.csv.gz": [
+170286,
+"3f4ba87279523b837b1b07737c5cd833becc74cb"
+],
+"funds/2025-06-30.csv.gz": [
+213161,
+"5ec6895b4d94a34caaafb621bde2f45cc5095751"
+],
+"funds/2025-12-31.csv.gz": [
+222417,
+"5ec23cba769d633926da439b9df9c2c794c7c201"
+],
+"funds/2017-03-31.csv.gz": [
+162363,
+"c8ff38a7dee59671590a14fb1ea969809adf930f"
+],
+"funds/2013-12-31.csv.gz": [
+158697,
+"dba7dd5c2936da6baca002770d8d9c39a8a27940"
+],
+"funds/2016-03-31.csv.gz": [
+165895,
+"b8a73d58fe1e6e3cb7cbd141fad2327d7398a341"
+],
+"funds/2019-09-30.csv.gz": [
+170643,
+"3e427073478ee57e6f727065dd23c128e2a60e98"
+],
+"funds/2020-12-31.csv.gz": [
+183254,
+"bd6d13a5ef897227ca03cfb8f8d48abc0ee147b0"
+],
+"funds/2015-03-31.csv.gz": [
+164872,
+"10bf1b0a3b3fd6824d15ce00eb5cd6a49c2d258f"
+],
+"funds/2017-12-31.csv.gz": [
+163962,
+"20d9918f322b7d89f3284f1d29cbd70b98d2f72e"
+],
+"funds/2026-06-30.csv.gz": [
+231262,
+"df6ec4e87ccb4cd1d6d46fe7f3b4105eddb4ec15"
+],
+"funds/2021-06-30.csv.gz": [
+207853,
+"dfec308146cdf7dd1f3a7acbd4e8089af096a14e"
+],
+"funds/2024-06-30.csv.gz": [
+206640,
+"d42c3d7ec3554eae0561ef8a016aa60e3ccbe5e4"
+],
+"funds/2017-09-30.csv.gz": [
+162277,
+"06a2a14b2180aec501bf0683236cba4ce28eeb52"
+],
+"asfiled/2026q3.csv.gz": [
+780382,
+"5e13d5cbe5d208e628b32f5f7152c6d5816de94e"
+],
+"asfiled/2019q2.csv.gz": [
+738288,
+"2dc0fe14efa04dbf7b610c05a8baec31e23b9c45"
+],
+"asfiled/2012q4.csv.gz": [
+941071,
+"8a4e157d229433f7ba8f8993dcea6e3f25a50af7"
+],
+"asfiled/2009q4.csv.gz": [
+70956,
+"3740418b603cd31dc1596592a7bf2b1fc8b6e0a2"
+],
+"asfiled/2018q1.csv.gz": [
+682056,
+"a473d46dfed730c67105e2a8b2429fe275b7e831"
+],
+"asfiled/2021q3.csv.gz": [
+908072,
+"c028b233ba966f38a83631f9a572579acfa8dfc9"
+],
+"asfiled/2023q1.csv.gz": [
+713299,
+"ccbf92bf1f83d0e83abe5202de2db2daed1476b8"
+],
+"asfiled/2021q4.csv.gz": [
+919439,
+"8a6f34302b8861950017a8d557d67a1e4f2523da"
+],
+"asfiled/2023q2.csv.gz": [
+800930,
+"dae061c224ed1d1251589c78c191245760378da6"
+],
+"asfiled/2012q3.csv.gz": [
+829678,
+"272bcbdb71af3101194b777bd6c087f4e2d04235"
+],
+"asfiled/2018q3.csv.gz": [
+826721,
+"8f36c0c66ef498a3e54f7aa9a0a99369fc306fce"
+],
+"asfiled/2022q3.csv.gz": [
+940906,
+"f1a333453aae451d108d8d0425a37e505eec88d1"
+],
+"asfiled/2010q3.csv.gz": [
+195831,
+"d613a6bf16a9847878557158d343452d4a803ac2"
+],
+"asfiled/2017q3.csv.gz": [
+831567,
+"7026eb801eba29b29a8d070c43e3eefb0b1c8fa8"
+],
+"asfiled/2022q1.csv.gz": [
+727080,
+"3e08b4a505364f0617eb07a220673c27eb2cec50"
+],
+"asfiled/2017q2.csv.gz": [
+737553,
+"a4bd8621941b5c20e8e030d21105dd6bde6507a9"
+],
+"asfiled/2014q3.csv.gz": [
+942493,
+"16b6668288635ab9f60928801230eeb3a229f255"
+],
+"asfiled/2020q1.csv.gz": [
+671071,
+"59e689a842d3d1f5ea9b820be7b1df9ef4facca5"
+],
+"asfiled/2025q1.csv.gz": [
+646440,
+"a99ea79546aeef211764ef1c7abec6e46aa6a187"
+],
+"asfiled/2020q3.csv.gz": [
+808143,
+"5b4195364ac7dd90bc4b20f911ebec0471b16d86"
+],
+"asfiled/2015q4.csv.gz": [
+914316,
+"4b304541f73ddb661b7a8ad536a35f901732f679"
+],
+"asfiled/2025q2.csv.gz": [
+710416,
+"bc3f6d246dd3785f9110532eb3cfe2cd21a43732"
+],
+"asfiled/2014q1.csv.gz": [
+785939,
+"5f7a800fed30aa47943d82566e33f63ca637de93"
+],
+"asfiled/2014q2.csv.gz": [
+827453,
+"7c411f70086fca004fc90d9c116dd0e4890263f5"
+],
+"asfiled/2017q1.csv.gz": [
+727543,
+"e2c646a74605cec806bef216be512544e935baf6"
+],
+"asfiled/names.csv.gz": [
+226407,
+"4f3461c852f0f3c4601b51c5bb2e1b2219d36b64"
+],
+"asfiled/2009q2.csv.gz": [
+2213,
+"a33da411061bbdbf754cb5d6ac9a53941979fe53"
+],
+"asfiled/2024q1.csv.gz": [
+643132,
+"3d1042a5acf8689945b525baba30b86cc706b24e"
+],
+"asfiled/2012q2.csv.gz": [
+864495,
+"9b5f0c8eb3a16f85d6b0fe30f1fc0bdcb140f6be"
+],
+"asfiled/2018q4.csv.gz": [
+833140,
+"1ce7e2e7b78f90de67f2a39e2e9d1ea1cdd1794f"
+],
+"asfiled/2024q2.csv.gz": [
+785240,
+"39de88de28436a90527c4cdfedc18a2a0ec63883"
+],
+"asfiled/2018q2.csv.gz": [
+755524,
+"ad9a0ad99d024755291af685dd934d2fcd93cc99"
+],
+"asfiled/2020q4.csv.gz": [
+805855,
+"d7e87d57c27aa11dc613cce52b10eb13db3e88cf"
+],
+"asfiled/2009q1.csv.gz": [
+57,
+"31eeca28018f582ba0a1f59ad5935fea3baa9486"
+],
+"asfiled/2024q3.csv.gz": [
+837498,
+"d647fddb949af1b76b0864309068e6c553db9219"
+],
+"asfiled/2015q3.csv.gz": [
+924068,
+"4d7c51fd64c327265bbe9760bdbf75616103d8eb"
+],
+"asfiled/2010q2.csv.gz": [
+58790,
+"a8b797024a6c513de5b9465a8063af3d2f2274a5"
+],
+"asfiled/2022q2.csv.gz": [
+827236,
+"f8cdea17bf57dfded2a68029f47f4b291d3d1c99"
+],
+"asfiled/2013q1.csv.gz": [
+737615,
+"d683ea3ef7b1f4072f609e2b9b4fa1a24cca7315"
+],
+"asfiled/2024q4.csv.gz": [
+831098,
+"b17da38669ac0969ca0b5b113c466f859b4a1d84"
+],
+"asfiled/2021q2.csv.gz": [
+744537,
+"317039475d24ba4067d3b4aa1965cac820fcb424"
+],
+"asfiled/2016q4.csv.gz": [
+859566,
+"1eba8025f044557765fe9226b33c1821d56b3aca"
+],
+"asfiled/2017q4.csv.gz": [
+839633,
+"8cff654d846fa84b12e4ad83420d49cd315b7c97"
+],
+"asfiled/2011q4.csv.gz": [
+905222,
+"c6c84f4e409f3846762a043362f9ac5cb8cb98ce"
+],
+"asfiled/2013q3.csv.gz": [
+936658,
+"3f554bc1731bea02b67d14e5e81a2012d5d1b163"
+],
+"asfiled/2020q2.csv.gz": [
+689327,
+"5e334d1ed7fb97da313df297f8ecb9b8e91fe394"
+],
+"asfiled/2015q1.csv.gz": [
+788537,
+"9ff584b440dc433bf7aa70611a14007c88e31d09"
+],
+"asfiled/2011q2.csv.gz": [
+200799,
+"ec433b6438749a1852642191ba1ca22ba179ac00"
+],
+"asfiled/2021q1.csv.gz": [
+688974,
+"87aeb333f515f3f876f6f3ed33afa158df92a200"
+],
+"asfiled/2012q1.csv.gz": [
+767783,
+"742e604496879f115b91fb7a6d1466910e177d53"
+],
+"asfiled/2015q2.csv.gz": [
+819494,
+"5ffa627e4793a8c47a840f8e762ddb198447b305"
+],
+"asfiled/2011q1.csv.gz": [
+189273,
+"0864e7668f23d006830c6f41a5e064e94d416b6f"
+],
+"asfiled/2023q4.csv.gz": [
+900406,
+"baaca9418f81f8894a0416579716654bd488641a"
+],
+"asfiled/2011q3.csv.gz": [
+779127,
+"de147b1ab9a7913c751ea9ac68489b460c68117d"
+],
+"asfiled/2016q1.csv.gz": [
+758674,
+"952b7e7d48cdd9cf86634085560ca14f381bafba"
+],
+"asfiled/2013q2.csv.gz": [
+852683,
+"938869341de2fc72876aa17c361fa4b05538928d"
+],
+"asfiled/2009q3.csv.gz": [
+56247,
+"a85687167eed8d02da88bca0bc442d178ad2ebbb"
+],
+"asfiled/2019q1.csv.gz": [
+668631,
+"ad3736ce17f7a6453eb0c6a89a15cc4cf55fbf93"
+],
+"asfiled/2025q3.csv.gz": [
+807413,
+"95d013a2f68a4881e2d66e69a3e94f7bceb5313c"
+],
+"asfiled/2022q4.csv.gz": [
+942723,
+"9b0d853d0faecbe7afb16b26ecef48a2582fa857"
+],
+"asfiled/2025q4.csv.gz": [
+795926,
+"655200ad79af69411fd023a78296f9d14693d2f4"
+],
+"asfiled/2019q4.csv.gz": [
+819147,
+"a9c0dbd35be87cc0ee19642c8ca03d56c5a4a51b"
+],
+"asfiled/2014q4.csv.gz": [
+943673,
+"39a48c2c705ab3034bc6ec850d04dc5af98c73be"
+],
+"asfiled/2016q3.csv.gz": [
+788371,
+"d58bf1140e26b8ea570e85641da64f740ba8e239"
+],
+"asfiled/2013q4.csv.gz": [
+932306,
+"82e94cbfd92a0f05da2592727d3ee67f5a36779d"
+],
+"asfiled/2026q2.csv.gz": [
+701501,
+"e18a35fc84e36e03bc7c91cb1bbf7721215b171b"
+],
+"asfiled/2010q4.csv.gz": [
+222225,
+"fc3f06615d629e91a92d9f6fc5310ecb2ce3b2f7"
+],
+"asfiled/2016q2.csv.gz": [
+769409,
+"ea593a0512fab0127333c08da15484b73d068cdc"
+],
+"asfiled/2010q1.csv.gz": [
+60307,
+"78e6ee35a5907ddf4a3b180dc8eea08cf3f07cc3"
+],
+"asfiled/2026q1.csv.gz": [
+640371,
+"112d90fd333b547570baeb17954397890da55e51"
+],
+"asfiled/2023q3.csv.gz": [
+895347,
+"010c0dc598956db3863beba23f655123fb397345"
+],
+"asfiled/2019q3.csv.gz": [
+810290,
+"48108cb6803314c7e186e5638b4c99a5c56dfa54"
+],
+"dead/sp500_prices.json.gz": [
+4983835,
+"e31b999efdf6481f6fe43f92a65aba352f482a29"
+],
+"dead/other_prices_weekly.json.gz": [
+9741793,
+"04c3f94fc573bd68ca4d5216a3baa7c9517bfc34"
+],
+"dead/list.csv.gz": [
+911336,
+"c79ea4a363f0cd8f50d4a31b13dbf7b32c5b92d8"
+]
+}
+}

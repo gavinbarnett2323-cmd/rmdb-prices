@@ -1,0 +1,161 @@
+{
+ "at": "2027-01-02T07:41Z",
+ "smoke": false,
+ "blocks": {
+  "members": {
+   "rows": 1421,
+   "in_now": 503,
+   "newest_change": "2026-12-21",
+   "seconds": 0
+  },
+  "dead": {
+   "files": 441,
+   "newest": "cnsfails202612a.zip",
+   "kept": "no new file",
+   "seconds": 2
+  },
+  "estimates": {
+   "yahoo": {
+    "asked": 3160,
+    "with_estimates": 2973,
+    "rows_today": 11709,
+    "days_on_file": 1,
+    "errors": 0
+   },
+   "eps": {
+    "table_rows": 7312956,
+    "kept": 4443552,
+    "years": [
+     "2017",
+     "2018",
+     "2019",
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025",
+     "2026"
+    ],
+    "newest": "2026-12-27",
+    "tickers": 3120,
+    "cols": [
+     "date",
+     "act_symbol",
+     "period",
+     "period_end_date",
+     "consensus",
+     "recent",
+     "count",
+     "high",
+     "low",
+     "year_ago"
+    ]
+   },
+   "sales": {
+    "table_rows": 7312956,
+    "kept": 4443552,
+    "years": [
+     "2017",
+     "2018",
+     "2019",
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025",
+     "2026"
+    ],
+    "newest": "2026-12-27",
+    "tickers": 3120,
+    "cols": [
+     "date",
+     "act_symbol",
+     "period",
+     "period_end_date",
+     "consensus",
+     "count",
+     "high",
+     "low",
+     "year_ago"
+    ]
+   },
+   "seconds": 1058
+  },
+  "recent": {
+   "stocks": 3117,
+   "refetched": 0,
+   "new_first": [],
+   "errors": {
+    "IBN": "RuntimeError: HTTP 404 for https://data.sec.gov/api/xbrl/companyfacts/CIK0001103838.json",
+    "PRT": "RuntimeError: HTTP 404 for https://data.sec.gov/api/xbrl/companyfacts/CIK0001724009.json"
+   },
+   "n_errors": 2,
+   "seconds": 392
+  },
+  "short": {
+   "reports": 216,
+   "fetched": 3,
+   "newest": "2026-12-15",
+   "oldest": "2017-12-29",
+   "tickers_newest": 14682,
+   "classes": {
+    "NYSE": 2815,
+    "ARCA": 2787,
+    "BZX": 1674,
+    "NNM": 3839,
+    "OTC": 1591,
+    "SC": 1644,
+    "AMEX": 305,
+    "TXSE": 27
+   },
+   "split_flags": {
+    "": 14579,
+    "S": 103
+   },
+   "no_file": [
+    "2026-12-31",
+    "2017-12-15"
+   ],
+   "seconds": 19
+  },
+  "dolt_px": {
+   "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+   "trace": "12.16/x64/lib/python3.12/site-packages/requests/sessions.py\", line 671, in get\n    return self.request(\"GET\", url, params=params, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/sessions.py\", line 651, in request\n    resp = self.send(prep, **send_kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/sessions.py\", line 784, in send\n    r = adapter.send(request, **kwargs)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/adapters.py\", line 711, in send\n    raise ConnectionError(err, request=request)\nrequests.exceptions.ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))\n",
+   "kept_last_run": true,
+   "seconds": 0
+  },
+  "asfiled": {
+   "quarters": 71,
+   "new": 0,
+   "newest": "2026q3",
+   "bad": {},
+   "filers": 16891,
+   "rows": 7021445,
+   "seconds": 0
+  },
+  "funds": {
+   "sets": 55,
+   "newest": "01sep2026-30nov2026_form13f.zip",
+   "kept": "no new set",
+   "seconds": 0
+  },
+  "yahoo_px": {
+   "kept": "pulled 2026-12-28",
+   "seconds": 0
+  }
+ },
+ "asked": [
+  "members",
+  "estimates",
+  "recent",
+  "short",
+  "dead",
+  "dolt_px",
+  "asfiled",
+  "funds",
+  "yahoo_px"
+ ],
+ "minutes": 24.5
+}
